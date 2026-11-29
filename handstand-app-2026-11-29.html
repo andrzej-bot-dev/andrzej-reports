@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤸 Handstand — Interaktywny Poradnik</title>
+<style>
+:root{--bg:#131020;--card:#1d1832;--card2:#251e40;--ink:#ece8f7;--dim:#a89ec8;--acc:#ff9a3d;--acc2:#9a6bff;--ok:#5dd39e;--warn:#ffd166;--line:#3a2f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.5}
+a{color:var(--acc);text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:rgba(19,16,32,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px}
+header h1{font-size:1.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{margin-top:6px}
+.pbar{height:10px;background:var(--card2);border-radius:6px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px;transition:width .4s}
+.ptxt{font-size:.78em;color:var(--dim);margin-top:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wrap{max-width:1050px;margin:0 auto;padding:14px}
+.modhead{margin:26px 0 10px;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,var(--card),var(--card2));border:1px solid var(--line)}
+.modhead h2{font-size:1.2em;color:var(--acc)}
+.modhead .sub{font-size:.85em;color:var(--dim);margin-top:3px}
+.modhead.flex{border-left:5px solid var(--warn)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+.step.done{border-color:var(--ok)}
+.stephead{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.stephead .num{min-width:34px;height:34px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--acc2);border:1px solid var(--line)}
+.step.done .stephead .num{background:rgba(93,211,158,.15);color:var(--ok);border-color:var(--ok)}
+.stephead .tt{flex:1}
+.stephead .tt b{display:block;font-size:.98em}
+.stephead .tt span{font-size:.78em;color:var(--dim)}
+.stephead .eta{font-size:.72em;color:var(--warn);white-space:nowrap}
+.stephead .chev{color:var(--dim);transition:transform .25s}
+.step.open .chev{transform:rotate(180deg)}
+.stepbody{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+.step.open .stepbody{display:block}
+.gal{display:flex;gap:10px;overflow-x:auto;padding:10px 0;scroll-snap-type:x mandatory}
+.gal img{height:190px;border-radius:10px;border:1px solid var(--line);scroll-snap-align:start;background:#000}
+.gal figure{flex:0 0 auto;scroll-snap-align:start}
+.gal figcaption{font-size:.68em;color:var(--dim);max-width:320px;margin-top:3px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9em}
+th{background:var(--card2);color:var(--acc);text-align:left;padding:8px 9px;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+td.reps{color:var(--warn);font-weight:700;white-space:nowrap}
+.exrow input[type=checkbox]{transform:scale(1.3);accent-color:var(--ok);cursor:pointer}
+.exrow.done td:first-child{text-decoration:line-through;color:var(--dim)}
+.krit{background:rgba(93,211,158,.08);border:1px solid rgba(93,211,158,.35);border-radius:10px;padding:9px 12px;margin:10px 0;font-size:.9em}
+.krit b{color:var(--ok)}
+.tips{background:var(--card2);border-radius:10px;padding:9px 12px 9px 26px;margin:10px 0;font-size:.88em}
+.tips b{color:var(--acc2)}
+.tips li{margin:4px 0}
+.vids{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vbtn{position:relative;cursor:pointer;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:170px;background:#000}
+.vbtn img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;opacity:.85}
+.vbtn .cap{font-size:.68em;padding:5px 7px;color:var(--ink);background:var(--card)}
+.vbtn .play{position:absolute;top:calc(50% - 16px);left:calc(50% - 16px);width:32px;height:32px;background:rgba(255,154,61,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9em;color:#131020}
+.vbtn iframe{width:100%;aspect-ratio:16/9;display:block;border:0}
+.donebtn{margin-top:10px;width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-weight:700;font-size:.92em;cursor:pointer}
+.step.done .donebtn{background:rgba(93,211,158,.15);color:var(--ok);border-color:var(--ok)}
+.resetbar{display:flex;gap:8px;justify-content:center;margin:26px 0 10px}
+.resetbar button{background:var(--card2);color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:.8em;cursor:pointer}
+.legend{font-size:.8em;color:var(--dim);margin:12px 0}
+.src{font-size:.72em;color:var(--dim)}
+@media(max-width:640px){.gal img{height:150px}.wrap{padding:10px}header h1{font-size:.95em}}
+</style>
+</head>
+<body>
+<header>
+<h1>🤸 Handstand od zera — interaktywny poradnik</h1>
+<div class="prog">
+<div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+<div class="ptxt"><span id="ptxt1">0/0 kroków</span><span id="ptxt2">szacowany czas do celu: —</span></div>
+</div>
+</header>
+<div class="wrap">
+<div class="legend">✅ Klikaj <b>„Etap zaliczony"</b> po spełnieniu kryterium. Postęp zapisuje się <b>w tej przeglądarce</b> (localStorage). ⏱️ = realistyczny czas przy codziennej praktyce 15–20 min (zakres z 27 analizowanych filmów).</div>
+<div id="app"></div>
+<div class="resetbar">
+<button id="reset">🗑️ Wyczyść postęp</button>
+<button id="alldone">✅ Zalicz wszystko (podgląd)</button>
+</div>
+<p class="src" style="text-align:center">Synteza 27 tutoriali (~3h wideo, 4200+ klatek przez Qwen VL) · 2026-11-29 · wersja 2 · <a href="handstand-progression-2026-11-29.html">wersja tekstowa v1</a></p>
+</div>
+<script>
+const IMG="img/handstand-app/";
+const Y={david:"FB (Twój filmik)",nytw:"STRIQfit · All Progressions",stiq:"STRIQfit · Beginners to Pro",jacob:"Jacob Juul · 6 Steps",pigmie:"Pigmie · Hacks",meli:"Meli · Real Way",rylie:"Rylie Shaw · HOLD",yd:"Yellow Dude · Wrong",twyman:"Paul Twyman · Daily",ff:"FitnessFAQs · Starting Over",cf:"Calisthenics Family · Press",sff:"Summerfunfitness · Press Workout",kevin:"Kevin Cha · 781 dni",ptwy:"Paul Twyman · HSPU Reps",austin:"Austin Dunham · LVL 1-10"};
+// vid:{id, title, t:start seconds}
+const MODULES=[
+{flex:true,icon:"🧘",name:"MODUŁ 0 — Mobilność (SZTYWNY? ZACZNIJ TUTAJ)",sub:"Handstand zaczyna się od rozciągania. Sztywne barki/hamstringi = słaby kick-up, banana back i brak pressu. Kevin Cha poświęcił na ten etap ~350 dni. Pancake i skłony — tak, na początku ROBISZ DUŻO."},
+{icon:"💪",name:"MODUŁ 1 — Siła bazowa",sub:"Pike push-up to Twój test wejściowy. Hollow body to kształt handstandu na podłodze."},
+{icon:"🐸",name:"MODUŁ 2 — Balans nisko przy ziemi",sub:"Uczysz się balansować na rękach bez ryzyka. Drabinka frog stand → crane."},
+{icon:"🧱",name:"MODUŁ 3 — Ściana (chest-to-wall)",sub:"Conditioning odwrócony: 60 s przy ścianie = fundament. Przodem do ściany, NIE plecami!"},
+{icon:"🦵",name:"MODUL 4 — Kick-up + bezpieczne spadanie",sub:"Najpierw uczysz się SPADAĆ, potem wchodzić. 25 kick-upów na sesję."},
+{icon:"🚪",name:"MODUL 5 — Odcinanie od ściany",sub:"Toe taps, heel pulls, split-leg — most między ścianą a freestandingiem."},
+{icon:"🎯",name:"MODUL 6 — Freestanding handstand",sub:"10 s → 20 s → 30–45 s. Tu dzieje się magia i tu większość się zniechęca — nie Ty."},
+{icon:"🚀",name:"MODUL 7 — Press handstand",sub:"Z Twojego filmiku + pełne systemy. Wymaga stabilnego HS + mobilności z Modułu 0."},
+{icon:"💪",name:"MODUL 8 — Handstand push-up",sub:"LVL 1–10 + rep ranges. Ruch siłowy: 2–4×/tydzień."}
+];
+const STEPS=[
+// ================= MODUL 0 =================
+{id:"m0a",mod:0,title:"Nadgarstki — prep (codziennie, 3–5 min)",eta:"continuum",goal:"Nadgarstki znoszą pełne obciążenie ciała bez bólu; dłonie płasko, palce powyżej głowy w stretch bez drapania.",
+ex:[
+{name:"Wrist rotations + rocks",reps:"30–60 s",how:"Na kolanach, dłonie płasko, krążenia; potem kołysanie przód-tył na czterech pozycjach palców (palce przód/bok/zewn./wewn.)"},
+{name:"Wrist stretches (prayer, reverse, fingers back)",reps:"po 20–30 s/stronę",how:"Rozciąganie zgięcia i wyprostu nadgarstka; palce do kolan i do zewnątrz"},
+{name:"Fingertip balance / palm raises",reps:"2 × 10",how:"Unosisz kolana trzymając ciężar na dłoniach — budujesz siłę palców (3 punkty balansu)"}],
+tips:["Siedzisz 8h przy biurku? Potrzebujesz WIĘCEJ wrist prep, nie mniej — tight desk-worker wrists to #1 powód rezygnacji (Twyman)","Boli? Przejdź na parallettes — nadgarstek w neutralnej pozycji zamiast 90° (Yellow Dude, STRIQfit)","Rób to PRZED KAŻDĄ sesją — nigdy nie pomijaj"],
+frames:["m8-bentleg"],vids:[{id:"5lStKMq5Chc",t:0,c:Y.wrist||"Wrist Prep — handstands & planche"},{id:"Usp5kdKRc_w",t:0,c:"5-min wrist routine (follow along)"}]},
+{id:"m0b",mod:0,title:"PANCAKE + skłony (klucz dla sztywnych!)",eta:"8–16 tyg",goal:"Dłonie na podłodze w forward fold z prostymi nogami; w pancake klatka/kolana blisko podłogi.",
+ex:[
+{name:"Pancake routine (follow along)",reps:"15 min, 3–5×/tydz.",how:"Straddle fold + pulsowanie; progressive pancake: poduszka pod klatką → coraz niżej"},
+{name:"Forward fold (pike) — pulsowanie",reps:"2–3 min łącznie",how:"Stopy razem lub szerzej (jeśli sztywny — SZERZEJ, to legalne i działa: CF), fold z prostych nóg, dynamiczne pulsy"},
+{name:"Seated pike compression lifts",reps:"4–6 powt.",how:"Siedząc, dłonie przy biodrach, unosisz nogi w kompresji — AKTYWNA elastyczność, nie tylko bierna"}],
+tips:["To NIE opcja —Kevin Cha spędził 350 dni (dzień 140–490) głównie na elastyczności i to odblokowało mu press","Szczypie przy pełnym foldzie? Trzymaj lekkie zgięcie kolana pierwsze 2 tyg, progres co tydzień","Pancake otwiera też straddle press — dwa ptaki jednym kamieniem (CF: straddle press z kompresji)"],
+frames:[],vids:[{id:"zLCHKQVl10g",t:0,c:"Pancake Routine (follow along)"},{id:"bs63okrxH8E",t:0,c:"15-min Pancake (follow along)"},{id:"jeNwE4VXqgs",t:0,c:"Stretches for the INFLEXIBLE (21M views)"}]},
+{id:"m0c",mod:0,title:"Barki — overhead mobility",eta:"4–10 tyg",goal:"Ramiona za głową przy ścianie bez wyginania lędźwi; w HS barki NA uszy bez zapadania.",
+ex:[
+{name:"Overhead shoulder routine",reps:"10 min, 3×/tydz.",how:"Rutyna overhead mobility (wall slides, lat stretch, shoulder flexion drills)"},
+{name:"Butcher's block / elbow bench stretch",reps:"3 × 20 s, 2–3×/tydz.",how:"Łokcie na podwyższeniu, głowa w dół — stretch jak w HS; progres: obciążnik 10–15 lbs (STRIQfit)"},
+{name:"Cat pose deep stretch",reps:"30 s lub 10–15 s in-out",how:"Rozciąganie klatki/barków w zgięciu (Meli)"}],
+tips:["Zapadnięte barki (deep press) = słaby HS i ból — elevation 'shoulders to ears' to podstawa (Meli, Rylie)","Sztywne barki zmuszają do banana back żeby nie upaść — mobilność naprawia linię","Pracuj MOBILNOŚĆ (aktywnie) nie tylko stretch (bierne) — w HS barki PCHAJĄ"],
+frames:["m3-pikehold","m3-elevpike"],vids:[{id:"6XSWhXMzDPU",t:0,c:"Overhead Shoulder Mobility — better handstands"},{id:"J1Fj_xwtKqg",t:0,c:"Shoulder position = straight handstand"}]},
+{id:"m0d",mod:0,title:"Hamstringi + middle split track (opcjonalnie)",eta:"12–20 tyg",goal:"Straight-leg kick-up bez podskoku; (split track) pełny middle split — daje straddle press.",
+ex:[
+{name:"Bent-knee hamstring AIS z gumą",reps:"10–12 × 2 serie/nogę",how:"Active isolated stretching: 2 s hold, wracasz; lekkie rozciąganie, NIE ból (Meli)"},
+{name:"Straight-leg active stretch",reps:"2 × 10–12/nogę",how:"Noga prosta w górę z gumą/towel, powolne opuszczanie"},
+{name:"Middle split program",reps:"codziennie 10 min",how:"4 ćwiczenia dziennie; „Middle splits in 4 months\" = realny timeline (film)"}],
+tips:["Hamstringy = największy czynnik czy w ogóle wbijesz kick-up (Meli)","153 dni do middle splitu — udokumentowane (film); rozciąganie boli, cierpliwość wygrywa","Split track jest OPCJONALNY dla samego HS, ale prawie wymagany dla straddle press"],
+frames:[],vids:[{id:"4RkHIxk-K8Q",t:0,c:"Middle splits in 4 months — 4 exercises"},{id:"Sf7_l3zKtO0",t:0,c:"Middle split in 153 days (proof)"}]},
+// ================= MODUL 1 =================
+{id:"m1a",mod:1,title:"Pike push-up × 10",eta:"2–6 tyg",goal:"10 czystych powtórzeń: biodra wysoko, głowa do podłogi między dłońmi, pełny wyprost.",
+ex:[
+{name:"Pike push-up (kolana zgięte, wersja łatwiejsza)",reps:"build do 10",how:"Z pozycji pike (V odwrócone) uginasz ramiona, głowa idzie do podłogi, pchasz z powrotem. Kolana ugięte = łatwiej (Twój filmik zaczyna tak)"},
+{name:"Pike push-up pełne (nogi proste)",reps:"10",how:"Nogi proste, ciężar maksymalnie na rękach. Jeśli brakuje siły na końcówce — toe-assist (Twyman)"},
+{name:"Single-leg pike push-up",reps:"8",how:"Jedna noga uniesiona — kolejny level z Twojego filmiku"}],
+tips:["Od tego zaczyna się Twój filmik z FB — 10 razy = gotowy na dalej","Elevated (stopy na krześle) to wersja HSPU-track (Austin LVL 3), nie wymagana do HS, ale przyspiesza barki","Głowa SCHODZI między dłońmi, nie przed nie — inaczej uczysz się złego toru"],
+frames:["m1-pikepu-1","m1-pikepu-2","m1-pikepu-nytw","m1-elevpikepu-1"],vids:[{id:"",t:0,c:"🎬 Twój filmik FB — start progresji",fb:"https://www.facebook.com/watch/?v=1619434102896495"},{id:"nyTWXzdNzMs",t:63,c:"STRIQfit — all progressions"}]},
+{id:"m1b",mod:1,title:"Hollow body 30–60 s",eta:"2–6 tyg",goal:"Pełny hollow (ramiona za głową, nogi w górę) 30–60 s, lędźwie PRZYKLEJONE do podłogi.",
+ex:[
+{name:"Tuck hollow",reps:"30–60 s",how:"Kolana do klatki, ramiona wyciągnięte — tuck jest OK dopóki lędźwie na podłodze (Meli)"},
+{name:"Front line drill",reps:"30 s lub 2–3× 20 s",how:"Na brzuchu, ramiona w przód, posterior pelvic tilt — tylko pępek odchodzi (Meli)"},
+{name:"Superman / hollow rocks",reps:"2 × 15–20",how:"Wersje dynamiczne dla urozmaicenia (Yellow Dude)"}],
+tips:["Hollow = 'kształt handstandu, tylko na boku' — bez niego masz banana back w górze","Test: jeśli lędźwie odstają — wróć do tucka; progres: tuck → jedna noga → pełny hollow","~30–40% napięcia wystarczy w HS — maksymalny wysiłek = 20 s i gaszenie (Yellow Dude)"],
+frames:["m1-hollow-1","m1-hollow-3","m1-superman","m1-frontline"],vids:[{id:"QezdZIqmd1k",t:261,c:"Meli — line conditioning"},{id:"u-k3gj6Rlhw",t:120,c:"Yellow Dude — hollow body"}]},
+// ================= MODUL 2 =================
+{id:"m2a",mod:2,title:"Teepee hold → Frog stand 20 s",eta:"3–8 tyg",goal:"Frog stand (kolana na łokciach, stopy w górze) 20 s stabilnie z scapula protraction.",
+ex:[
+{name:"Teepee hold",reps:"akumuluj 1 min",how:"Down dog, przenosisz ciężar na dłonie, stopy tylko do balansu (Rylie)"},
+{name:"Frog stand rocks + leg taps",reps:"sprinty 5–10 s",how:"Kolana zgięte na łokciach, kołysanie; potem jedno-stopa-odrywana (Pigmie, Meli, STRIQfit)"},
+{name:"Frog stand pełny hold",reps:"20 s",how:"Scapula PROTRACTED (plecy zaokrąglone!), wzrok między dłońmi, palce grasują (STRIQfit: mastery 20 s; Meli: 45 s lub 4×10 s)"}],
+tips:["Kolana NIE mogą ślizgać się po łokciach — wciśnij je w wewnętrzną stronę ramienia","Zaokrąglone plecy (protraction) to CECHA, nie błąd — w frog stand patrzymy w dół, przeciwnie niż w HS","Poduszka przed głową = mniej strachu = szybsza nauka (wszyscy to robią)"],
+frames:["m2-teepee-1","m2-teepee-2","m2-frog-rylie","m2-frog-meli"],vids:[{id:"lGIFTWsBXdw",t:18,c:"Rylie — 2 balance exercises"},{id:"QezdZIqmd1k",t:375,c:"Meli — frogstand"},{id:"DZ-ykWBssLo",t:33,c:"Jacob — krok 1"}]},
+{id:"m2b",mod:2,title:"Frog ladder: advanced frog → crane → nose taps",eta:"4–10 tyg",goal:"Crane pose 10–15 s (kolana na TRICEPSACH, ręce proste!) + 5 kontrolnych nose taps.",
+ex:[
+{name:"Advanced frog stand",reps:"15–20 s",how:"Kolana POD łokciami, ciężar wyżej (Jacob krok 2)"},
+{name:"Crane pose",reps:"10–15 s",how:"Kolana na tyłach tricepsów, ramiona PROSTE — niemal mini-handstand (Jacob krok 3)"},
+{name:"Nose taps",reps:"5 kontrolnych",how:"Z frog stand pochylasz się i dotykasz nosem podłogi, wracasz — trening underbalance (Jacob krok 4)"}],
+tips:["Nose taps uczą Cię ratowania underbalance — kluczowa umiejętność zanim polecisz na ścianę","Poduszka/pillow pod nos na start (Jacob)","Crane z prostymi rękami = test czy Twoje barki i palce ogarniają balans na poziomie HS"],
+frames:["m2-advfrog","m2-crane","m2-nosetap"],vids:[{id:"DZ-ykWBssLo",t:168,c:"Jacob — frog ladder"}]},
+// ================= MODUL 3 =================
+{id:"m3a",mod:3,title:"Pike hold → wall walk (chest-to-wall)",eta:"2–6 tyg",goal:"Wchodzisz wall walkiem przodem do ściany; hold z rękami blisko, brzuch dotyka ściany.",
+ex:[
+{name:"Pike hold → elevated pike hold",reps:"20 s",how:"Stopy coraz wyżej (krzesło → stół → ściana) — exposure therapy (STRIQfit mastery 20 s)"},
+{name:"Wall walk chest-to-wall",reps:"3–5 powt.",how:"Tył do ściany w planku? NIE: brzuch do ściany, idziesz rękami w stronę ściany, stopy po ścianie w górę (Yellow Dude)"},
+{name:"CTW hold przodem",reps:"akumuluj 30–60 s",how:"Klatka i uda DOTYKAJĄ ściany, palce pod negocjacją, barki push tall"}],
+tips:["CHEST-to-wall wymusza stacking; BACK-to-wall pozwala oszukać bananem (Yellow Dude, FitnessFAQs)","Nie patrz na stopę/ścianę przed sobą — wzrok między dłońmi (Meli)","Czas odwrócony (time upside down) = single biggest factor. 5 s → 10 s → 30 s → 60 s (Yellow Dude)"],
+frames:["m3-wallwalk-1","m3-wallwalk-2","m3-ctw-twyman","m3-ctw-ff"],vids:[{id:"u-k3gj6Rlhw",t:357,c:"Yellow Dude — wall walks"},{id:"aXDxa79u0xQ",t:282,c:"STRIQfit — pike hold"}]},
+{id:"m3b",mod:3,title:"Chest-to-wall hold 60 s",eta:"4–10 tyg",goal:"Chest-to-wall handstand hold 60 s NIEPRZERWANIE (docelowo 60–90 s, 'możesz prowadzić rozmowę').",
+ex:[
+{name:"CTW hold",reps:"serie 30→45→60 s",how:"Timer, zen, oddech. Kwoty: Twyman 45→60→90 s; FitnessFAQs: 60 s = beginner goal"},
+{name:"Box drills",reps:"3 × 10–30 s",how:"Stopy na pudełku przy ścianie, biodra nad dłońmi — pośredni poziom (Meli)"},
+{name:"Scapula shrugs",reps:"4 × 10",how:"W HS przy ścianie: tylko łopatki pracują w górę-dół (Meli); Buduje elevation"}],
+tips:["To nudne i twarde — ustaw timer, wejdź w 'zen state', oddech (FitnessFAQs)","Shaking = brak wytrzymałości siłowej, nie brak balansu — to conditioning buduje bazę","Chcesz szybciej? Krótsze sesje ale CODZIENNIE > długie 2×/tydz."],
+frames:["m3-boxdrill","m3-scapshrug"],vids:[{id:"pzf6nfzc4lE",t:405,c:"FitnessFAQs — CTW endurance"},{id:"3ef8PUzKpXw",t:105,c:"Twyman — conditioning"}]},
+// ================= MODUL 4 =================
+{id:"m4a",mod:4,title:"Bail: cartwheel + bunny hops",eta:"1–3 tyg",goal:"Cartwheel bail wykonany 20+ razy z pełnego kick-upu — automatycznie, bez myślenia.",
+ex:[
+{name:"Cartwheel bail (z CTW, coraz bliżej ściany)",reps:"10–20 powt.",how:"Jedna ręka ZOSTAJE aż noga dotknie ziemi; obrót w bok. Ćwicz od ściany, potem z free kick-upu (STRIQfit ch. 7, Yellow Dude)"},
+{name:"Bunny hops",reps:"3 × 10, przerwa 1 min",how:"Biodra skaczą NAD dłońmi przód-tył — kondycjonuje strach (Meli)"},
+{name:"Kick-up + IMMEDIATE exit (pirouette)",reps:"10–15 powt.",how:"Wbijasz i OD RAZU wychodzisz — buduje zaufanie do overbalance (Jacob krok 5)"}],
+tips:["Odwrócona logika: najpierw SPADANIE, potem wchodzenie. Strach to główny hamulec dorosłych (Yellow Dude)","Over balance = 'just a cartwheel' — celowo kickuj ZA MOCNO i bailuj, dopóki strach nie zniknie","Underbalance loop (kick za słabo) to pułapka początkujących — świadomie przetestuj oba kierunki"],
+frames:["m4-bail","m4-cartwheel","m4-bunnyhop","m4-bunnyhop2"],vids:[{id:"aXDxa79u0xQ",t:531,c:"STRIQfit — safe bail"},{id:"u-k3gj6Rlhw",t:234,c:"Yellow Dude — fear & overbalance"},{id:"QezdZIqmd1k",t:462,c:"Meli — bunny hops"}]},
+{id:"m4b",mod:4,title:"Kick-up do ściany + progresja",eta:"2–6 tyg",goal:"Trafiash kick-upem do ściany 8/10 razy; split-leg hold przy ścianie 20–40 s.",
+ex:[
+{name:"Progressive kick-ups",reps:"25 łącznie/sesję",how:"Lekko → wyżej → full (FitnessFAQs). Split-leg: jedna noga prowadzi"},
+{name:"Box kick-up",reps:"3 × 5–10/nogę",how:"Klucz na pudełku przy ścianie (Meli) — niższy box = więcej hamstringów"},
+{name:"Wall kick-up (klata do ściany)",reps:"3 × 5–10/nogę",how:"Podobnie bez boxa; nogi razem tylko gdy masz balans (FitnessFAQs 3 poziomy)"}],
+tips:["Noga zakładana PROSTA, palce wskazane — 'get that leg straight as quickly as you can' (FitnessFAQs)","Over i under balance trenuj OBA — równowaga przychodzi z testowania skrajności","Lunge-entry jest mniej kontrolowany: lepiej obie ręce na podłodze od startu (Rylie)"],
+frames:["m4-kickup-levels","m4-boxkickup","m4-wallkickup","m4-splitleg-wall"],vids:[{id:"pzf6nfzc4lE",t:126,c:"FitnessFAQs — 3 kick-up levels"},{id:"QezdZIqmd1k",t:651,c:"Meli — box & wall kick-ups"}]},
+// ================= MODUL 5 =================
+{id:"m5a",mod:5,title:"Toe taps → heel pull → toe pull",eta:"4–10 tyg",goal:"Heel pull i toe pull po 1–5 powt. seriami 3×; czujesz OBIE strony balansu z palców.",
+ex:[
+{name:"Toe taps (split przy ścianie)",reps:"3 × 10/nogę",how:"Jedna stopa odchodzi od ściany i wraca; nawet pół sekundy liczy się (Yellow Dude)"},
+{name:"Heel pull",reps:"3 × 1–5",how:"CTW blisko ściany: odpychasz pięty, łapiesz balans palcami, wracasz (FitnessFAQs)"},
+{name:"Toe pull",reps:"3 × 1–5",how:"Kick overbalance → łapiesz palcami i wracasz; 2 strategie: barkowa + lędźwiowa (FitnessFAQs)"}],
+tips:["Heel pull trenuje ratowanie OVER-balance (padanie w przód), toe pull — UNDER (w tył)","Grip i palce to mięśnie — często one są limitem w ratowaniu overbalance (FitnessFAQs)","Obie strategie toe pull (barki / biodra) — chaos w HS wymaga obu narzędzi"],
+frames:["m5-toetap","m5-heelpull","m5-toepull"],vids:[{id:"pzf6nfzc4lE",t:219,c:"FitnessFAQs — heel & toe pulls"}]},
+{id:"m5b",mod:5,title:"Split-leg freestanding ≥ 5 s",eta:"4–10 tyg",goal:"Kick up away from wall → split-leg freestanding hold ≥ 5 s konsekwentnie.",
+ex:[
+{name:"Split-leg hold przy ścianie",reps:"3 × 20–40 s",how:"Jedna stopa ściana, druga float — budujesz czas bez pełnego wsparcia (FitnessFAQs)"},
+{name:"Kick to split away from wall",reps:"10–15 prób",how:"Kick up AWAY, łapiesz split, balansujesz — niższy środek ciężkości = cheat code (Yellow Dude)"},
+{name:"Staggered hands hack",reps:"podczas prób",how:"Jedna ręka przesunięta w przód, druga w tył — pokrywa przód-tył stabilizację (Pigmie hack)"}],
+tips:["Split-leg jest ŁATWIEJSZY bo COM niżej — używaj tego bez wstydu (Yellow Dude)","Przód-tył pada się częściej niż na boki — stagger hack daje drugą parę hamulców (Pigmie)","Klucz do wejścia: obie dłonie NA podłodze zanim nogi lecą (Rylie)"],
+frames:["m5-splithold","m6-stagger-hack","m6-scissor"],vids:[{id:"u-k3gj6Rlhw",t:409,c:"Yellow Dude — split legs cheat code"},{id:"7EvtMQFlPUQ",t:294,c:"Pigmie — staggered hands hack"}]},
+// ================= MODUL 6 =================
+{id:"m6a",mod:6,title:"Freestanding 10 s 🏆",eta:"2–5 mies od startu (Kevin: dzień 138)",goal:"Freestanding hold ≥ 10 s (obie nogi razem). TAK, to trwa — i tak, da się.",
+ex:[
+{name:"Kick-up do split → złącz nogi",reps:"series 10 prób",how:"Split ≥5 s → powoli złącz nogi. 'Pierwszy hold będzie wyglądał źle. Drugi trochę mniej źle.' (Yellow Dude)"},
+{name:"Freestanding accumulation",reps:"akumuluj 60–90 s/sesję",how:"Krótkie próby, krótkie przerwy; liczy się SUMA czasu odwrócony (Twyman)"},
+{name:"Form w górze: barki do uszu, hollow, palce",reps:"każda próba",how:"Stack: dłonie-barki-biodra-stopy jedna linia; nagrywaj się z BOKU (Rylie)"}],
+tips:["Poziomy STRIQfit: beginner 1–5 s → intermediate 5–20 s → pro 30–45 s","Pomijanie dni OK, ale daily > weekend warrior (skill = grease the groove, Jacob)","Pierwsze 10 s Kevin zdobył w dzień 138 — 4,5 miesiąca CODZIENNEJ praktyki"],
+frames:["m5-freestanding","m6-day138","m6-hold-nytw"],vids:[{id:"BxnbOccGz8s",t:156,c:"Kevin — dzień 138, pierwsze 10 s"},{id:"lXCiK1WKJjg",t:0,c:"Secrets to Learning Handstand"}]},
+{id:"m6b",mod:6,title:"Pro: 30–45 s + kontrola obu kierunków",eta:"+2–4 mies",goal:"Freestanding 30–45 s; wejście i wyjście z over/underbalance na żądanie.",
+ex:[
+{name:"Long hold",reps:"2–3 × max",how:"60–90 s łącznie minimum, cel: 'prowadzenie rozmowy' w górze (Twyman)"},
+{name:"Straddle/tuck/straight combos",reps:"po 20 s każda",how:"Przejścia między kształtami on-off wall (Twyman advanced)"},
+{name:"Micro-corrections z palców",reps:"continuum",how:"Świadome push/pull palcami w izolacji — 'palce = amortyzatory'"}],
+tips:["Mastery wg STRIQfit = 30–45 s — poniżej tego dalej nie idź (press/HSPU będą frustrować)","Wzrok: stale między dłońmi; głowa lekko uniesiona patrzy w palce (STRIQfit/Rylie)","Głowa ci 'puchnie' od krwi? NORMALNE — pauza, odpowietrz, wracaj (Yellow Dude)"],
+frames:["m6-mastery"],vids:[{id:"3ef8PUzKpXw",t:423,c:"Twyman — balance kolumna"},{id:"PFqKbqRGUyY",t:0,c:"Top 10 tips — hold longer (4.8M)"}]},
+// ================= MODUL 7 =================
+{id:"m7a",mod:7,title:"Press basics: compression + lean hold",eta:"4–10 tyg",goal:"Compression lifts 4–6 czystych + shoulder lean hold 10–20 s (stopy prawie nieważkie).",
+ex:[
+{name:"Pike compression przy ścianie",reps:"5 pulsów",how:"Glutes na ścianie, fold od barków (nie lędźwi!), dynamiczne pulsy coraz niżej (CF ex.1)"},
+{name:"Pike compression lifts",reps:"4–6 jakościowych",how:"Siedząc straddle: unosisz nogi w kompresji; easy: kolano-prosto; hard: obie (CF ex.2)"},
+{name:"Shoulder lean hold",reps:"5 s → 10–20 s, 3–4 serie",how:"Forward fold, barki PRZED dłońmi, push tall — stopy 'prawie nieważkie' (CF ex.3)"}],
+tips:["3 złote cue pressa: LEAN forward, SHOULDERS elevated, LEGS close (CF)","Sztywny? Nogi SZERZEJ, żeby dosięgnąć podłogi — legalne i buduje pozycję (CF Krista)","Press to NIE siła ramion — to kompresja + pozycja barków + elastyczność"],
+frames:["m7-pikecomp","m7-pikecomp2","m7-complift","m7-leanhold"],vids:[{id:"0GN-b3Q4dog",t:18,c:"CF — ćwiczenia 1-3"},{id:"z35Vz_jgKqU",t:0,c:"7-min core compression (follow along)"}]},
+{id:"m7b",mod:7,title:"Floats + elevated press (krzesło/ława/boks)",eta:"6–16 tyg",goal:"Straddle float 2–3 s + press z podwyższenia do HS (3 kroki CF); Twój filmik: stołek→ściana→stół.",
+ex:[
+{name:"Straddle press floats",reps:"1 s → 2–3 s",how:"Lean → stopy odlewają się i LATASZ do dłoni. FLOAT nie KICK! (CF ex.4) 'kicking up instead of floating' = błąd"},
+{name:"Elevated press — 3 kroki",reps:"po 5–8 powt.",how:"CF: (1) press&hold, (2) press to HS, (3) press + negative. Stopy coraz niżej"},
+{name:"Twój filmik: schody wysokości",reps:"×3 każdy poziom",how:"stołek → ściana → stół → bez podparcia → 3 pełne negatywy → PRESS YOURS 🎯"}],
+tips:["Kevin: eccentric press przy ścianie → dumbbells → bloki → 1 blok → floor (skalowanie wysokością!)","Negatywy (eccentric) budują wzorzec taniej — 3 powolne zjazdy =_gold (Twój filmik, Summerfunfitness)","Split-leg press jest łatwiejszy niż pike press — zacznij straddle"],
+frames:["m7-float","m7-elevpress","m7-elevpress2","m7-stool","m7-wall","m7-table"],vids:[{id:"0GN-b3Q4dog",t:411,c:"CF — floats + elevated press"},{id:"q4Et783ayZs",t:0,c:"Dave Durante coaches press (1.4M)"},{id:"",t:0,c:"🎬 Twój filmik FB — schody wysokości",fb:"https://www.facebook.com/watch/?v=1619434102896495"}]},
+{id:"m7c",mod:7,title:"Floor press 🎯",eta:"6–18 mies od m6b (Kevin: dzień 781)",goal:"Straddle (lub pike) press to handstand z PODŁOGI, negative też kontrolowany.",
+ex:[
+{name:"Limited ROM press negatives (bloki)",reps:"3–5",how:"Stopy na blokach, zjazd kontrolowany coraz głębiej (Summerfunfitness)"},
+{name:"Pbar/floor straddle press negative",reps:"3–5",how:"Pełny zjazd z HS do standa przez straddle (SFF)"},
+{name:"Floor press attempt",reps:"codziennie kilka",how:"Lean → float → szarp się w górę; filmuj z boku, analizuj stack"}],
+tips:["Pike press (nogi razem) trudniejszy niż straddle — Twój filmik uczy pike, CF zaczyna od straddle","Press fails zwykle na KOMPRESJI (nogi za daleko od ciała) albo barkach (za mało lean)","Freestanding HS musi być automatyczny — press nie może konsumować uwagi na balans"],
+frames:["m7-boxshift","m7-romneg","m7-pbarneg","m7-floorpress","m7-pressfinal"],vids:[{id:"Ifr3QlXRM6I",t:300,c:"SFF — press workout (follow along)"},{id:"BxnbOccGz8s",t:324,c:"Kevin — faza press"}]},
+// ================= MODUL 8 =================
+{id:"m8a",mod:8,title:"HSPU: wall levels (LVL 4–5)",eta:"4–10 tyg od stabilnego HS",goal:"Wall HSPU 5–8 powt. (stomach-to-wall, jedna noga asysta jeśli trzeba).",
+ex:[
+{name:"Pushup → Pike PU → Elevated pike PU",reps:"8–10",how:"LVL 1–3 (Austin) — masz z Modułu 1"},
+{name:"Wall HSPU back-to-wall",reps:"5–8",how:"LVL 4; jedna noga lekko ugięta = minimalna asysta (Twyman)"},
+{name:"Wall HSPU stomach-to-wall",reps:"5–8",how:"LVL 5 — lepsza forma, walk-up the wall po każdiej repie (Austin/Twyman)"}],
+tips:["CTW HSPU nie pozwala bananować — twarde ale uczciwe (Twyman preferuje)","Głowa 'kiss' podłogi lekko — nie crash; eccentric-only wersja na start (slow negative + hold)"],
+frames:["m8-pikepu","m8-wallb2w","m8-wallstw"],vids:[{id:"zh99WcH-WBo",t:180,c:"Austin — LVL 1–5"}]},
+{id:"m8b",mod:8,title:"Rep ranges + FS HSPU + 90°",eta:"3–6 mies",goal:"FS HSPU 3–5 × 3 serie; 90° HSPU 1–2 (skill).",
+ex:[
+{name:"FS HSPU",reps:"3–5 × 3–5 serii",how:"STRENGTH zone (Twyman) — tu spędzasz najwięcej czasu"},
+{name:"FS partial (cel-blok) / deficit (parallettes)",reps:"3–5",how:"Partial ROM z targetem; deficit = pogłębienie (Deep HSPU LVL 7 Austin)"},
+{name:"90° HSPU (dłonie turned out)",reps:"1–2 (skill)",how:"LVL 8–9; pełny ROM; eccentric slow head-kiss jako builder (Twyman)"}],
+tips:["Rep matching (Twyman): 8–10 reps = łatwiejsza progresja (dips/pike PU); 3–5 = harder (deficit); 1–2 = hardest (90°) + 2–3 min rest","Siła ≠ skill: HSPU 2–4×/tydz., BALANS codziennie — nie mieszaj","Deficit wymaga parallettes i już solidnego press/HSPU bazy"],
+frames:["m8-repboard","m8-fs-hspu","m8-deep","m8-90deg","m8-deficit"],vids:[{id:"Bg-rYr5cQ44",t:0,c:"Twyman — rep ranges (tablica)"},{id:"zh99WcH-WBo",t:210,c:"Austin — LVL 6–10"}]}
+];
+// progress model
+const state=JSON.parse(localStorage.getItem("hsprog_v2")||'{"steps":{},"ex":{}}');
+function save(){localStorage.setItem("hsprog_v2",JSON.stringify(state))}
+function etaText(w){if(!w)return "—";if(w.endsWith("continuum"))return "codziennie";if(w.includes("mies"))return w;const n=parseInt(w);if(w.includes("+"))return w;return isNaN(n)?w:(n>=10?`≈${Math.round(n/4.3)} mies`:`${n} tyg`)}
+function weekNum(w){if(!w||w==="continuum"||w.includes("+")||w.includes("mies"))return null;const m=w.match(/(\d+)–(\d+)/);if(m)return[+m[1],+m[2]];const n=parseInt(w);return isNaN(n)?null:[n,n]}
+function render(){
+const app=document.getElementById("app");let html="";
+MODULES.forEach((m,mi)=>{
+html+=`<div class="modhead ${m.flex?'flex':''}"><h2>${m.icon} ${m.name}</h2><div class="sub">${m.sub}</div></div>`;
+STEPS.filter(s=>s.mod===mi).forEach((s,si)=>{
+const idx=STEPS.indexOf(s),done=state.steps[s.id];
+html+=`<div class="step ${done?'done':''} ${state['open'+s.id]?'open':''}" id="step-${s.id}">
+<div class="stephead" onclick="toggle('${s.id}')">
+<div class="num">${done?'✓':(mi+1)+'.'+(si+1)}</div>
+<div class="tt"><b>${s.title}</b><span>Kryterium: ${s.goal.length>110?s.goal.slice(0,110)+'…':s.goal}</span></div>
+<div class="eta">⏱️ ${etaText(s.eta)}</div><div class="chev">▾</div></div>
+<div class="stepbody">`;
+if(s.frames&&s.frames.length){html+=`<div class="gal">`+s.frames.map(f=>`<figure><img loading="lazy" src="${IMG}${f}.jpg" alt="${f}"><figcaption>📋 ${f.replace(/^m\d-/,'').replace(/-/g,' ')}</figcaption></figure>`).join("")+`</div>`;}
+html+=`<table><tr><th></th><th>Ćwiczenie</th><th>Powtórzenia / czas</th><th>Jak</th></tr>`;
+s.ex.forEach((e,ei)=>{
+const key=s.id+":"+ei,exd=state.ex[key];
+html+=`<tr class="exrow ${exd?'done':''}"><td><input type="checkbox" ${exd?'checked':''} onchange="togEx('${key}')"></td><td><b>${e.name}</b></td><td class="reps">${e.reps}</td><td>${e.how}</td></tr>`;});
+html+=`</table><div class="krit">🎯 <b>Przejdź dalej, gdy:</b> ${s.goal}</div>`;
+if(s.tips&&s.tips.length){html+=`<ul class="tips"><b>💡 Tips</b>`+s.tips.map(t=>`<li>${t}</li>`).join("")+`</ul>`;}
+if(s.vids&&s.vids.length){html+=`<div class="vids">`+s.vids.map((v,vi)=>{
+if(v.fb)return `<div class="vbtn" onclick="window.open('${v.fb}','_blank')"><img loading="lazy" src="img/handstand-2026-11-29/david_link.jpg"><div class="play">▶</div><div class="cap">${v.c}</div></div>`;
+return `<div class="vbtn" id="vb-${s.id}-${vi}" onclick="loadYt('${s.id}',${vi},'${v.id}',${v.t})"><img loading="lazy" src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg"><div class="play">▶</div><div class="cap">${v.c} · <span class="src">${v.id}</span></div></div>`;}).join("")+`</div>`;}
+html+=`<button class="donebtn" onclick="togStep('${s.id}')">${done?'↩️ Cofnij zaliczenie':'✅ Etap zaliczony'}</button></div></div>`;});
+});
+app.innerHTML=html;updateProg();}
+function toggle(id){state['open'+id]=!state['open'+id];document.getElementById('step-'+id).classList.toggle('open');}
+function togStep(id){state.steps[id]=!state.steps[id];save();render();}
+function togEx(k){state.ex[k]=!state.ex[k];save();render();}
+function loadYt(sid,vi,vid,t){const el=document.getElementById(`vb-${sid}-${vi}`);if(!el||el.dataset.on)return;el.dataset.on=1;el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${vid}?start=${t||0}&autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe><div class="cap">${el.querySelector('.cap').innerHTML}</div>`;}
+function updateProg(){
+const total=STEPS.length,done=STEPS.filter(s=>state.steps[s.id]).length;
+document.getElementById("pfill").style.width=(done/total*100)+"%";
+document.getElementById("ptxt1").textContent=`${done}/${total} kroków · ${Math.round(done/total*100)}%`;
+let wmin=0,wmax=0,hasNull=false;
+STEPS.filter(s=>!state.steps[s.id]).forEach(s=>{const w=weekNum(s.eta);if(w){wmin+=w[0];wmax+=w[1];}else hasNull=true;});
+const fmt=w=>w>=8?`≈${(w/4.3).toFixed(1)} mies`:`${w} tyg`;
+document.getElementById("ptxt2").textContent=done===total?"🏆 KURS UKOŃCZONY!":`szacunkowo do celu: ${fmt(wmin)}–${fmt(wmax)}${hasNull?" + etapy continuum":""} przy codziennej praktyce`;}
+document.getElementById("reset").onclick=()=>{if(confirm("Wyczyścić cały postęp?")){localStorage.removeItem("hsprog_v2");location.reload();}};
+document.getElementById("alldone").onclick=()=>{STEPS.forEach(s=>state.steps[s.id]=true);save();render();};
+// open first undone step of each module? default: open first step
+state["openm0a"]=true;
+render();
+</script>
+</body>
+</html>

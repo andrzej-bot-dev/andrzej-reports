@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handstand od zera — progresje z powtórzeniami (research z 15 tutoriali)</title>
+<style>
+:root{--bg:#131020;--card:#1d1832;--card2:#251e40;--ink:#ece8f7;--dim:#a89ec8;--acc:#ff9a3d;--acc2:#9a6bff;--ok:#5dd39e;--warn:#ffd166;--bad:#ff6b7a;--line:#3a2f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.55;padding-top:52px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+h1{font-size:1.7em;margin:18px 0 8px;line-height:1.25}
+h2{font-size:1.35em;margin:34px 0 12px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.1em;margin:20px 0 8px;color:var(--acc2)}
+p{margin:8px 0}
+.dim{color:var(--dim)}
+.badge{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:.8em;margin:2px 4px 2px 0;color:var(--dim)}
+.badge.b{color:var(--acc)}
+nav.top{position:fixed;top:0;left:0;right:0;height:52px;background:rgba(19,16,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 14px;overflow-x:auto;z-index:99;white-space:nowrap}
+nav.top a{color:var(--dim);font-size:.85em;padding:6px 10px;border-radius:8px}
+nav.top a:hover{background:var(--card2);color:var(--acc);text-decoration:none}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92em}
+th{background:var(--card2);color:var(--acc);text-align:left;padding:9px 10px;border:1px solid var(--line);vertical-align:top}
+td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vcard img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.vcard .pad{padding:10px 12px}
+.vcard .t{font-weight:600;font-size:.92em;line-height:1.3}
+.vcard .m{font-size:.8em;color:var(--dim);margin-top:4px}
+.stage{border-left:4px solid var(--acc2);background:var(--card);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0}
+.stage h3{margin-top:0;color:var(--acc)}
+.krit{background:var(--card2);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.9em;border:1px solid var(--line)}
+.krit b{color:var(--ok)}
+.tag{display:inline-block;background:#2b2350;color:var(--acc2);border-radius:6px;padding:1px 8px;font-size:.78em;margin-right:6px}
+.reps{color:var(--warn);font-weight:600}
+.totop{position:fixed;bottom:18px;right:18px;background:var(--acc);color:#131020;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:1.3em;text-decoration:none;z-index:98;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.totop:hover{text-decoration:none}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.8em;margin:1px 3px}
+.pill.g{background:rgba(93,211,158,.15);color:var(--ok)}
+.pill.y{background:rgba(255,209,102,.15);color:var(--warn)}
+.pill.r{background:rgba(255,107,122,.15);color:var(--bad)}
+ul{margin:8px 0 8px 20px}
+li{margin:4px 0}
+.big{font-size:1.05em}
+.note{border-left:3px solid var(--warn);background:rgba(255,209,102,.07);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.92em}
+.src{font-size:.78em;color:var(--dim)}
+@media(max-width:640px){.wrap{padding:10px}h1{font-size:1.4em}table{font-size:.85em}}
+</style>
+</head>
+<body>
+<nav class="top">
+<a href="#tldr">TL;DR</a><a href="#coverage">Źródła</a><a href="#path">Mapa 8 etapów</a><a href="#kryteria">Kryteria przejścia</a><a href="#dzien">Plan dnia</a><a href="#form">Technika</a><a href="#press">Press handstand</a><a href="#hspu">HSPU</a><a href="#czas">Timeline</a><a href="#filmy">Filmy</a><a href="#bledy">Błędy</a>
+</nav>
+<div class="wrap">
+
+<h1>🤸 Handstand od zera — pełny poradnik z progresjami i powtórzeniami</h1>
+<p class="dim">Synteza <b>15 tutoriali</b> (≈100 min wideo, ~6,5 mln wyświetleń łącznie + Twój filmik z FB). Przeanalizowane klatka po klatce przez Qwen VL (2338 klatek, 181 batchy) + pełne transkrypcje. Każde kryterium przejścia (ile powtórzeń / ile sekund) pochodzi wprost z konkretnego filmu.</p>
+<p>
+<span class="badge b">📚 Knowledge</span>
+<span class="badge">15 źródeł</span>
+<span class="badge">2338 klatek VL</span>
+<span class="badge">2026-11-29</span>
+</p>
+
+<h2 id="tldr">⚡ TL;DR — cała droga w pigułce</h2>
+<div class="card big">
+<p><b>Ścieżka:</b> Nadgarstki i mobilność → <b>Pike push-up ×10</b> (Twój filmik) → <b>Frog stand 20 s</b> → wchodzenie na ścianę <b>(chest-to-wall 60 s)</b> → kick-up + bezpieczny wybór <b>(cartwheel bail)</b> → odcinanie się od ściany <b>(toe taps, heel pulls 3×1–5)</b> → <b>split-leg hold ≥5 s</b> → freestanding <b>10 s → 30–45 s</b> → <b>press handstand</b> → <b>HSPU</b>.</p>
+<p><b>Najczęstsze kryterium „gotowy na dalej":</b> <span class="reps">20 s podtrzymania</span> pozycji statycznej albo <span class="reps">5–10 czystych powtórzeń</span> ćwiczenia.</p>
+<p><b>Czas realistycznie:</b> pierwsze 10 s freestanding ≈ <b>4–5 miesięcy</b> codziennej praktyki (Kevin Cha: dzień 138); press handstand ≈ <b>2 lata</b> (Kevin: dzień 781). „Handstandy trwają miesiące, nie tygodnie" — Yellow Dude.</p>
+<p><b>Codzienna praktyka 15–20 min</b> (balans) + siła 2–4×/tydz. — to wciska najwięcej postępu (Twyman, Meli).</p>
+</div>
+
+<h2 id="coverage">📋 Coverage table — źródła</h2>
+<table>
+<tr><th>#</th><th>Źródło</th><th>Kanał</th><th>Content</th><th>Status</th></tr>
+<tr><td>1</td><td><a href="https://www.facebook.com/watch/?v=1619434102896495">Twój filmik FB (pike→press, 1 min)</a></td><td>FB</td><td>progresja z repami na ekranie</td><td class="pill g">✅ VL 59 klatek</td></tr>
+<tr><td>2</td><td><a href="https://www.youtube.com/watch?v=nyTWXzdNzMs">Handstand All Progressions 0→FULL</a></td><td>STRIQfit</td><td>13 LEVEL kart, 4:08</td><td class="pill g">✅ VL</td></tr>
+<tr><td>3</td><td><a href="https://www.youtube.com/watch?v=aXDxa79u0xQ">How to Handstand — Beginners to Pro</a></td><td>STRIQfit</td><td>form + mastery criteria, 9:47</td><td class="pill g">✅ VL</td></tr>
+<tr><td>4</td><td><a href="https://www.youtube.com/watch?v=DZ-ykWBssLo">Handstand in 6 Steps</a></td><td>Jacob Juul</td><td>drabinka frog stand, 6:44</td><td class="pill g">✅ VL</td></tr>
+<tr><td>5</td><td><a href="https://www.youtube.com/watch?v=7EvtMQFlPUQ">Learn Handstand Fast — Hacks</a></td><td>Pigmie</td><td>5-min protokół, 7:58</td><td class="pill g">✅ VL</td></tr>
+<tr><td>6</td><td><a href="https://www.youtube.com/watch?v=QezdZIqmd1k">The Real Way — First Handstand</a></td><td>Meli</td><td>full beginner workout z repami, 12:18</td><td class="pill g">✅ VL</td></tr>
+<tr><td>7</td><td><a href="https://www.youtube.com/watch?v=lGIFTWsBXdw">Handstand Tutorial — HOLD it</a></td><td>Rylie Shaw</td><td>stack + balance drills, 3:20</td><td class="pill g">✅ VL</td></tr>
+<tr><td>8</td><td><a href="https://www.youtube.com/watch?v=u-k3gj6Rlhw">Most people learn handstands wrong</a></td><td>Yellow Dude</td><td>ścieżka PIKE→WALL→SPLIT→FREE, 8:20</td><td class="pill g">✅ VL</td></tr>
+<tr><td>9</td><td><a href="https://www.youtube.com/watch?v=3ef8PUzKpXw">Best Daily Practice — All Levels</a></td><td>Paul Twyman</td><td>system 3 kolumn, 12:13</td><td class="pill g">✅ VL</td></tr>
+<tr><td>10</td><td><a href="https://www.youtube.com/watch?v=pzf6nfzc4lE">How I'd Learn Handstands (Starting Over)</a></td><td>FitnessFAQs + Tom Merrick</td><td>kick-up + sample routine z repami, 9:01</td><td class="pill g">✅ VL</td></tr>
+<tr><td>11</td><td><a href="https://www.youtube.com/watch?v=0GN-b3Q4dog">BEST Routine — Press to Handstand</a></td><td>Calisthenics Family</td><td>5 ćwiczeń z repami, 12:55</td><td class="pill g">✅ VL</td></tr>
+<tr><td>12</td><td><a href="https://www.youtube.com/watch?v=Ifr3QlXRM6I">Handstand Press Workout Routine</a></td><td>Summerfunfitness</td><td>follow-along press workout, 10:38</td><td class="pill g">✅ VL</td></tr>
+<tr><td>13</td><td><a href="https://www.youtube.com/watch?v=BxnbOccGz8s">Realistic time to Press (781 dni)</a></td><td>Kevin Cha</td><td>timeline day-by-day, 7:45</td><td class="pill g">✅ VL</td></tr>
+<tr><td>14</td><td><a href="https://www.youtube.com/watch?v=Bg-rYr5cQ44">HSPU Progressions and Rep Range</a></td><td>Paul Twyman</td><td>rep ranges na tablicy, 6:46</td><td class="pill g">✅ VL</td></tr>
+<tr><td>15</td><td><a href="https://www.youtube.com/watch?v=zh99WcH-WBo">HSPU Progression LVL 1–10</a></td><td>Austin Dunham</td><td>10 poziomów HSPU, 6:35</td><td class="pill g">✅ VL</td></tr>
+</table>
+<p class="src">Wszystkie 15/15 COVERED. Metoda: yt-dlp (480p + napisy EN) → ffmpeg 1 klatka/3 s (512 px) → Qwen VL 235B (openrouter) per-frame JSON → destylat per wideo → synteza. Full raw data: <code>~/memory/research/handstand-progression-2026-11/</code></p>
+
+<h2 id="path">🗺️ Mapa drogi — 8 etapów</h2>
+<p class="dim">Każdy etap = konkretne ćwiczenia + kryterium przejścia (skąd: <span class="tag">Twój film</span><span class="tag">STRIQfit</span><span class="tag">Jacob</span><span class="tag">Meli</span><span class="tag">Twyman</span><span class="tag">FitnessFAQs</span><span class="tag">YellowDude</span><span class="tag">Rylie</span><span class="tag">Pigmie</span><span class="tag">Kevin</span><span class="tag">Austin</span><span class="tag">CF</span>)</p>
+
+<div class="stage">
+<h3>Etap 0 — Przygotowanie (codziennie przed wszystkim, 5–10 min)</h3>
+<ul>
+<li><b>Rozgrzewka:</b> trucht/skakanka/rower <span class="reps">5–10 min</span> <span class="tag">Meli</span></li>
+<li><b>Nadgarstki:</b> rotations, around-the-worlds, rozciąganie przedramion <span class="reps">30–60 s</span> <span class="tag">Meli</span><span class="tag">Rylie</span> — siedzisz przy biurku? potrzebujesz więcej prep <span class="tag">Twyman</span></li>
+<li><b>Active windshield openers</b> (barki) <span class="reps">×20</span> <span class="tag">Meli</span></li>
+<li><b>Cat pose</b> (klatka piersiowa/barki): hold <span class="reps">30 s</span> albo in-out <span class="reps">10–15 s</span> <span class="tag">Meli</span></li>
+<li><b>Hamstringy (klucz do kick-up!):</b> bent-knee AIS z gumą <span class="reps">10–12 × 2 serie/nogę</span>, straight-leg <span class="reps">2 × 10–12/nogę</span> <span class="tag">Meli</span>; forward fold + splits combo codziennie <span class="tag">Twyman</span></li>
+</ul>
+<div class="krit">✅ <b>Kryterium:</b> nadgarstki bez bólu pod obciążeniem, dłonie płasko na podłodze w forward fold (pełna stopy) <span class="tag">Kevin</span></div>
+</div>
+
+<div class="stage">
+<h3>Etap 1 — Siła bazowa: pike push-up + hollow body</h3>
+<ul>
+<li><b>Pike push-up</b> (biodra wysoko, głowa do podłogi): <span class="reps">10 powtórzeń</span> = wejście do progresji <span class="tag">Twój film</span>; jeśli 8 za trudne → toe-assist na końcówce <span class="tag">Twyman</span></li>
+<li><b>Elevated pike push-up</b> (stopy na krześle/ławce) — następny poziom <span class="tag">Austin L2–3</span><span class="tag">Twyman</span></li>
+<li><b>Hollow body hold:</b> cel <span class="reps">30–60 s</span>, lędźwie PRZYKLEJONE do podłogi (tuck jeśli trzeba) <span class="tag">Meli</span>; utrzymuj <span class="reps">2–3×/tydz. 3 × 20 s</span> <span class="tag">STRIQfit</span></li>
+<li><b>Front line drill</b> (na brzuchu, posterior pelvic tilt): <span class="reps">30 s</span> lub 2–3 × 20 s <span class="tag">Meli</span></li>
+</ul>
+<div class="krit">✅ <b>Kryterium:</b> <b>10 czystych pike push-upów</b> (Twój filmik) + hollow body 30–60 s</div>
+</div>
+
+<div class="stage">
+<h3>Etap 2 — Balans nisko przy ziemi: frog stand ladder</h3>
+<ul>
+<li><b>Teepee hold</b> (down dog, przenosisz ciężar na ręce): większość ciężaru na dłoniach, stopy tylko do balansu <span class="tag">Rylie</span></li>
+<li><b>Frog stand</b> (kolana na łokcie, scapula protracted, zaokrąglone plecy): rocks → leg taps → full hold. Cel: <span class="reps">20 s</span> <span class="tag">STRIQfit mastery</span> albo <span class="reps">45 s</span> / 4×10 s na jednej nodze <span class="tag">Meli</span>; sprinty <span class="reps">5–10 s</span> <span class="tag">Pigmie</span></li>
+<li><b>Advanced frog stand</b> (kolana POD łokciami): <span class="reps">15–20 s</span> <span class="tag">Jacob</span></li>
+<li><b>Crane pose</b> (kolana na tricepsach, proste ręce): <span class="reps">10–15 s</span> <span class="tag">Jacob</span></li>
+<li><b>Nose taps</b> z frog stand (kontrola underbalance): <span class="reps">5 kontrolnych</span> <span class="tag">Jacob</span></li>
+</ul>
+<div class="krit">✅ <b>Kryterium:</b> frog stand 20 s stabilnie (STRIQfit/Jacob ladder) + 5 nose taps</div>
+</div>
+
+<div class="stage">
+<h3>Etap 3 — Ściana: chest-to-wall conditioning</h3>
+<ul>
+<li><b>Pike hold</b>: <span class="reps">20 s</span> → <b>elevated pike hold</b> (stopy na podwyższeniu): <span class="reps">20 s</span> → coraz wyżej <span class="tag">STRIQfit mastery</span></li>
+<li><b>Wall walk</b> <b>chest-to-wall</b> (przodem do ściany! wymusza stacking, back-to-wall = banana back cheat) <span class="tag">YellowDude</span><span class="tag">FitnessFAQs</span></li>
+<li><b>Chest-to-wall hold:</b> 45 s → <span class="reps">60 s</span> → <span class="reps">60–90 s</span> („możesz prowadzić rozmowę") <span class="tag">Twyman</span>; beginner goal <span class="reps">60 s</span> <span class="tag">FitnessFAQs</span>; serie <span class="reps">30–60 s</span> <span class="tag">Meli</span></li>
+<li><b>Scapula shrugs</b> (stojąc ręce w górę): <span class="reps">4 × 10</span> <span class="tag">Meli</span></li>
+<li><b>Box drills</b> (stopy na pudełku przy ścianie, biodra nad dłońmi): <span class="reps">3 × 10–30 s</span> <span class="tag">Meli</span></li>
+</ul>
+<div class="krit">✅ <b>Kryterium:</b> chest-to-wall handstand <b>60 s</b> (FitnessFAQs/Twyman) — masz fundament siłowy żeby uczyć się balansu</div>
+</div>
+
+<div class="stage">
+<h3>Etap 4 — Kick-up + bezpieczne spadanie</h3>
+<ul>
+<li><b>Bail najpierw!</b> Cartwheel bail: jedna ręka zostaje na podłodze aż noga dotknie ziemi <span class="tag">STRIQfit</span>; ćwicz od chest-to-wall, coraz bliżej <span class="tag">YellowDude</span></li>
+<li><b>Bunny hops</b> (biodra skaczą nad dłońmi): <span class="reps">3 × 10</span>, przerwa 1 min <span class="tag">Meli</span></li>
+<li><b>Progressive kick-ups:</b> lekko → trochę wyżej → full; split-leg <span class="tag">FitnessFAQs</span>; <span class="reps">25 łącznie</span> na sesję <span class="tag">FitnessFAQs</span></li>
+<li><b>Box kick-up</b> (klucz na pudełku przy ścianie): <span class="reps">3 × 5–10/nogę</span> <span class="tag">Meli</span></li>
+<li><b>Wall kick-up</b> (klata do ściany): <span class="reps">3 × 5–10/nogę</span> <span class="tag">Meli</span></li>
+<li><b>Kick-up + immediate exit</b> (pirouette out): buduje zaufanie do overbalance <span class="tag">Jacob</span></li>
+</ul>
+<div class="krit">✅ <b>Kryterium:</b> regularnie trafiaś kick-upem do ściany + cartwheel bail jest automatyczny; kick-up w lunge przy ścianie bez trema <span class="tag">FitnessFAQs</span></div>
+</div>
+
+<div class="stage">
+<h3>Etap 5 — Odcinanie od ściany</h3>
+<ul>
+<li><b>Toe taps</b> (split przy ścianie, odepnij stopę i wróć): nawet pół sekundy liczy się <span class="tag">YellowDude</span></li>
+<li><b>Split-leg hold przy ścianie</b> (jedna stopa na ścianie): <span class="reps">3 × 20–40 s</span> <span class="tag">FitnessFAQs</span></li>
+<li><b>Heel pull</b> (odpychasz pięty od ściany, palce łapią): <span class="reps">3 × 1–5</span> <span class="tag">FitnessFAQs</span></li>
+<li><b>Toe pull</b> (wracasz ze spadania do przodu palcami; strategia barkowa + lędźwiowa): <span class="reps">3 × 1–5</span> <span class="tag">FitnessFAQs</span></li>
+<li><b>Split-leg freestanding</b> z kick-upu od ściany: cheat code — niższy środek ciężkości <span class="tag">YellowDude</span></li>
+</ul>
+<div class="krit">✅ <b>Kryterium:</b> split-leg hold <b>≥5 s konsekwentnie</b> → zaczynasz łączyć nogi <span class="tag">YellowDude</span></div>
+</div>
+
+<div class="stage">
+<h3>Etap 6 — Freestanding handstand 🎯</h3>
+<ul>
+<li>Poziomy wg STRIQfit: <b>Beginner 1–5 s → Intermediate 5–20 s → Pro 30–45 s</b></li>
+<li>Pierwszy kamień milowy: <b>10 s</b> (Kevin: dzień 138 codziennej praktyki)</li>
+<li>Cel docelowy codziennej praktyki: <span class="reps">60–90 s</span> łącznie, z wejściami over/underbalance na żądanie <span class="tag">Twyman</span></li>
+<li>Kombosy (advanced): tuck ↔ straddle ↔ straight, on/off wall <span class="tag">Twyman</span></li>
+<li>Czas odwrócony (time upside down) = <b>single biggest factor</b> — 5 s → 10 s → 30 s <span class="tag">YellowDude</span></li>
+</ul>
+<div class="krit">✅ <b>Kryterium mistrzostwa:</b> 30–45 s czysty freestanding (STRIQfit „Pro"); balansujesz both directions (over+under) <span class="tag">Twyman</span></div>
+</div>
+
+<div class="stage">
+<h3>Etap 7 — Press handstand (→ szczegóły w sekcji Press)</h3>
+<p>Zaczynasz gdy freestanding jest stabilny. Twój filmik z FB to gotowa progresja wejściowa; pełny system 5 ćwiczeń od Calisthenics Family + follow-along Summerfunfitness.</p>
+</div>
+
+<div class="stage">
+<h3>Etap 8 — Handstand push-up (→ szczegóły w sekcji HSPU)</h3>
+<p>LVL 1–10 wg Austina Dunhama + rep range'y wg Twymana (8–10 / 3–5 / 1–2).</p>
+</div>
+
+<h2 id="kryteria">🎯 Kryteria przejścia — tabela zbiorcza „kiedy jestem gotowy na dalej"</h2>
+<table>
+<tr><th>Ćwiczenie</th><th>Kryterium przejścia</th><th>Źródło</th></tr>
+<tr><td>Pike push-up</td><td class="reps">10 powt.</td><td>Twój filmik FB</td></tr>
+<tr><td>Single-leg pike push-up</td><td class="reps">8 powt.</td><td>Twój filmik FB</td></tr>
+<tr><td>One-legged pike push-up</td><td class="reps">6 powt.</td><td>Twój filmik FB</td></tr>
+<tr><td>L-sit → tuck lift</td><td class="reps">6 powt.</td><td>Twój filmik FB</td></tr>
+<tr><td>Forward-fold → HS lift</td><td class="reps">4 powt.</td><td>Twój filmik FB</td></tr>
+<tr><td>HS negatives (ściana/height)</td><td class="reps">3 powolne</td><td>Twój filmik FB</td></tr>
+<tr><td>Frog stand</td><td class="reps">20 s</td><td>STRIQfit; Jacob</td></tr>
+<tr><td>Advanced frog stand</td><td class="reps">15–20 s</td><td>Jacob</td></tr>
+<tr><td>Crane pose</td><td class="reps">10–15 s</td><td>Jacob</td></tr>
+<tr><td>Nose taps</td><td class="reps">5 kontrolnych</td><td>Jacob</td></tr>
+<tr><td>Pike hold / elevated</td><td class="reps">20 s</td><td>STRIQfit</td></tr>
+<tr><td>Chest-to-wall HS</td><td class="reps">60 s (docelowo 60–90 s)</td><td>FitnessFAQs; Twyman</td></tr>
+<tr><td>Hollow body</td><td class="reps">30–60 s</td><td>Meli; Twyman</td></tr>
+<tr><td>Bunny hops</td><td class="reps">3 × 10</td><td>Meli</td></tr>
+<tr><td>Box/wall kick-ups</td><td class="reps">3 × 5–10/nogę</td><td>Meli</td></tr>
+<tr><td>Split-leg hold</td><td class="reps">3 × 20–40 s; ≥5 s free = łącz nogi</td><td>FitnessFAQs; YellowDude</td></tr>
+<tr><td>Heel / toe pull</td><td class="reps">3 × 1–5</td><td>FitnessFAQs</td></tr>
+<tr><td>Freestanding</td><td class="reps">10 s → 20 s → 30–45 s</td><td>Kevin; STRIQfit</td></tr>
+<tr><td>Compression lifts (press)</td><td class="reps">4–6 jakościowych</td><td>Calisthenics Family</td></tr>
+<tr><td>Shoulder lean hold (press)</td><td class="reps">5 s → 10–20 s × 3–4 serie</td><td>Calisthenics Family</td></tr>
+<tr><td>Straddle press float</td><td class="reps">1 s → 2–3 s</td><td>Calisthenics Family</td></tr>
+<tr><td>Pike compression pulsy</td><td class="reps">5 pulsów</td><td>Calisthenics Family</td></tr>
+</table>
+
+<h2 id="dzien">📅 Plan dnia (15–20 min, codziennie)</h2>
+<p>Trzy kolumny codziennej praktyki wg Twymana: <b>Mobilność + Conditioning + Balance</b>. „Uczyliśmy się chodzić codziennie, nie 2× w tygodniu".</p>
+<div class="grid">
+<div class="card"><h3>Variant A — Beginner (Meli, level 1 z 7)</h3>
+<ul><li>5–10 min rozgrzewka + mobilność (windshield ×20, cat 30 s, hamstring AIS 2×10–12/nogę, nadgarstki 30–60 s)</li><li>Tuck hollow <span class="reps">30–60 s</span></li><li>Front line drill <span class="reps">30 s</span></li><li>Frog stand <span class="reps">45 s</span> lub 4×10 s</li><li>Bunny hops <span class="reps">3 × 10</span></li><li>Scapula shrugs <span class="reps">4 × 10</span></li><li>Box kick-up <span class="reps">3 × 5–10/nogę</span></li><li>Wall kick-up <span class="reps">3 × 5–10/nogę</span></li></ul></div>
+<div class="card"><h3>Variant B — Kick-up focus (FitnessFAQs sample routine)</h3>
+<ul><li><b>Kick-up: <span class="reps">25 łącznie</span></b></li><li>Split-leg balance <span class="reps">3 × 20–40 s</span></li><li>Heel pull <span class="reps">3 × 1–5</span></li><li>Toe pull <span class="reps">3 × 1–5</span></li><li>Wall handstand <span class="reps">2 × max hold</span></li></ul>
+<p class="dim">+ autoregulacja na start: buduj do tych objętości stopniowo.</p></div>
+<div class="card"><h3>Variant C — Intermediate/Advanced (Twyman)</h3>
+<ul><li>Mobilność: wrist prep, forward fold, hang, split combo</li><li>Conditioning: chest-to-wall <span class="reps">60–90 s</span></li><li>Balance: kick-up + heel pull + toe pull, freestanding <span class="reps">60–90 s</span> łącznie</li><li>Advanced: straddle/tuck/straight combos on-off wall</li></ul>
+<p class="dim">Siła (HSPU/press/planche): <b>2–4×/tydzień</b> jako trening, NIE codziennie.</p></div>
+</div>
+
+<h2 id="form">🧘 Technika — checklist (wszystko co robi różnicę)</h2>
+<table>
+<tr><th>Element</th><th>Wykonanie</th><th>Źródło</th></tr>
+<tr><td><b>3 punkty balansu dłoni</b></td><td>opuszki palców / knykcie / śród dłonie — palce „grasują" podłoże (claw); opuszki = hamulec przed padnięciem w przód, śród dłonie = przed padnięciem w tył</td><td>STRIQfit; YellowDude; Rylie</td></tr>
+<tr><td><b>Punkt balansu</b></td><td>całe ciało minimalnie pochylone KU PALCOM, palce kontrują — nie „idealnie pionowo"</td><td>Pigmie</td></tr>
+<tr><td><b>Łokcie</b></td><td>zablokowane na full extension — „opierasz się na kości, nie na mięśniu"</td><td>STRIQfit; YellowDude</td></tr>
+<tr><td><b>Barki</b></td><td>elevated — wpchnięte w KIERUNEK USZU (shoulders over ears); nie zapadają się (deep press = słaby HS)</td><td>STRIQfit; Rylie; Meli</td></tr>
+<tr><td><b>Core</b></td><td>hollow: posterior pelvic tilt, ~30–40% napięcia, zero banana back; lędźwie płaskie</td><td>YellowDude; STRIQfit</td></tr>
+<tr><td><b>Nogi</b></td><td>uda ściskane razem, palce wskazane — „bądź patykiem, nie liną"</td><td>YellowDude; STRIQfit</td></tr>
+<tr><td><b>Wzrok</b></td><td>punkt MIĘDZY dłońmi / środek indeksów — stały reference point</td><td>STRIQfit; Rylie; Meli</td></tr>
+<tr><td><b>Głowa</b></td><td>lekko uniesiona, patrzysz na palce (nie neutral, nie wypchnięta)</td><td>Rylie</td></tr>
+<tr><td><b>Stack</b></td><td>dłonie–barki–biodra–stopy jedna linia; nagrywaj się z boku (drill na łóżku/pudełku)</td><td>Rylie</td></tr>
+<tr><td><b>Chest-to-wall &gt; back-to-wall</b></td><td>back-to-wall pozwala „oszukiwać" banana back; chest-to-wall wymusza stacking; jeśli back-to-wall → jedna noga ugięta jako asysta</td><td>YellowDude; FitnessFAQs; Twyman</td></tr>
+<tr><td><b>Bail</b></td><td>cartwheel/kurbała: jedna ręka ZOSTAJE aż noga dotknie ziemi; ćwicz z chest-to-wall coraz bliżej ściany</td><td>STRIQfit; YellowDude</td></tr>
+<tr><td><b>Oddech</b></td><td>normalny; ćwicz licząc 1–10 w pike holdzie</td><td>STRIQfit</td></tr>
+</table>
+
+<h2 id="press">🚀 Press handstand</h2>
+<div class="note"><b>Twój filmik z FB to kompletna progresja wejściowa (pike press):</b> pike push-up <span class="reps">×10</span> → single-leg pike PU <span class="reps">×8</span> → one-legged pike <span class="reps">×6</span> → L-sit→tuck <span class="reps">×6</span> → forward-fold→lift <span class="reps">×4</span> → negatives <span class="reps">×3</span> → HS z uniesieniem nogi <span class="reps">×3</span> → stopy na stołku → ściana → stopy na stole → bez podparcia → 3 pełne negatives → <b>„Pike to Handstand Is YOURS!"</b></div>
+
+<h3>Pełny system 5 ćwiczeń (Calisthenics Family)</h3>
+<ol>
+<li><b>Pike compression (mobilność):</b> plecy przy ścianie, ramiona wyciągnięte, fold od barków (nie lędźwi!), dynamiczne pulsy <span class="reps">×5</span></li>
+<li><b>Pike compression lifts (aktywna mobilność):</b> siedząc w straddle, dłonie przed biodrami, unosisz nogi w kompresji <span class="reps">4–6 jakościowych powt.</span>; easy: kolano→wyprost; hard: obie nogi naraz</li>
+<li><b>Shoulder lean hold:</b> forward fold, barki PRZED dłońmi, push tall, stopy „prawie nieważkie" <span class="reps">5 s → 10–20 s</span>, <span class="reps">3–4 serie</span>, przerwa 30 s; easy: nogi szerzej</li>
+<li><b>Straddle press floats:</b> lean + unosisz stopy i przyciągasz je do dłoni — <b>float, nie kick!</b> <span class="reps">1 s → 2–3 s</span>; easy: hand taps do przodu</li>
+<li><b>Elevated HS press (ława/boks):</b> step 1 press&hold → step 2 press to HS → step 3 press + negative; potem obniżasz wysokość aż do podłogi</li>
+</ol>
+<p><b>3 najważniejsze cue:</b> lean forward, shoulders elevated, legs close to body.</p>
+
+<h3>Follow-along press workout (Summerfunfitness) — elementy</h3>
+<p class="dim">Warm-up: downward dog jumps, wrist prep, scap push-ups + single-arm modified → core: elbow-supported straddle kicks, hollow hip circles, leg lowering → kneeling shoulder elevation z blokiem → dynamic pancake → kick-ups + holds (8 cue'ów na ekranie) → <b>box-assisted press shifts</b> → <b>limited ROM press negatives</b> (stopy na blokach) → limited ROM press lifts → pbar straddle press negative → split-leg press negative → pike HS press neg → L-sit → planche leans</p>
+
+<h3>Realistyczny timeline press (Kevin Cha, 781 dni)</h3>
+<ul>
+<li><b>Faza 1 (dzień 1–138):</b> nauka handstandu — ściana → pierwsze freestanding 10 s</li>
+<li><b>Faza 2 (dzień 140–490):</b> mobilność/splits — „stiff" → pełny forward fold, straddle</li>
+<li><b>Faza 3 (dzień 491–781):</b> compression strength — eccentric press przy ścianie → elevated presses (dumbbells/bloki/box) → press z 1 blokiem → <b>pełny press dzień 781</b></li>
+</ul>
+<p><b>Łącznie 750+ dni.</b> Ale:Kevin zaczął od zera jako „najsztywniejszy człowiek"; z lepszą mobilnością dużo szybciej.</p>
+
+<h2 id="hspu">💪 Handstand push-up</h2>
+<h3>10 poziomów (Austin Dunham)</h3>
+<ol>
+<li><b>Push-up</b> — baza</li>
+<li><b>Pike push-up</b></li>
+<li><b>Elevated pike push-up</b> (stopy na ławce)</li>
+<li><b>Wall HSPU back-to-wall</b></li>
+<li><b>Wall HSPU stomach-to-wall</b> (lepsza forma)</li>
+<li><b>Freestanding HSPU</b></li>
+<li><b>Deep HSPU</b> (na parallettes, głowa poniżej dłoni)</li>
+<li><b>90° HSPU</b> (dłonie obrócone na zewnątrz, pełny ROM)</li>
+<li><b>90° deficit HSPU</b> (parallettes + wysokość)</li>
+<li><b>Planche-transition HSPU</b> (poziom „Goku")</li>
+</ol>
+
+<h3>Rep ranges — jak dobierać intensywność (Paul Twyman)</h3>
+<table>
+<tr><th>Strefa</th><th>Reps</th><th>Ćwiczenia</th><th>Cel</th></tr>
+<tr><td>Objętość</td><td class="reps">8–10</td><td>Dips, Pike PU, FS HSPU (toe-assist na finisz jeśli trzeba)</td><td>hypertrofia/warmup; 2–3 serie</td></tr>
+<tr><td><b>Siła</b></td><td class="reps">3–5 × 3–5 serii</td><td>Elevated Pike PU, FS partial HSPU (cel-blok), FS deficit HSPU</td><td>„tu chcemy wisieć najdłużej"</td></tr>
+<tr><td>Skill</td><td class="reps">1–2</td><td>Wall HSPU eccentric (slow head-kiss + 2–3 s hold na dole), Wall HSPU (chest-to-wall, slide-up), 90° HSPU</td><td>technika pod cel</td></tr>
+</table>
+<p>Przerwa między strefami <span class="reps">2–3 min</span>. Partial range: „head kiss" na bloku — za wysoko? blok niżej; za łatwo? blok niżej jeszcze. HSPU to ruch SIŁOWY: trening 2–4×/tydzień, nie codziennie <span class="tag">Twyman</span>.</p>
+
+<h2 id="czas">⏳ Realistyczny timeline</h2>
+<table>
+<tr><th>Kamień milowy</th><th>Czas (codzienna praktyka)</th><th>Źródło</th></tr>
+<tr><td>Pierwszy frog stand 20 s</td><td>tygodnie</td><td>Jacob/STRIQfit ladder</td></tr>
+<tr><td>Chest-to-wall 60 s</td><td>~1–3 mies.</td><td>FitnessFAQs/Twyman</td></tr>
+<tr><td><b>Pierwszy freestanding 10 s</b></td><td><b>dzień 138 (Kevin) ≈ 4,5 mies.</b></td><td>Kevin Cha</td></tr>
+<tr><td>Pro hold 30–45 s</td><td>kolejne miesiące</td><td>STRIQfit; Twyman</td></tr>
+<tr><td><b>Press handstand</b></td><td><b>dzień 781 (Kevin) ≈ 2+ lata</b> (od zera, ze sztywną mobilnością)</td><td>Kevin Cha</td></tr>
+<tr><td>HSPU freestanding</td><td>po stabilnym HS, individualne</td><td>Austin/Twyman</td></tr>
+</table>
+<p class="dim">„Handstands take months, not weeks. Most people quit because they expect a freestanding hold in 30 days." — Yellow Dude. Codzienna praktyka 15–20 min &gt; 2 długie treningi w tygodniu (skill = grease the groove).</p>
+
+<h2 id="filmy">🎬 Wszystkie 15 filmów</h2>
+<div class="grid">
+<div class="vcard"><a href="https://www.facebook.com/watch/?v=1619434102896495"><img src="img/handstand-2026-11-29/david_link.jpg" loading="lazy" alt="Twój filmik FB"></a><div class="pad"><div class="t">Twój filmik FB — Pike→Press progresja z repami</div><div class="m">FB · 1 min · 10→8→6→6→4→3→3→stool→wall→table→free</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=nyTWXzdNzMs"><img src="img/handstand-2026-11-29/nyTWXzdNzMs.jpg" loading="lazy" alt="Handstand All Progressions"></a><div class="pad"><div class="t">Handstand All Progressions — 0 to FULL</div><div class="m">STRIQfit · 4:08 · 13 LEVEL kart</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=aXDxa79u0xQ"><img src="img/handstand-2026-11-29/aXDxa79u0xQ.jpg" loading="lazy" alt="How to Handstand"></a><div class="pad"><div class="t">How to Handstand — Absolute Beginners to Pro</div><div class="m">STRIQfit · 9:47 · 811k views · mastery = 20 s</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=DZ-ykWBssLo"><img src="img/handstand-2026-11-29/DZ-ykWBssLo.jpg" loading="lazy" alt="6 Steps"></a><div class="pad"><div class="t">Learn the Handstand in 6 Steps (Complete System)</div><div class="m">Jacob Juul · 6:44 · frog stand ladder</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=7EvtMQFlPUQ"><img src="img/handstand-2026-11-29/7EvtMQFlPUQ.jpg" loading="lazy" alt="Hacks"></a><div class="pad"><div class="t">Learn to Achieve a Handstand Fast — Hacks</div><div class="m">Pigmie · 7:58 · 2,35M views · 5-min protokół</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=QezdZIqmd1k"><img src="img/handstand-2026-11-29/QezdZIqmd1k.jpg" loading="lazy" alt="Real Way"></a><div class="pad"><div class="t">The Real Way To Get Your First Handstand</div><div class="m">Meli · 12:18 · 962k views · full workout z repami</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=lGIFTWsBXdw"><img src="img/handstand-2026-11-29/lGIFTWsBXdw.jpg" loading="lazy" alt="HOLD it"></a><div class="pad"><div class="t">Handstand Tutorial (ACTUALLY help you HOLD it)</div><div class="m">Rylie Shaw · 3:20 · 1,15M views · stack</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=u-k3gj6Rlhw"><img src="img/handstand-2026-11-29/u-k3gj6Rlhw.jpg" loading="lazy" alt="Wrong"></a><div class="pad"><div class="t">Most people learn handstands wrong</div><div class="m">Yellow Dude · 8:20 · 1,79M views · Pike→Wall→Split→Free</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=3ef8PUzKpXw"><img src="img/handstand-2026-11-29/3ef8PUzKpXw.jpg" loading="lazy" alt="Daily Practice"></a><div class="pad"><div class="t">The Best Handstand Daily Practice — All Levels</div><div class="m">Paul Twyman · 12:13 · system 3 kolumn</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=pzf6nfzc4lE"><img src="img/handstand-2026-11-29/pzf6nfzc4lE.jpg" loading="lazy" alt="Starting Over"></a><div class="pad"><div class="t">How I'd Learn Handstands (If Starting Over)</div><div class="m">FitnessFAQs · 9:01 · 862k views · sample routine</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=0GN-b3Q4dog"><img src="img/handstand-2026-11-29/0GN-b3Q4dog.jpg" loading="lazy" alt="Press FAST"></a><div class="pad"><div class="t">BEST Routine to Learn Press to Handstand FAST</div><div class="m">Calisthenics Family · 12:55 · 5 ćwiczeń z repami</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=Ifr3QlXRM6I"><img src="img/handstand-2026-11-29/Ifr3QlXRM6I.jpg" loading="lazy" alt="Press Routine"></a><div class="pad"><div class="t">Handstand Press Workout Routine</div><div class="m">Summerfunfitness · 10:38 · 374k views · follow-along</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=BxnbOccGz8s"><img src="img/handstand-2026-11-29/BxnbOccGz8s.jpg" loading="lazy" alt="781 days"></a><div class="pad"><div class="t">Realistic time it takes to Press to Handstand</div><div class="m">Kevin Cha · 7:45 · 945k views · 781 dni day-by-day</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=Bg-rYr5cQ44"><img src="img/handstand-2026-11-29/Bg-rYr5cQ44.jpg" loading="lazy" alt="Rep Range"></a><div class="pad"><div class="t">HSPU Progressions and Rep Range</div><div class="m">Paul Twyman · 6:46 · 8–10 / 3–5 / 1–2</div></div></div>
+<div class="vcard"><a href="https://www.youtube.com/watch?v=zh99WcH-WBo"><img src="img/handstand-2026-11-29/zh99WcH-WBo.jpg" loading="lazy" alt="LVL 1-10"></a><div class="pad"><div class="t">Handstand Pushups Progression — LVL 1–10</div><div class="m">Austin Dunham · 6:35 · pushup → 90° deficit</div></div></div>
+</div>
+
+<h2 id="bledy">⚠️ Najczęstsze błędy (wszystkie 15 filmów w jednym)</h2>
+<ul>
+<li><b>Banana back</b> — brak posterior pelvic tilt; fix: hollow body 30–60 s, chest-to-wall</li>
+<li><b>Kick za słaby (underbalance loop)</b> — strach przed overbalance; fix: cartwheel bail najpierw, celowo kickuj ZA MOCNO i bail'uj — „over balance to tylko cartwheel" <span class="tag">YellowDude</span></li>
+<li><b>Ściana jako kołyska</b> — back-to-wall hold z bananem; fix: chest-to-wall</li>
+<li><b>Zapadnięte barki</b> — brak elevation; fix: scapula shrugs 4×10, butcher's block <span class="tag">STRIQfit</span></li>
+<li><b>Pomijanie mobilności</b> — sztywne hamstringy = słaby kick-up i brak pressu; to była faza 2 u Kevina (350 dni!)</li>
+<li><b>Siła zamiast skillu</b> — handstand to balanced-dominance skill: codzienna krótka praktyka &gt; mocne treningi 2×/tydz. <span class="tag">Jacob</span><span class="tag">Twyman</span></li>
+<li><b>Nadgarstki bez prep</b> — #1 powód odpuszczania na starcie; parallettes jako opcja ratunkowa <span class="tag">YellowDude</span><span class="tag">STRIQfit</span></li>
+<li><b>Press przez kick</b> — kick zamiast float w pressie nie buduje siły <span class="tag">CF</span></li>
+<li><b>Glutes clenched w HS</b> — prowadzi do archu; napięcie w core tak, w pośladkach nie <span class="tag">Jacob</span></li>
+</ul>
+
+<h2>🧾 Metodologia</h2>
+<p class="src">Pobranie: yt-dlp 480p + auto-napisy EN (15/15). Analiza wizualna: ffmpeg 1 klatka/3 s (512 px) → 2338 klatek → Qwen VL 235B-A22B-Instruct (OpenRouter), 181 batchów, 0 błędów, per-frame JSON (ćwiczenie, faza, cues, tekst na ekranie, sprzęt). Tekst: VTT → timestamped transcripts. Synteza: destylaty per wideo (VL + lektor merged per segment) → ten raport. Cost: ~$1 (VL) + transfer. Raw: <code>~/memory/research/handstand-progression-2026-11/</code></p>
+<p class="src">⚠️ Repty/hold times to kryteria Z FILMÓW (cytowane wiernie z on-screen text lub lektora). Różne szkoły = różne liczby; gdzie się różnią, podaję zakres. To nie jest porada medyczna — nadgarstki/barki ćwicz z głową, bail ćwicz z poduszką na starcie.</p>
+
+<p class="dim" style="margin-top:30px">Research: Andrzej 🤖 · 2026-11-29 · 15 źródeł · dark mode · miniatury lokalne</p>
+</div>
+<a href="#" class="totop">↑</a>
+</body>
+</html>

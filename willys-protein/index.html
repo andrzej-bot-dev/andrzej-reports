@@ -39,6 +39,18 @@ select:focus{border-color:var(--yellow)}
 .chip{border:1px solid #3a3a3f; background:transparent; color:var(--muted); padding:6px 12px; border-radius:999px; font-size:.8rem; font-weight:600; cursor:pointer; white-space:nowrap; transition:.15s}
 .chip:hover{border-color:var(--yellow); color:var(--text)}
 .chip.active{background:var(--yellow); border-color:var(--yellow); color:#000}
+.chip b{opacity:.7; font-weight:800; margin-left:2px}
+.chip.leaf b{color:var(--muted); opacity:1}
+
+/* TREE */
+.tree{padding-top:12px}
+.trail{display:flex; flex-wrap:wrap; align-items:center; gap:2px; font-size:.83rem; padding:0 0 10px}
+.crumb{background:transparent; border:none; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; padding:4px 7px; border-radius:8px; max-width:100%; text-align:left}
+.crumb:hover{background:var(--card2)}
+.crumb.cur{color:var(--yellow); cursor:default}
+.sep{color:#555; font-weight:800; padding:0 1px}
+.crumb-count{font-size:.72rem; color:var(--muted); margin-left:4px; font-weight:600}
+.chip-empty{font-size:.8rem; color:var(--muted); padding:4px 2px}
 .stats{font-size:.78rem; color:var(--muted); padding:6px 0 10px}
 
 /* GRID */
@@ -120,7 +132,10 @@ footer{border-top:1px solid #26262a; padding:20px 0 30px; color:var(--muted); fo
 <main class="wrap">
   <!-- PRODUCTS VIEW -->
   <section id="view-products">
-    <div class="chips" id="cats"></div>
+    <div class="tree" id="tree">
+      <div class="trail" id="trail"></div>
+      <div class="chips" id="cats"></div>
+    </div>
     <div class="controls">
       <input class="search" id="q" type="search" placeholder="🔍 Sök produkt…">
       <select id="sort">
@@ -177,43 +192,31 @@ footer{border-top:1px solid #26262a; padding:20px 0 30px; color:var(--muted); fo
 <script src="data.js"></script>
 <script>
 'use strict';
-const CATS = [
-  {id:'all', name:'⭐ Wszystko'},
-  {id:'kvarg', name:'🥛 Kvarg & skyr'},
-  {id:'keso', name:'🧀 Keso & cottage'},
-  {id:'yoghurt', name:'🥄 Jogurt & fil'},
-  {id:'proteinprod', name:'💪 Proteinowe (bary/puddingi/proszki)'},
-  {id:'meat', name:'🍗 Mięso & drób'},
-  {id:'chark', name:'🥓 Chark & wędliny'},
-  {id:'fish', name:'🐟 Ryby & owoce morza'},
-  {id:'cheese', name:'🧀 Sery'},
-  {id:'eggsveg', name:'🥚 Jajka & tofu'},
-  {id:'nuts', name:'🥜 Orzechy & masła'},
-  {id:'snacks', name:'🍿 Przekąski'},
-  {id:'frozen', name:'❄️ Mrożonki'},
-  {id:'other', name:'📦 Inne'},
-];
-
-function cat(p){
-  const t = ((p.name||'')+' '+(p.brand||'')+' '+(p.queries||[]).join(' ')+' '+(p.breadcrumbs||[]).join(' ')).toLowerCase();
-  const bc = (p.breadcrumbs||[]).join(' ').toLowerCase();
-  if(/kvarg|skyr/.test(t)) return 'kvarg';
-  if(/keso|cottage/.test(t)) return 'keso';
-  if(/yoghurt|yogurt|lättfil|fil$|kesam|fromage|crème fraiche|gräddfil/.test(t)) return 'yoghurt';
-  if(/proteinbar|protein bar|proteinpudding|proteinpulver|proteindryck|protein chips|protein glass|proteinpannkaka|proteinbröd|protein snack|whey|kasein/.test(t)) return 'proteinprod';
-  if(/chark|skinka|salami|korv$|falukorv|pastej|leverpastej|kallrökt|varmrökt|rökt lax|mortadella|skuret/.test(t) && !/lax|tonfisk|makrill|räkor/.test(t)) {
-    if(/lax|tonfisk|makrill|räkor|kräft/.test(t)) return 'fish';
-    if(/kyckling|kalkon| nötfärs|köttfärs|biff|kotlett|revben|karré|entrecote/.test(t)) return 'meat';
-    return 'chark';
+// ---- KATEGORIE: drzewo z breadcrumbs produktów (natywne Willys 1:1) ----
+let TREE = null;
+function buildTree(){
+  const root = {name:'Alla varor', children:[], count:0, map:new Map()};
+  for(const p of (window.PRODUCTS||[])){
+    if(!(p.nutri && p.nutri.protein != null)) continue;
+    const bc = (p.breadcrumbs||[]).slice(1); // drop root "Alla varor"
+    let node = root; node.count++;
+    for(const seg of bc){
+      let c = node.map.get(seg);
+      if(!c){ c = {name:seg, children:[], count:0, map:new Map()}; node.map.set(seg, c); node.children.push(c); }
+      node = c; node.count++;
+    }
   }
-  if(/kyckling|kalkon|nötfärs|köttfärs|färs|biff|kotlett|revben|karré|entrecote|kebab|stroganoff|kotlet/.test(t)) return 'meat';
-  if(/tonfisk|makrill|lax|räkor|kräft|fisk|skaldjur|röding|sill/.test(t)) return 'fish';
-  if(/halloumi|mozzarella|feta|parmesan|ost$|ost |cheddar|prästost|hushållsost|västerbotten/.test(t)) return 'cheese';
-  if(/ägg|ägg|tofu/.test(t)) return 'eggsveg';
-  if(/jordnötssmör|mandelsmör|nötsmör|nötmix|mandel|cashew|jordnöt|nötter|hasselnöt|valnöt/.test(t)) return 'nuts';
-  if(/fryst|frusen|frys/.test(bc) || /fryst/.test(t)) return 'frozen';
-  if(/chips|snacks|snack|kracker|dipp/.test(t)) return 'snacks';
-  return 'other';
+  return root;
+}
+function nodeAt(path){
+  let node = TREE;
+  for(const seg of path){ const c = node.map.get(seg); if(!c) return node; node = c; }
+  return node;
+}
+function productMatchesPath(p, path){
+  const bc = (p.breadcrumbs||[]).slice(1);
+  for(let i=0;i<path.length;i++){ if(bc[i] !== path[i]) return false; }
+  return true;
 }
 
 function fmt(n, d=1){ return n==null ? '–' : (Math.round(n*10)/10).toString().replace('.', ','); }
@@ -226,12 +229,11 @@ function proteinPerKr(p){
   return (prot/100) * grams / price;
 }
 
-let state = {cat:'all', q:'', sort:'protein', minp:8};
+let state = {path:[], q:'', sort:'protein', minp:8};
 
 function filtered(){
-  let list = (window.PRODUCTS||[]).map(p => Object.assign({}, p, {catId: cat(p)}));
-  list = list.filter(p => p.nutri && p.nutri.protein != null);
-  if(state.cat !== 'all') list = list.filter(p => p.catId === state.cat);
+  let list = (window.PRODUCTS||[]).filter(p => p.nutri && p.nutri.protein != null);
+  if(state.path.length) list = list.filter(p => productMatchesPath(p, state.path));
   if(state.q){ const q = state.q.toLowerCase(); list = list.filter(p => (p.name+' '+p.brand).toLowerCase().includes(q)); }
   if(state.minp) list = list.filter(p => (p.nutri.protein||0) >= state.minp);
   const s = state.sort;
@@ -294,8 +296,20 @@ function render(){
   } else tipEl.style.display='none';
 }
 
-function renderCats(){
-  document.getElementById('cats').innerHTML = CATS.map(c=>`<button class="chip ${c.id===state.cat?'active':''}" data-cat="${c.id}">${c.name}</button>`).join('');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderTree(){
+  const node = nodeAt(state.path);
+  // breadcrumb trail (Alla varor › L1 › L2 › …)
+  const segs = ['Alla varor'].concat(state.path);
+  document.getElementById('trail').innerHTML = segs.map((s,i)=>{
+    const cur = i === segs.length-1;
+    return `<button class="crumb${cur?' cur':''}" data-up="${i}">${i===0?'⭐ ':''}${esc(s)}</button>`;
+  }).join('<span class="sep">›</span>');
+  // children chips (sorted by count desc)
+  const kids = node.children.slice().sort((a,b)=> b.count - a.count);
+  document.getElementById('cats').innerHTML = kids.length
+    ? kids.map(c=>`<button class="chip${c.children.length?'':' leaf'}" data-cat="${esc(c.name)}">${esc(c.name)} <b>${c.count}</b></button>`).join('')
+    : '<span class="chip-empty">Brak podkategorii — użyj ↓ sortowania (np. Białko /kcal)</span>';
 }
 
 // RECIPES
@@ -324,15 +338,21 @@ document.querySelector('.tabs').addEventListener('click', e=>{
   ['products','recipes','about'].forEach(v=>document.getElementById('view-'+v).style.display = b.dataset.view===v?'':'none');
 });
 document.getElementById('cats').addEventListener('click', e=>{
-  const b = e.target.closest('.chip'); if(!b) return;
-  state.cat = b.dataset.cat; renderCats(); render();
+  const b = e.target.closest('.chip'); if(!b || !b.dataset.cat) return;
+  state.path = state.path.concat(b.dataset.cat); renderTree(); render();
+});
+document.getElementById('trail').addEventListener('click', e=>{
+  const b = e.target.closest('.crumb'); if(!b) return;
+  state.path = state.path.slice(0, +b.dataset.up); renderTree(); render();
+  window.scrollTo({top:0, behavior:'smooth'});
 });
 document.getElementById('q').addEventListener('input', e=>{ state.q = e.target.value; render(); });
 document.getElementById('sort').addEventListener('change', e=>{ state.sort = e.target.value; render(); });
 document.getElementById('minp').addEventListener('change', e=>{ state.minp = +e.target.value; render(); });
 
 // init
-renderCats();
+TREE = buildTree();
+renderTree();
 if(window.PRODUCTS){
   const meta = window.META||{};
   document.getElementById('meta-sub').textContent = `high-protein finder · ${window.PRODUCTS.length} produktów · ${meta.finished||''}`;

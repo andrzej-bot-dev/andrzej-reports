@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -13,20 +13,30 @@
 }
 *{box-sizing:border-box; margin:0; padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; padding-bottom:env(safe-area-inset-bottom)}
+body{background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; padding-bottom:env(safe-area-inset-bottom); overflow-x:hidden}
+body.modal-open{overflow:hidden}
 a{color:var(--accent)}
 .wrap{max-width:var(--maxw); margin:0 auto; padding:0 14px}
+[hidden]{display:none !important}
 
 /* HEADER */
 header{background:linear-gradient(135deg,#000 0%,#1c1c1f 100%); border-bottom:3px solid var(--yellow); padding:18px 0 14px; position:sticky; top:0; z-index:50; backdrop-filter:blur(8px)}
-.h-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.h-row{display:flex; align-items:flex-start; gap:10px}
+.brand-box{flex:1; min-width:0}
 .logo{font-size:1.45rem; font-weight:800; letter-spacing:-0.5px}
 .logo .y{color:var(--yellow)}
 .logo-sub{font-size:.72rem; color:var(--muted); font-weight:500}
-.tabs{display:flex; gap:6px; margin-top:12px}
+.lang{display:flex; gap:2px; background:var(--card2); border:1px solid #333; border-radius:999px; padding:3px; flex-shrink:0}
+.lang button{border:none; background:transparent; font-size:1.05rem; line-height:1; padding:5px 8px; border-radius:999px; cursor:pointer; opacity:.5; transition:.15s}
+.lang button:hover{opacity:.85}
+.lang button.active{background:#3a3a40; opacity:1}
+.tabs{display:flex; gap:6px; margin-top:12px; overflow-x:auto; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
 .tab{border:none; background:var(--card2); color:var(--text); padding:8px 14px; border-radius:999px; font-weight:600; font-size:.85rem; cursor:pointer; transition:.15s; white-space:nowrap}
 .tab:hover{background:#2e2e33}
 .tab.active{background:var(--yellow); color:#000}
+.tab .cnt{display:inline-block; min-width:18px; padding:1px 6px; margin-left:2px; border-radius:999px; background:#0006; font-size:.72rem; font-weight:800}
+.tab.active .cnt{background:#0002}
 
 /* CONTROLS */
 .controls{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; align-items:center}
@@ -34,8 +44,15 @@ header{background:linear-gradient(135deg,#000 0%,#1c1c1f 100%); border-bottom:3p
 .search:focus{border-color:var(--yellow)}
 select{background:var(--card2); border:1px solid #333; color:var(--text); border-radius:10px; padding:10px 12px; font-size:.88rem; cursor:pointer; outline:none}
 select:focus{border-color:var(--yellow)}
-.chips{display:flex; gap:6px; overflow-x:auto; padding:10px 0 4px; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.seg{display:inline-flex; background:var(--card2); border:1px solid #333; border-radius:10px; overflow:hidden; flex-shrink:0}
+.seg button{border:none; background:transparent; color:var(--muted); padding:10px 11px; font-weight:700; font-size:.84rem; cursor:pointer; white-space:nowrap}
+.seg button + button{border-left:1px solid #333}
+.seg button:hover{color:var(--text)}
+.seg button.active{background:var(--yellow); color:#000}
+.chips{display:flex; gap:6px; overflow-x:auto; padding:10px 0 4px; -webkit-overflow-scrolling:touch; scrollbar-width:none; cursor:grab; user-select:none; -webkit-user-select:none}
 .chips::-webkit-scrollbar{display:none}
+.chips.dragging{cursor:grabbing; scroll-behavior:auto}
+.chips.dragging .chip{pointer-events:none}
 .chip{border:1px solid #3a3a3f; background:transparent; color:var(--muted); padding:6px 12px; border-radius:999px; font-size:.8rem; font-weight:600; cursor:pointer; white-space:nowrap; transition:.15s}
 .chip:hover{border-color:var(--yellow); color:var(--text)}
 .chip.active{background:var(--yellow); border-color:var(--yellow); color:#000}
@@ -44,13 +61,26 @@ select:focus{border-color:var(--yellow)}
 
 /* TREE */
 .tree{padding-top:12px}
-.trail{display:flex; flex-wrap:wrap; align-items:center; gap:2px; font-size:.83rem; padding:0 0 10px}
+.trail{display:flex; flex-wrap:wrap; align-items:center; gap:2px; font-size:.83rem; padding:0 0 6px}
 .crumb{background:transparent; border:none; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; padding:4px 7px; border-radius:8px; max-width:100%; text-align:left}
 .crumb:hover{background:var(--card2)}
 .crumb.cur{color:var(--yellow); cursor:default}
 .sep{color:#555; font-weight:800; padding:0 1px}
-.crumb-count{font-size:.72rem; color:var(--muted); margin-left:4px; font-weight:600}
-.chip-empty{font-size:.8rem; color:var(--muted); padding:4px 2px}
+.chip-empty{font-size:.8rem; color:var(--muted); padding:4px 2px; white-space:nowrap}
+.chiprow{display:flex; align-items:center; gap:8px}
+.chips-box{position:relative; flex:1; min-width:0}
+.cat-arrow{position:absolute; top:calc(50% + 3px); transform:translateY(-50%); width:30px; height:30px; border-radius:50%; border:1px solid #444; background:#1a1a1cf0; color:var(--text); font-size:1.1rem; font-weight:800; line-height:1; cursor:pointer; display:none; align-items:center; justify-content:center; z-index:2; box-shadow:0 0 10px 6px var(--bg)}
+.cat-arrow:hover{border-color:var(--yellow); color:var(--yellow)}
+.cat-arrow.l{left:0} .cat-arrow.r{right:0}
+.cat-arrow.show{display:flex}
+.all-btn{flex-shrink:0; border-color:var(--yellow); color:var(--yellow); margin-top:6px}
+.active-cats{display:flex; flex-wrap:wrap; gap:6px; padding:2px 0 4px; align-items:center}
+.active-cats .lbl{font-size:.75rem; color:var(--muted); font-weight:600}
+.achip{display:inline-flex; align-items:center; gap:6px; max-width:100%; background:#2b2610; border:1px solid var(--yellow); color:var(--yellow); border-radius:999px; padding:3px 4px 3px 11px; font-size:.77rem; font-weight:600}
+.achip span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.achip button{border:none; background:#0006; color:var(--yellow); width:22px; height:22px; flex-shrink:0; border-radius:50%; cursor:pointer; font-weight:800; font-size:.85rem; line-height:1}
+.achip button:hover{background:var(--yellow); color:#000}
+.linkbtn{background:none; border:none; color:var(--accent); font:inherit; font-size:.77rem; cursor:pointer; text-decoration:underline; padding:4px}
 .stats{font-size:.78rem; color:var(--muted); padding:6px 0 10px}
 
 /* GRID */
@@ -64,6 +94,9 @@ select:focus{border-color:var(--yellow)}
 .badge-tr{position:absolute; top:8px; right:8px; background:#000c; font-size:.7rem; font-weight:700; padding:4px 8px; border-radius:8px}
 .badge-tr.hot{color:var(--green)}
 .badge-tr.oos{color:var(--red)}
+.heart{position:absolute; bottom:8px; right:8px; width:36px; height:36px; border-radius:50%; border:none; background:#000b; font-size:1.05rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform .12s}
+.heart:hover{transform:scale(1.12)}
+.heart.on{background:#3a0d14}
 .pbody{padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; flex:1}
 .pname{font-size:.9rem; font-weight:700; line-height:1.25}
 .pbrand{font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
@@ -72,9 +105,9 @@ select:focus{border-color:var(--yellow)}
 .m .l{font-size:.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:.5px}
 .m.protein .v{color:var(--green)}
 .m.kcal .v{color:var(--orange, #ffa64d)}
-.price-row{display:flex; justify-content:space-between; align-items:baseline; margin-top:auto}
-.price{font-weight:800; font-size:1.02rem}
-.jmf{font-size:.7rem; color:var(--muted)}
+.price-row{display:flex; justify-content:space-between; align-items:baseline; gap:6px; margin-top:auto}
+.price{font-weight:800; font-size:1.02rem; white-space:nowrap}
+.jmf{font-size:.7rem; color:var(--muted); text-align:right}
 .plink{display:block; text-align:center; background:var(--yellow); color:#000; font-weight:700; font-size:.8rem; padding:8px; border-radius:10px; text-decoration:none; margin-top:6px}
 .plink:hover{background:var(--yellow2)}
 
@@ -99,6 +132,38 @@ select:focus{border-color:var(--yellow)}
 .tip{background:var(--card2); border-radius:10px; padding:10px; font-size:.78rem; color:var(--muted); margin-top:10px; line-height:1.5}
 .tip b{color:var(--yellow)}
 
+/* MODAL — pełne drzewo kategorii */
+.modal-bg{position:fixed; inset:0; background:#000b; z-index:100; display:none; align-items:center; justify-content:center; padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card); border:1px solid #333; border-radius:var(--radius); width:100%; max-width:640px; max-height:88vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 60px #000a}
+.m-head{padding:14px 16px 10px; border-bottom:1px solid #2a2a2e}
+.m-head h3{font-size:1.05rem; display:flex; align-items:center; gap:8px}
+.m-head h3 .x{margin-left:auto; border:none; background:var(--card2); color:var(--text); width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:1rem}
+.m-hint{font-size:.75rem; color:var(--muted); margin-top:4px; line-height:1.45}
+.m-filter{width:100%; margin-top:10px; min-width:0}
+.m-body{overflow:auto; padding:8px 10px 12px; flex:1; overscroll-behavior:contain}
+.m-foot{display:flex; gap:8px; padding:10px 16px; border-top:1px solid #2a2a2e; align-items:center; flex-wrap:wrap}
+.m-sel{font-size:.78rem; color:var(--muted); margin-right:auto}
+.ftree, .ftree ul{list-style:none}
+.ftree ul{padding-left:14px; border-left:1px dashed #3a3a3f; margin-left:11px}
+.frow{display:flex; align-items:center; gap:2px; padding:1px 0}
+.ftog{width:24px; height:24px; border:none; background:transparent; color:var(--muted); cursor:pointer; flex-shrink:0; font-size:.75rem; border-radius:6px}
+.ftog:hover{background:var(--card2); color:var(--text)}
+.ftog.ph{visibility:hidden}
+.frow label{display:flex; align-items:center; gap:8px; cursor:pointer; flex:1; min-width:0; padding:5px 6px; border-radius:8px; font-size:.86rem}
+.frow label:hover{background:var(--card2)}
+.frow input{width:17px; height:17px; accent-color:var(--yellow); flex-shrink:0; cursor:pointer}
+.frow .fname{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.frow .fcnt{margin-left:auto; color:var(--muted); font-size:.74rem; font-weight:700; padding-left:8px}
+.frow.sel .fname{color:var(--yellow); font-weight:700}
+.frow.inh label{opacity:.55; cursor:default}
+.frow.inh input{cursor:default}
+.f-empty{color:var(--muted); font-size:.85rem; padding:20px 6px}
+.btn{border:1px solid #3a3a3f; background:var(--card2); color:var(--text); padding:9px 14px; border-radius:10px; font-weight:700; cursor:pointer; font-size:.85rem}
+.btn:hover{border-color:var(--yellow)}
+.btn.primary{background:var(--yellow); color:#000; border-color:var(--yellow)}
+.btn.primary:hover{background:var(--yellow2)}
+
 /* FOOTER */
 footer{border-top:1px solid #26262a; padding:20px 0 30px; color:var(--muted); font-size:.75rem; line-height:1.7}
 .empty{grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--muted)}
@@ -110,7 +175,18 @@ footer{border-top:1px solid #26262a; padding:20px 0 30px; color:var(--muted); fo
   .m .v{font-size:.82rem}
   .m .l{font-size:.54rem; letter-spacing:.2px}
   .logo{font-size:1.2rem}
+  .lang button{font-size:.95rem; padding:5px 6px}
   .rgrid{grid-template-columns:1fr}
+  .search{flex:1 1 100%}
+  .controls select{flex:1 1 40%; min-width:0; font-size:.82rem; padding:9px 8px}
+  .seg .dl{display:none}
+  .seg button{padding:9px 13px; font-size:.95rem}
+  .price-row{flex-direction:column; align-items:flex-start; gap:0}
+  .jmf{text-align:left}
+  .heart{width:32px; height:32px; font-size:.95rem}
+  .cat-arrow{display:none !important}
+  .modal-bg{padding:0}
+  .modal{max-width:none; max-height:none; height:100%; height:100dvh; border-radius:0; border:none}
 }
 </style>
 </head>
@@ -118,43 +194,49 @@ footer{border-top:1px solid #26262a; padding:20px 0 30px; color:var(--muted); fo
 <header>
   <div class="wrap">
     <div class="h-row">
-      <div class="logo">WILLYS <span class="y">PROTEINY</span> 💪</div>
-      <div class="logo-sub" id="meta-sub">high-protein finder · data: willys.se</div>
+      <div class="brand-box">
+        <div class="logo">WILLYS <span class="y" data-i18n="logo_y">PROTEINY</span> 💪</div>
+        <div class="logo-sub" id="meta-sub">high-protein finder · data: willys.se</div>
+      </div>
+      <div class="lang" id="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="pl" title="Polski" aria-label="Polski">🇵🇱</button>
+        <button type="button" data-lang="sv" title="Svenska" aria-label="Svenska">🇸🇪</button>
+        <button type="button" data-lang="en" title="English" aria-label="English">🇬🇧</button>
+      </div>
     </div>
-    <div class="tabs">
-      <button class="tab active" data-view="products">🛒 Produkter</button>
-      <button class="tab" data-view="recipes">👨‍🍳 Przepisy</button>
-      <button class="tab" data-view="about">ℹ️ Info</button>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-view="products" data-i18n="tab_products">🛒 Produkty</button>
+      <button class="tab" data-view="saved"><span data-i18n="tab_saved">❤️ Zapisane</span> <span class="cnt" id="saved-cnt">0</span></button>
+      <button class="tab" data-view="recipes" data-i18n="tab_recipes">👨‍🍳 Przepisy</button>
+      <button class="tab" data-view="about" data-i18n="tab_about">ℹ️ Info</button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- PRODUCTS VIEW -->
+  <!-- PRODUCTS / SAVED VIEW (wspólna sekcja) -->
   <section id="view-products">
     <div class="tree" id="tree">
       <div class="trail" id="trail"></div>
-      <div class="chips" id="cats"></div>
+      <div class="active-cats" id="activecats" hidden></div>
+      <div class="chiprow">
+        <div class="chips-box">
+          <button type="button" class="cat-arrow l" id="cat-l" aria-label="‹">‹</button>
+          <div class="chips" id="cats"></div>
+          <button type="button" class="cat-arrow r" id="cat-r" aria-label="›">›</button>
+        </div>
+        <button type="button" class="chip all-btn" id="cat-all" data-i18n="show_all">☰ Pokaż wszystkie</button>
+      </div>
     </div>
     <div class="controls">
-      <input class="search" id="q" type="search" placeholder="🔍 Sök produkt…">
-      <select id="sort">
-        <option value="protein">Białko /100g ↓</option>
-        <option value="proteinkr">Białko /1 kr ↓</option>
-        <option value="proteinkcal">Białko /kcal ↓</option>
-        <option value="kcal-asc">Kcal /100g ↑</option>
-        <option value="kcal-desc">Kcal /100g ↓</option>
-        <option value="karatedesc">Kcal /100g ↓</option>
-        <option value="price-asc">Cena rosnąco</option>
-        <option value="price-desc">Cena malejąco</option>
-      </select>
-      <select id="minp">
-        <option value="0">Białko: wszystko</option>
-        <option value="8" selected>≥ 8 g/100g</option>
-        <option value="12">≥ 12 g/100g</option>
-        <option value="15">≥ 15 g/100g</option>
-        <option value="20">≥ 20 g/100g</option>
-      </select>
+      <input class="search" id="q" type="search" data-i18n-ph="search_ph" placeholder="🔍 Szukaj produktu…">
+      <select id="sort"></select>
+      <div class="seg" id="dir" role="group">
+        <button type="button" data-dir="asc">▲<span class="dl"> <span data-i18n="dir_asc">Rosnąco</span></span></button>
+        <button type="button" data-dir="desc">▼<span class="dl"> <span data-i18n="dir_desc">Malejąco</span></span></button>
+      </div>
+      <select id="minp"></select>
+      <select id="kcal"></select>
     </div>
     <div class="stats" id="stats"></div>
     <div class="protip" id="protip"></div>
@@ -163,203 +245,737 @@ footer{border-top:1px solid #26262a; padding:20px 0 30px; color:var(--muted); fo
 
   <!-- RECIPES VIEW -->
   <section id="view-recipes" style="display:none">
-    <div class="stats" style="padding-top:14px">Proste high-protein przepisy na składnikach z Willys. Makro na porcję (orientacyjnie).</div>
+    <div class="stats" style="padding-top:14px" data-i18n="r_intro"></div>
     <div class="rgrid" id="rgrid"></div>
   </section>
 
   <!-- ABOUT VIEW -->
   <section id="view-about" style="display:none">
     <div style="padding:24px 0; max-width:760px; line-height:1.7; font-size:.92rem">
-      <h2 style="margin-bottom:10px">ℹ️ Co to jest?</h2>
-      <p style="color:var(--muted); margin-bottom:14px">Przegląd produktów high-protein z Willys — z białkiem, kaloriami i cenami na 100 g. Dane pobrane bezpośrednio z willys.se (katalog + wartości odżywcze). Sortuj po białku, cenie za gram białka albo kaloriach i zbuduj koszyk pod cel.</p>
-      <ul style="padding-left:20px; color:var(--muted); font-size:.86rem">
-        <li><b style="color:var(--green)">🔥 15+ g</b> białka/100 g = top jakościowo</li>
-        <li><b>Białko/1 kr</b> = ile gramów białka kupujesz za koronę (na podstawie ceny jednostkowej)</li>
-        <li>Ceny mogą się różnić między sklepami — sprawdź link „Öppna w Willys” przed zakupem</li>
-      </ul>
+      <div id="about-body"></div>
       <p style="color:var(--muted); margin-top:14px; font-size:.8rem" id="about-meta"></p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    Zrobione przez 🤖 Andrzeja dla Dawida · dane: willys.se (Axfood) · ceny i dostępność mogą się zmieniać.<br>
-    Niezależne narzędzie — nie jest powiązane z Willys/Axfood.
+<!-- MODAL: wszystkie kategorie (multi-select) -->
+<div class="modal-bg" id="catmodal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="m-head">
+      <h3><span id="m-title" data-i18n="m_title"></span><button type="button" class="x" id="m-x" aria-label="×">✕</button></h3>
+      <div class="m-hint" data-i18n="m_hint"></div>
+      <input class="search m-filter" id="m-filter" type="search" data-i18n-ph="m_filter_ph">
+    </div>
+    <div class="m-body" id="m-body"></div>
+    <div class="m-foot">
+      <span class="m-sel" id="m-sel"></span>
+      <button type="button" class="btn" id="m-clear" data-i18n="clear"></button>
+      <button type="button" class="btn" id="m-close" data-i18n="m_close"></button>
+      <button type="button" class="btn primary" id="m-apply" data-i18n="m_apply"></button>
+    </div>
   </div>
+</div>
+
+<footer>
+  <div class="wrap" id="footer-body"></div>
 </footer>
 
 <script src="data.js"></script>
 <script>
 'use strict';
+/*PURE-START — czyste funkcje (bez DOM), testowalne w Node */
+const SORT_FIELDS = ['protein','proteinkr','proteinkcal','kcal','price','price100'];
+// domyślny kierunek per pole: „więcej białka" = desc, „mniej kcal / taniej" = asc (pod cut)
+const DEF_DIR = {protein:'desc', proteinkr:'desc', proteinkcal:'desc', kcal:'asc', price:'asc', price100:'asc'};
+const KCAL_OPTS = ['all','lt100','100-200','gt200'];
+const MINP_OPTS = [0,8,12,15,20];
+const VIEWS = ['products','saved','recipes','about'];
+const CAT_SEP = ' > ';
+const DEFAULT_STATE = {view:'products', path:[], cats:[], q:'', sort:'protein', dir:'desc', minp:8, kcal:'all'};
+const LEGACY_SORT = {'kcal-asc':['kcal','asc'], 'kcal-desc':['kcal','desc'], 'karatedesc':['kcal','desc'], 'price-asc':['price','asc'], 'price-desc':['price','desc']};
+
+function num(v){ return (typeof v === 'number' && isFinite(v)) ? v : null; }
+function fmt(n, d=1, sep=','){
+  if(n == null || typeof n !== 'number' || !isFinite(n)) return '–';
+  const f = Math.pow(10, d);
+  return (Math.round(n*f)/f).toString().replace('.', sep);
+}
+// "1 024,50 kr" / "44,22 kr" / 19.9 → number > 0, inaczej null
+function parseKr(v){
+  if(typeof v === 'number') return isFinite(v) && v > 0 ? v : null;
+  if(v == null) return null;
+  const m = String(v).replace(/[\s ]/g, '').match(/\d[\d.,]*/);
+  if(!m) return null;
+  let s = m[0].replace(/[.,]$/, '');
+  if(s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  const n = parseFloat(s);
+  return isFinite(n) && n > 0 ? n : null;
+}
+// "450g" / "1kg" / "ca: 1.2kg" / "4x125g" / "1,5l" → gramy (płyny ≈ 1 g/ml, makro też jest per 100 ml); niejednoznaczne ("4p/80g") → null
+const UNIT_G = {g:1, kg:1000, ml:1, cl:10, dl:100, l:1000};
+function parseGrams(vol){
+  if(vol == null) return null;
+  const s = String(vol).toLowerCase().replace(/[\s ]/g, '').replace(/^ca:?/, '');
+  let m = s.match(/^(\d+)x(\d+(?:[.,]\d+)?)(kg|g|ml|cl|dl|l)$/), mult = 1, n, u;
+  if(m){ mult = +m[1]; n = m[2]; u = m[3]; }
+  else { m = s.match(/^(\d+(?:[.,]\d+)?)(kg|g|ml|cl|dl|l)$/); if(!m) return null; n = m[1]; u = m[2]; }
+  const g = mult * parseFloat(n.replace(',', '.')) * UNIT_G[u];
+  return isFinite(g) && g > 0 ? g : null;
+}
+// kr / 100 g: z jämförpris (kr/kg lub kr/l → /10), fallback price+volume, brak → null
+function pricePer100(p){
+  if(!p) return null;
+  const unit = String(p.comparePriceUnit || '').toLowerCase();
+  if(unit === 'kg' || unit === 'l'){ const cp = parseKr(p.comparePrice); if(cp) return cp / 10; }
+  const price = parseKr(p.price), g = parseGrams(p.volume);
+  if(price && g){ const v = price / g * 100; return isFinite(v) && v > 0 ? v : null; }
+  return null;
+}
+// g białka za 1 kr = (g białka / 100 g) / (kr / 100 g)
+function proteinPerKr(p){
+  const prot = num(p && p.nutri && p.nutri.protein), pp = pricePer100(p);
+  if(!prot || prot <= 0 || !pp) return null;
+  const v = prot / pp;
+  return isFinite(v) && v > 0 ? v : null;
+}
+function hasProtein(p){ return !!(p && p.nutri && num(p.nutri.protein) != null); }
+function catPath(p){ return (p.breadcrumbs || []).slice(1); } // bez root "Alla varor"
+function productKey(p){ return [p.name || '', p.brand || '', p.volume || ''].join('|'); }
+
 // ---- KATEGORIE: drzewo z breadcrumbs produktów (natywne Willys 1:1) ----
-let TREE = null;
-function buildTree(){
-  const root = {name:'Alla varor', children:[], count:0, map:new Map()};
-  for(const p of (window.PRODUCTS||[])){
-    if(!(p.nutri && p.nutri.protein != null)) continue;
-    const bc = (p.breadcrumbs||[]).slice(1); // drop root "Alla varor"
+function buildTree(products){
+  const root = {name:'Alla varor', path:[], children:[], count:0, map:new Map()};
+  for(const p of (products || [])){
+    if(!hasProtein(p)) continue;
     let node = root; node.count++;
-    for(const seg of bc){
+    for(const seg of catPath(p)){
       let c = node.map.get(seg);
-      if(!c){ c = {name:seg, children:[], count:0, map:new Map()}; node.map.set(seg, c); node.children.push(c); }
+      if(!c){ c = {name:seg, path:node.path.concat(seg), children:[], count:0, map:new Map()}; node.map.set(seg, c); node.children.push(c); }
       node = c; node.count++;
     }
   }
   return root;
 }
-function nodeAt(path){
-  let node = TREE;
+function nodeAt(tree, path){
+  let node = tree;
   for(const seg of path){ const c = node.map.get(seg); if(!c) return node; node = c; }
   return node;
 }
-function productMatchesPath(p, path){
-  const bc = (p.breadcrumbs||[]).slice(1);
-  for(let i=0;i<path.length;i++){ if(bc[i] !== path[i]) return false; }
+function validPath(tree, path){
+  const out = []; let node = tree;
+  for(const seg of (path || [])){ const c = node.map.get(seg); if(!c) break; out.push(seg); node = c; }
+  return out;
+}
+function matchesPath(p, path){
+  const bc = catPath(p);
+  for(let i = 0; i < path.length; i++){ if(bc[i] !== path[i]) return false; }
   return true;
 }
+function catKey(path){ return path.join(CAT_SEP); }
+function keyPath(key){ return key ? String(key).split(CAT_SEP) : []; }
+function isAncestorKey(a, b){ return b.length > a.length && b.startsWith(a + CAT_SEP); }
+// usuwa duplikaty i węzły, których przodek już jest zaznaczony (rodzic obejmuje poddrzewo)
+function normalizeCats(keys){
+  const uniq = [...new Set((keys || []).filter(Boolean))];
+  return uniq.filter(k => !uniq.some(o => isAncestorKey(o, k)));
+}
+// union: pasuje do KTÓREGOKOLWIEK zaznaczonego węzła (prefix breadcrumbs); pusta lista = wszystko
+function matchesCats(p, cats){
+  if(!cats || !cats.length) return true;
+  return cats.some(k => matchesPath(p, keyPath(k)));
+}
+function kcalOk(p, k){
+  if(!k || k === 'all') return true;
+  const v = num(p.nutri && p.nutri.kcal);
+  if(v == null) return false;
+  if(k === 'lt100') return v < 100;
+  if(k === '100-200') return v >= 100 && v <= 200;
+  if(k === 'gt200') return v > 200;
+  return true;
+}
+function filterList(products, st, savedSet){
+  const q = (st.q || '').trim().toLowerCase();
+  const path = st.path || [];
+  return (products || []).filter(p => {
+    if(!hasProtein(p)) return false;
+    if(st.view === 'saved' && !(savedSet && savedSet.has(productKey(p)))) return false;
+    if(path.length && !matchesPath(p, path)) return false;
+    if(!matchesCats(p, st.cats)) return false;
+    if(q && !((p.name || '') + ' ' + (p.brand || '')).toLowerCase().includes(q)) return false;
+    if(st.minp && (num(p.nutri.protein) || 0) < st.minp) return false;
+    if(!kcalOk(p, st.kcal)) return false;
+    return true;
+  });
+}
+function sortValue(p, field){
+  const n = p.nutri || {};
+  let v = null;
+  switch(field){
+    case 'protein': v = num(n.protein); break;
+    case 'proteinkr': v = proteinPerKr(p); break;
+    case 'proteinkcal': { const pr = num(n.protein), k = num(n.kcal); v = (pr != null && k != null && k > 0) ? pr / k : null; break; }
+    case 'kcal': v = num(n.kcal); break;
+    case 'price': v = parseKr(p.price); break;
+    case 'price100': v = pricePer100(p); break;
+  }
+  return (v == null || !isFinite(v)) ? null : v;
+}
+// kierunek stosowany do każdego pola; brak wartości (null) zawsze na końcu; remis → więcej białka wyżej
+function sortList(list, field, dir){
+  const sign = dir === 'asc' ? 1 : -1;
+  return list.map(p => ({p, v:sortValue(p, field), pr:num(p.nutri && p.nutri.protein) || 0}))
+    .sort((a, b) => {
+      if(a.v == null && b.v == null) return b.pr - a.pr;
+      if(a.v == null) return 1;
+      if(b.v == null) return -1;
+      return sign * (a.v - b.v) || (b.pr - a.pr);
+    })
+    .map(x => x.p);
+}
+// ---- stan ↔ URL (?view=&q=&sort=&dir=&minp=&kcal=&path=&cat=&cat=) — domyślne wartości pomijane ----
+function serializeState(st){
+  const u = new URLSearchParams();
+  const sort = SORT_FIELDS.includes(st.sort) ? st.sort : 'protein';
+  if(st.view && st.view !== 'products') u.set('view', st.view);
+  if(st.q) u.set('q', st.q);
+  if(sort !== 'protein') u.set('sort', sort);
+  if(st.dir && st.dir !== DEF_DIR[sort]) u.set('dir', st.dir);
+  if(st.minp !== DEFAULT_STATE.minp) u.set('minp', String(st.minp));
+  if(st.kcal && st.kcal !== 'all') u.set('kcal', st.kcal);
+  if(st.path && st.path.length) u.set('path', catKey(st.path));
+  for(const c of (st.cats || [])) u.append('cat', c);
+  return u.toString();
+}
+function parseState(search){
+  const u = new URLSearchParams(search || '');
+  const st = {...DEFAULT_STATE, path:[], cats:[]};
+  const view = u.get('view'); if(VIEWS.includes(view)) st.view = view;
+  st.q = u.get('q') || '';
+  let sort = u.get('sort'), dir = u.get('dir');
+  if(LEGACY_SORT[sort]){ if(!dir) dir = LEGACY_SORT[sort][1]; sort = LEGACY_SORT[sort][0]; }
+  if(SORT_FIELDS.includes(sort)) st.sort = sort;
+  st.dir = (dir === 'asc' || dir === 'desc') ? dir : DEF_DIR[st.sort];
+  const minp = u.get('minp'); if(minp != null && MINP_OPTS.includes(+minp)) st.minp = +minp;
+  const kcal = u.get('kcal'); if(KCAL_OPTS.includes(kcal)) st.kcal = kcal;
+  st.path = keyPath(u.get('path') || '');
+  st.cats = normalizeCats(u.getAll('cat'));
+  return st;
+}
+/*PURE-END*/
 
-function fmt(n, d=1){ return n==null ? '–' : (Math.round(n*10)/10).toString().replace('.', ','); }
+// ---- i18n ----
+const I18N = {
+  pl: {
+    logo_y:'PROTEINY', tab_products:'🛒 Produkty', tab_saved:'❤️ Zapisane', tab_recipes:'👨‍🍳 Przepisy', tab_about:'ℹ️ Info',
+    meta_sub:'high-protein finder · {n} produktów · {d}', meta_sub0:'high-protein finder · dane: willys.se',
+    root:'Wszystko', search_ph:'🔍 Szukaj produktu…', sort_title:'Sortuj według', dir_title:'Kierunek sortowania',
+    s_protein:'Białko /100g', s_proteinkr:'Białko /1 kr', s_proteinkcal:'Białko /kcal', s_kcal:'Kcal /100g', s_price:'Cena', s_price100:'Cena /100g',
+    dir_asc:'Rosnąco', dir_desc:'Malejąco',
+    minp_all:'Białko: wszystko', minp_ge:'Białko ≥ {n} g/100g',
+    kcal_all:'Kcal: wszystko', kcal_lt100:'< 100 kcal/100g', kcal_mid:'100–200 kcal/100g', kcal_gt200:'> 200 kcal/100g',
+    show_all:'☰ Pokaż wszystkie', no_subcats:'Brak podkategorii — użyj sortowania (np. Białko /kcal)',
+    active_cats:'Kategorie:', clear:'Wyczyść', remove:'Usuń',
+    m_title:'Wszystkie kategorie', m_hint:'Zaznacz kilka kategorii lub podkategorii — wynik to ich suma. Zaznaczenie kategorii nadrzędnej obejmuje całe jej poddrzewo.',
+    m_filter_ph:'Filtruj kategorie…', m_close:'Zamknij', m_apply:'Zastosuj', m_selected:'Zaznaczono: {n}', m_inherited:'Zawarte w zaznaczonej kategorii nadrzędnej', m_none:'Brak pasujących kategorii',
+    stats:'{n} produktów · {total} z białkiem w bazie', stats_shown:' · pokazano pierwsze {n}', stats_saved:'{n} z {total} zapisanych',
+    empty:'Nic nie znalazłem 🤷 spróbuj innych filtrów', empty_saved:'Brak zapisanych produktów — kliknij 🤍 na karcie, żeby zapisać.', empty_saved_f:'Zapisane produkty są ukryte przez aktywne filtry — poluzuj filtry.',
+    tip_title:'💰 Najlepszy białko/cena w tym widoku:', tip_body:'{g} g białka za 1 kr ({prot} g/100 g, {pp} kr/100 g)',
+    c_protein:'Białko g', c_kcal:'Kcal', c_carbs:'Węgle', c_fat:'Tłuszcz', c_oos:'BRAK', c_open:'Otwórz w Willys ↗', c_save:'Zapisz', c_unsave:'Usuń z zapisanych', per100:'{x} kr/100 g',
+    r_intro:'Proste high-protein przepisy na składnikach z Willys. Makro na porcję (orientacyjnie).', r_ingr:'Składniki', r_steps:'Wykonanie', r_prot:'g białka', r_tip:'Tip:',
+    about_meta:'Ostatnia aktualizacja danych: {d} · produkty: {n}',
+    about_html:`<h2 style="margin-bottom:10px">ℹ️ Co to jest?</h2>
+      <p style="color:var(--muted); margin-bottom:14px">Przegląd produktów high-protein z Willys — z białkiem, kaloriami i cenami na 100 g. Dane pobrane bezpośrednio z <a href="https://www.willys.se/" target="_blank" rel="noopener">willys.se</a> (katalog + wartości odżywcze). Sortuj po białku, cenie za gram białka albo kaloriach i zbuduj koszyk pod cel.</p>
+      <ul style="padding-left:20px; color:var(--muted); font-size:.86rem">
+        <li><b style="color:var(--green)">🔥 15+ g</b> białka/100 g = top jakościowo</li>
+        <li><b>Białko/1 kr</b> = ile gramów białka kupujesz za koronę (na podstawie ceny jednostkowej)</li>
+        <li><b>Cena/100g</b> = jämförpris (kr/kg lub kr/l) ÷ 10; gdy go brak — liczona z ceny i gramatury</li>
+        <li><b>❤️</b> na karcie zapisuje produkt w tej przeglądarce (zakładka „Zapisane")</li>
+        <li><b>☰ Pokaż wszystkie</b> = drzewo kategorii z wielokrotnym wyborem</li>
+        <li>Ceny mogą się różnić między sklepami — sprawdź link „Otwórz w Willys” przed zakupem</li>
+      </ul>`,
+    footer_html:'Zrobione przez 🤖 Andrzeja dla Dawida · dane: <a href="https://www.willys.se/" target="_blank" rel="noopener">willys.se</a> (Axfood) · ceny i dostępność mogą się zmieniać.<br>Niezależne narzędzie — nie jest powiązane z Willys/Axfood.',
+  },
+  sv: {
+    logo_y:'PROTEIN', tab_products:'🛒 Produkter', tab_saved:'❤️ Sparade', tab_recipes:'👨‍🍳 Recept', tab_about:'ℹ️ Info',
+    meta_sub:'high-protein finder · {n} produkter · {d}', meta_sub0:'high-protein finder · data: willys.se',
+    root:'Alla varor', search_ph:'🔍 Sök produkt…', sort_title:'Sortera efter', dir_title:'Sorteringsordning',
+    s_protein:'Protein /100g', s_proteinkr:'Protein /1 kr', s_proteinkcal:'Protein /kcal', s_kcal:'Kcal /100g', s_price:'Pris', s_price100:'Pris /100g',
+    dir_asc:'Stigande', dir_desc:'Fallande',
+    minp_all:'Protein: alla', minp_ge:'Protein ≥ {n} g/100g',
+    kcal_all:'Kcal: alla', kcal_lt100:'< 100 kcal/100g', kcal_mid:'100–200 kcal/100g', kcal_gt200:'> 200 kcal/100g',
+    show_all:'☰ Visa alla', no_subcats:'Inga underkategorier — använd sorteringen (t.ex. Protein /kcal)',
+    active_cats:'Kategorier:', clear:'Rensa', remove:'Ta bort',
+    m_title:'Alla kategorier', m_hint:'Markera flera kategorier eller underkategorier — resultatet är deras union. En markerad överkategori omfattar hela sitt underträd.',
+    m_filter_ph:'Filtrera kategorier…', m_close:'Stäng', m_apply:'Använd', m_selected:'Markerade: {n}', m_inherited:'Ingår i en markerad överkategori', m_none:'Inga matchande kategorier',
+    stats:'{n} produkter · {total} med protein i databasen', stats_shown:' · visar de första {n}', stats_saved:'{n} av {total} sparade',
+    empty:'Inget hittades 🤷 prova andra filter', empty_saved:'Inga sparade produkter — klicka 🤍 på ett kort för att spara.', empty_saved_f:'Sparade produkter döljs av aktiva filter — lätta på filtren.',
+    tip_title:'💰 Bäst protein/pris i den här vyn:', tip_body:'{g} g protein per 1 kr ({prot} g/100 g, {pp} kr/100 g)',
+    c_protein:'Protein g', c_kcal:'Kcal', c_carbs:'Kolhydr.', c_fat:'Fett', c_oos:'SLUT', c_open:'Öppna i Willys ↗', c_save:'Spara', c_unsave:'Ta bort från sparade', per100:'{x} kr/100 g',
+    r_intro:'Enkla high-protein-recept med varor från Willys. Makro per portion (ungefärligt). Recepttexter på polska.', r_ingr:'Ingredienser', r_steps:'Gör så här', r_prot:'g protein', r_tip:'Tips:',
+    about_meta:'Senaste datauppdatering: {d} · produkter: {n}',
+    about_html:`<h2 style="margin-bottom:10px">ℹ️ Vad är det här?</h2>
+      <p style="color:var(--muted); margin-bottom:14px">Översikt över proteinrika produkter från Willys — med protein, kalorier och priser per 100 g. Data hämtad direkt från <a href="https://www.willys.se/" target="_blank" rel="noopener">willys.se</a> (sortiment + näringsvärden). Sortera på protein, pris per gram protein eller kalorier och bygg en korg efter ditt mål.</p>
+      <ul style="padding-left:20px; color:var(--muted); font-size:.86rem">
+        <li><b style="color:var(--green)">🔥 15+ g</b> protein/100 g = toppkvalitet</li>
+        <li><b>Protein/1 kr</b> = hur många gram protein du köper per krona (baserat på jämförpris)</li>
+        <li><b>Pris/100g</b> = jämförpris (kr/kg eller kr/l) ÷ 10; saknas det — beräknas från pris och vikt</li>
+        <li><b>❤️</b> på kortet sparar produkten i den här webbläsaren (fliken ”Sparade”)</li>
+        <li><b>☰ Visa alla</b> = kategoriträd med flerval</li>
+        <li>Priser kan skilja mellan butiker — kontrollera via ”Öppna i Willys” innan köp</li>
+      </ul>`,
+    footer_html:'Gjord av 🤖 Andrzej för Dawid · data: <a href="https://www.willys.se/" target="_blank" rel="noopener">willys.se</a> (Axfood) · priser och tillgänglighet kan ändras.<br>Oberoende verktyg — inte kopplat till Willys/Axfood.',
+  },
+  en: {
+    logo_y:'PROTEIN', tab_products:'🛒 Products', tab_saved:'❤️ Saved', tab_recipes:'👨‍🍳 Recipes', tab_about:'ℹ️ Info',
+    meta_sub:'high-protein finder · {n} products · {d}', meta_sub0:'high-protein finder · data: willys.se',
+    root:'All products', search_ph:'🔍 Search product…', sort_title:'Sort by', dir_title:'Sort direction',
+    s_protein:'Protein /100g', s_proteinkr:'Protein /1 kr', s_proteinkcal:'Protein /kcal', s_kcal:'Kcal /100g', s_price:'Price', s_price100:'Price /100g',
+    dir_asc:'Ascending', dir_desc:'Descending',
+    minp_all:'Protein: all', minp_ge:'Protein ≥ {n} g/100g',
+    kcal_all:'Kcal: all', kcal_lt100:'< 100 kcal/100g', kcal_mid:'100–200 kcal/100g', kcal_gt200:'> 200 kcal/100g',
+    show_all:'☰ Show all', no_subcats:'No subcategories — use sorting (e.g. Protein /kcal)',
+    active_cats:'Categories:', clear:'Clear', remove:'Remove',
+    m_title:'All categories', m_hint:'Tick several categories or subcategories — results are their union. Ticking a parent includes its whole subtree.',
+    m_filter_ph:'Filter categories…', m_close:'Close', m_apply:'Apply', m_selected:'Selected: {n}', m_inherited:'Included via a selected parent category', m_none:'No matching categories',
+    stats:'{n} products · {total} with protein in database', stats_shown:' · showing first {n}', stats_saved:'{n} of {total} saved',
+    empty:'Nothing found 🤷 try other filters', empty_saved:'No saved products yet — tap 🤍 on a card to save it.', empty_saved_f:'Saved products are hidden by active filters — loosen the filters.',
+    tip_title:'💰 Best protein/price in this view:', tip_body:'{g} g protein per 1 kr ({prot} g/100 g, {pp} kr/100 g)',
+    c_protein:'Protein g', c_kcal:'Kcal', c_carbs:'Carbs', c_fat:'Fat', c_oos:'SOLD OUT', c_open:'Open at Willys ↗', c_save:'Save', c_unsave:'Remove from saved', per100:'{x} kr/100 g',
+    r_intro:'Simple high-protein recipes with Willys ingredients. Macros per serving (approx.). Recipe texts in Polish.', r_ingr:'Ingredients', r_steps:'Method', r_prot:'g protein', r_tip:'Tip:',
+    about_meta:'Last data update: {d} · products: {n}',
+    about_html:`<h2 style="margin-bottom:10px">ℹ️ What is this?</h2>
+      <p style="color:var(--muted); margin-bottom:14px">An overview of high-protein products at Willys — protein, calories and prices per 100 g. Data pulled directly from <a href="https://www.willys.se/" target="_blank" rel="noopener">willys.se</a> (catalogue + nutrition facts). Sort by protein, price per gram of protein or calories and build a basket for your goal.</p>
+      <ul style="padding-left:20px; color:var(--muted); font-size:.86rem">
+        <li><b style="color:var(--green)">🔥 15+ g</b> protein/100 g = top quality</li>
+        <li><b>Protein/1 kr</b> = grams of protein you get per krona (based on unit price)</li>
+        <li><b>Price/100g</b> = unit price (kr/kg or kr/l) ÷ 10; if missing — computed from price and pack size</li>
+        <li><b>❤️</b> on a card saves the product in this browser (“Saved” tab)</li>
+        <li><b>☰ Show all</b> = category tree with multi-select</li>
+        <li>Prices can differ between stores — check via “Open at Willys” before buying</li>
+      </ul>`,
+    footer_html:'Made by 🤖 Andrzej for Dawid · data: <a href="https://www.willys.se/" target="_blank" rel="noopener">willys.se</a> (Axfood) · prices and availability may change.<br>Independent tool — not affiliated with Willys/Axfood.',
+  },
+};
+const LANGS = ['pl','sv','en'];
+let lang = 'pl';
+function detectLang(){
+  try{ const s = localStorage.getItem('willys_lang'); if(LANGS.includes(s)) return s; }catch(e){}
+  for(const l of (navigator.languages || [navigator.language || ''])){
+    const c = String(l).slice(0,2).toLowerCase();
+    if(LANGS.includes(c)) return c;
+  }
+  return 'pl';
+}
+function t(key, vars){
+  let s = (I18N[lang] && I18N[lang][key] != null) ? I18N[lang][key] : (I18N.pl[key] != null ? I18N.pl[key] : key);
+  if(vars) s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] != null ? vars[k] : m);
+  return s;
+}
+const F = (n, d=1) => fmt(n, d, lang === 'en' ? '.' : ',');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// protein g per 1 kr: protein/100g * grams / price. grams from comparePriceUnit (kr/kg) => grams = price/comparePrice*1000
-function proteinPerKr(p){
-  const prot = p.nutri && p.nutri.protein; const price = p.price; const jmf = parseFloat(String(p.comparePrice||'').replace(/[^\d,]/g,'').replace(',','.'));
-  if(!prot || !price || !jmf) return null;
-  const grams = (price / jmf) * 1000;
-  return (prot/100) * grams / price;
+// ---- zapisane (localStorage) ----
+let saved = new Set();
+function loadSaved(){
+  try{ const a = JSON.parse(localStorage.getItem('willys_saved') || '[]'); if(Array.isArray(a)) saved = new Set(a.filter(x => typeof x === 'string')); }catch(e){ saved = new Set(); }
+}
+function storeSaved(){ try{ localStorage.setItem('willys_saved', JSON.stringify([...saved])); }catch(e){} }
+
+// ---- stan aplikacji ----
+const PROD = window.PRODUCTS || [];
+const WITH_PROTEIN = PROD.filter(hasProtein);
+let TREE = buildTree(PROD);
+let state = {...DEFAULT_STATE, path:[], cats:[]};
+const $ = id => document.getElementById(id);
+
+function sanitizeState(st){
+  st.path = validPath(TREE, st.path);
+  st.cats = normalizeCats(st.cats.filter(k => { const p = keyPath(k); return p.length && validPath(TREE, p).length === p.length; }));
+  return st;
 }
 
-let state = {path:[], q:'', sort:'protein', minp:8};
-
-function filtered(){
-  let list = (window.PRODUCTS||[]).filter(p => p.nutri && p.nutri.protein != null);
-  if(state.path.length) list = list.filter(p => productMatchesPath(p, state.path));
-  if(state.q){ const q = state.q.toLowerCase(); list = list.filter(p => (p.name+' '+p.brand).toLowerCase().includes(q)); }
-  if(state.minp) list = list.filter(p => (p.nutri.protein||0) >= state.minp);
-  const s = state.sort;
-  const key = {
-    'protein': p => -(p.nutri.protein||0),
-    'proteinkr': p => -(proteinPerKr(p)||0),
-    'proteinkcal': p => -( (p.nutri.protein||0) / Math.max(p.nutri.kcal||1,1) ),
-    'kcal-asc': p => p.nutri.kcal||9999,
-    'kcal-desc': p => -(p.nutri.kcal||0),
-    'karatedesc': p => -(p.nutri.kcal||0),
-    'price-asc': p => p.price||9999,
-    'price-desc': p => -(p.price||0),
-  }[s] || (p=>0);
-  list.sort((a,b)=>key(a)-key(b) || (b.nutri.protein||0)-(a.nutri.protein||0));
-  return list;
+// ---- historia: replaceState dla inputów, pushState dla nawigacji ----
+let histTimer = null;
+function stateUrl(){
+  const qs = serializeState(state);
+  return location.pathname + (qs ? '?' + qs : '') + location.hash;
+}
+function updateHistory(push){
+  clearTimeout(histTimer); histTimer = null;
+  const url = stateUrl();
+  const cur = location.pathname + location.search + location.hash;
+  try{
+    if(push && url !== cur) history.pushState({y:0}, '', url);
+    else history.replaceState(Object.assign({}, history.state, {y:window.scrollY}), '', url);
+  }catch(e){}
+}
+// opts.push — znacząca nawigacja (kategorie, zakładka); opts.debounce — np. wpisywanie w search
+function updateState(patch, opts={}){
+  Object.assign(state, patch);
+  if('sort' in patch && !('dir' in patch)) state.dir = DEF_DIR[state.sort];
+  if('cats' in patch) state.cats = normalizeCats(state.cats);
+  syncControls();
+  renderAll();
+  if(opts.top) window.scrollTo({top:0, behavior:'instant'});
+  if(opts.debounce && !opts.push){ clearTimeout(histTimer); histTimer = setTimeout(() => updateHistory(false), opts.debounce); }
+  else updateHistory(!!opts.push);
 }
 
+// ---- kontrolki ----
+function buildControls(){
+  $('sort').innerHTML = SORT_FIELDS.map(f => `<option value="${f}">${esc(t('s_'+f))}</option>`).join('');
+  $('sort').title = t('sort_title');
+  $('dir').title = t('dir_title');
+  $('minp').innerHTML = MINP_OPTS.map(n => `<option value="${n}">${esc(n ? t('minp_ge', {n}) : t('minp_all'))}</option>`).join('');
+  const kl = {all:'kcal_all', lt100:'kcal_lt100', '100-200':'kcal_mid', gt200:'kcal_gt200'};
+  $('kcal').innerHTML = KCAL_OPTS.map(k => `<option value="${k}">${esc(t(kl[k]))}</option>`).join('');
+}
+function syncControls(){
+  if($('q').value !== state.q) $('q').value = state.q;
+  $('sort').value = state.sort;
+  $('minp').value = String(state.minp);
+  $('kcal').value = state.kcal;
+  document.querySelectorAll('#dir button').forEach(b => {
+    const on = b.dataset.dir === state.dir;
+    b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);
+  });
+}
+function applyI18n(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('#lang button').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  $('about-body').innerHTML = t('about_html');
+  $('footer-body').innerHTML = t('footer_html');
+  const meta = window.META || {};
+  $('meta-sub').textContent = PROD.length ? t('meta_sub', {n:PROD.length, d:meta.finished || ''}) : t('meta_sub0');
+  $('about-meta').textContent = t('about_meta', {d:meta.finished || '?', n:meta.products || '?'});
+  buildControls();
+  syncControls();
+}
+
+// ---- karty ----
 function card(p){
-  const prot = p.nutri.protein||0, kcal = p.nutri.kcal, carbs = p.nutri.carbs, fat = p.nutri.fat;
+  const prot = p.nutri.protein || 0, kcal = num(p.nutri.kcal), carbs = num(p.nutri.carbs), fat = num(p.nutri.fat);
   const hot = prot >= 15;
-  const img = p.image ? `<img loading="lazy" src="${p.image}" alt="${p.name}">` : '🛒';
+  const key = productKey(p), isSaved = saved.has(key);
+  const img = p.image ? `<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}">` : '🛒';
   const url = p.url || `https://www.willys.se/sok?q=${encodeURIComponent((p.name||'').split(' ').slice(0,3).join(' '))}`;
+  const pp = pricePer100(p);
+  const price = parseKr(p.price);
+  const jmf = p.comparePrice ? `jmf ${p.comparePrice} /${p.comparePriceUnit || 'st'}` : '';
   return `<div class="card ${p.outOfStock?'oos':''}">
     <div class="pimg">
       ${hot?'<span class="badge-tl">🔥 TOP</span>':''}
-      <span class="badge-tr ${p.outOfStock?'oos':'hot'}">${p.outOfStock?'SLUT':' '+fmt(prot)+'g P'}</span>
+      <span class="badge-tr ${p.outOfStock?'oos':'hot'}">${p.outOfStock?esc(t('c_oos')):' '+F(prot)+'g P'}</span>
+      <button type="button" class="heart${isSaved?' on':''}" data-key="${esc(key)}" aria-pressed="${isSaved}" title="${esc(t(isSaved?'c_unsave':'c_save'))}" aria-label="${esc(t(isSaved?'c_unsave':'c_save'))}">${isSaved?'❤️':'🤍'}</button>
       ${img}
     </div>
     <div class="pbody">
-      <div class="pname">${p.name}</div>
-      <div class="pbrand">${(p.brand||'')}${p.volume? ' · '+p.volume:''}</div>
+      <div class="pname">${esc(p.name)}</div>
+      <div class="pbrand">${esc(p.brand||'')}${p.volume? ' · '+esc(p.volume):''}</div>
       <div class="macro">
-        <div class="m protein"><div class="v">${fmt(prot)}</div><div class="l">Białko g</div></div>
-        <div class="m kcal"><div class="v">${kcal==null?'–':Math.round(kcal)}</div><div class="l">Kcal</div></div>
-        <div class="m carbs"><div class="v">${fmt(carbs)}</div><div class="l">Węgle</div></div>
-        <div class="m fat"><div class="v">${fmt(fat)}</div><div class="l">Tłuszcz</div></div>
+        <div class="m protein"><div class="v">${F(prot)}</div><div class="l">${esc(t('c_protein'))}</div></div>
+        <div class="m kcal"><div class="v">${kcal==null?'–':Math.round(kcal)}</div><div class="l">${esc(t('c_kcal'))}</div></div>
+        <div class="m carbs"><div class="v">${F(carbs)}</div><div class="l">${esc(t('c_carbs'))}</div></div>
+        <div class="m fat"><div class="v">${F(fat)}</div><div class="l">${esc(t('c_fat'))}</div></div>
       </div>
       <div class="price-row">
-        <span class="price">${p.priceDisplay||((p.price||0).toFixed(2).replace('.',',')+' kr')}</span>
-        <span class="jmf">${p.comparePrice?('jmf '+p.comparePrice+' /'+(p.comparePriceUnit==='kg'?'kg':'st')):''}</span>
+        <span class="price">${esc(p.priceDisplay || (price ? F(price,2)+' kr' : '–'))}</span>
+        <span class="jmf" title="${esc(jmf)}">${pp ? esc(t('per100', {x:F(pp,2)})) : esc(jmf)}</span>
       </div>
-      <a class="plink" href="${url}" target="_blank" rel="noopener">Öppna w Willys ↗</a>
+      <a class="plink" href="${esc(url)}" target="_blank" rel="noopener">${esc(t('c_open'))}</a>
     </div>
   </div>`;
 }
 
 function render(){
-  const list = filtered();
-  document.getElementById('stats').textContent =
-    `${list.length} produktów · z ${window.PRODUCTS? window.PRODUCTS.filter(p=>p.nutri&&p.nutri.protein).length : 0} z proteinem w bazie`;
-  document.getElementById('grid').innerHTML = list.length
+  const list = sortList(filterList(PROD, state, saved), state.sort, state.dir);
+  const isSaved = state.view === 'saved';
+  let stats = isSaved ? t('stats_saved', {n:list.length, total:saved.size}) : t('stats', {n:list.length, total:WITH_PROTEIN.length});
+  if(list.length > 400) stats += t('stats_shown', {n:400});
+  $('stats').textContent = stats;
+  const emptyMsg = isSaved ? (saved.size ? t('empty_saved_f') : t('empty_saved')) : t('empty');
+  $('grid').innerHTML = list.length
     ? list.slice(0,400).map(card).join('')
-    : '<div class="empty">Nic nie znalazłem 🤷 spróbuj innych filtrów</div>';
-  // protip
-  const best = list.filter(p=>!p.outOfStock).sort((a,b)=>(proteinPerKr(b)||0)-(proteinPerKr(a)||0))[0];
-  const tipEl = document.getElementById('protip');
-  if(best && proteinPerKr(best)){
-    tipEl.innerHTML = `<b>💰 Najlepszy białko/cena w tym widoku:</b> ${best.name} — ${fmt(proteinPerKr(best)*10,0)/10} g białka za 1 kr (${fmt(best.nutri.protein)} g/100 g, ${best.comparePrice})`;
-    tipEl.style.display='';
-  } else tipEl.style.display='none';
+    : `<div class="empty">${esc(emptyMsg)}</div>`;
+  // protip — tylko skończone, dodatnie wartości; brak → ukryj
+  let best = null, bestV = 0;
+  for(const p of list){
+    if(p.outOfStock) continue;
+    const v = proteinPerKr(p);
+    if(v != null && v > bestV){ best = p; bestV = v; }
+  }
+  const tipEl = $('protip');
+  if(best){
+    tipEl.innerHTML = `<b>${esc(t('tip_title'))}</b> ${esc(best.name)} — ${esc(t('tip_body', {g:F(bestV,1), prot:F(num(best.nutri.protein)), pp:F(pricePer100(best),2)}))}`;
+    tipEl.style.display = '';
+  } else tipEl.style.display = 'none';
 }
 
-const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderTree(){
-  const node = nodeAt(state.path);
-  // breadcrumb trail (Alla varor › L1 › L2 › …)
-  const segs = ['Alla varor'].concat(state.path);
-  document.getElementById('trail').innerHTML = segs.map((s,i)=>{
+  const node = nodeAt(TREE, state.path);
+  // breadcrumb trail (root › L1 › L2 › …)
+  const segs = [t('root')].concat(state.path);
+  $('trail').innerHTML = segs.map((s,i) => {
     const cur = i === segs.length-1;
     return `<button class="crumb${cur?' cur':''}" data-up="${i}">${i===0?'⭐ ':''}${esc(s)}</button>`;
   }).join('<span class="sep">›</span>');
-  // children chips (sorted by count desc)
-  const kids = node.children.slice().sort((a,b)=> b.count - a.count);
-  document.getElementById('cats').innerHTML = kids.length
-    ? kids.map(c=>`<button class="chip${c.children.length?'':' leaf'}" data-cat="${esc(c.name)}">${esc(c.name)} <b>${c.count}</b></button>`).join('')
-    : '<span class="chip-empty">Brak podkategorii — użyj ↓ sortowania (np. Białko /kcal)</span>';
+  // liczniki dzieci w kontekście widoku (zapisane) i aktywnego multi-selectu
+  const counts = new Map(), depth = state.path.length;
+  for(const p of PROD){
+    if(!hasProtein(p) || !matchesPath(p, state.path) || !matchesCats(p, state.cats)) continue;
+    if(state.view === 'saved' && !saved.has(productKey(p))) continue;
+    const seg = catPath(p)[depth];
+    if(seg != null) counts.set(seg, (counts.get(seg) || 0) + 1);
+  }
+  const kids = node.children.filter(c => counts.get(c.name)).sort((a,b) => counts.get(b.name) - counts.get(a.name));
+  const cats = $('cats');
+  cats.innerHTML = kids.length
+    ? kids.map(c => `<button class="chip${c.children.length?'':' leaf'}" data-cat="${esc(c.name)}">${esc(c.name)} <b>${counts.get(c.name)}</b></button>`).join('')
+    : `<span class="chip-empty">${esc(t('no_subcats'))}</span>`;
+  cats.scrollLeft = 0;
+  updateArrows();
+  // aktywne kategorie (multi-select) jako chipy z ×
+  const ac = $('activecats');
+  if(state.cats.length){
+    ac.innerHTML = `<span class="lbl">${esc(t('active_cats'))}</span>` + state.cats.map(k =>
+      `<span class="achip" title="${esc(keyPath(k).join(' › '))}"><span>${esc(keyPath(k).join(' › '))}</span><button type="button" data-rm="${esc(k)}" aria-label="${esc(t('remove'))}">×</button></span>`
+    ).join('') + `<button type="button" class="linkbtn" data-rm-all="1">${esc(t('clear'))}</button>`;
+    ac.hidden = false;
+  } else { ac.innerHTML = ''; ac.hidden = true; }
 }
 
-// RECIPES
 function renderRecipes(){
-  const R = window.RECIPES||[];
-  document.getElementById('rgrid').innerHTML = R.map(r=>`
+  const R = window.RECIPES || [];
+  $('rgrid').innerHTML = R.map(r => `
     <div class="rcard">
-      <img loading="lazy" src="${r.img}" alt="${r.title}">
+      <img loading="lazy" src="${r.img}" alt="${esc(r.title)}">
       <div class="rbody">
         <div class="rtitle">${r.title}</div>
         <div class="rsub">${r.sub}</div>
-        <div class="rmacro"><span class="p">💪 ${r.macro.protein} g białka</span><span class="k">🔥 ${r.macro.kcal} kcal</span><span>⏱ ${r.time}</span></div>
-        <div class="rsec">Składniki</div>
+        <div class="rmacro"><span class="p">💪 ${r.macro.protein} ${esc(t('r_prot'))}</span><span class="k">🔥 ${r.macro.kcal} kcal</span><span>⏱ ${r.time}</span></div>
+        <div class="rsec">${esc(t('r_ingr'))}</div>
         <ul class="rlist">${r.ingredients.map(i=>`<li>${i}</li>`).join('')}</ul>
-        <div class="rsec">Wykonanie</div>
+        <div class="rsec">${esc(t('r_steps'))}</div>
         <ol class="rsteps">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
-        ${r.tip?`<div class="tip">💡 <b>Tip:</b> ${r.tip}</div>`:''}
+        ${r.tip?`<div class="tip">💡 <b>${esc(t('r_tip'))}</b> ${r.tip}</div>`:''}
       </div>
     </div>`).join('');
+  // każdy link zewnętrzny → nowa karta
+  $('rgrid').querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
 }
 
-// events
-document.querySelector('.tabs').addEventListener('click', e=>{
-  const b = e.target.closest('.tab'); if(!b) return;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t===b));
-  ['products','recipes','about'].forEach(v=>document.getElementById('view-'+v).style.display = b.dataset.view===v?'':'none');
+function renderTabs(){
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
+  $('saved-cnt').textContent = saved.size;
+  const pv = state.view === 'products' || state.view === 'saved';
+  $('view-products').style.display = pv ? '' : 'none';
+  $('view-recipes').style.display = state.view === 'recipes' ? '' : 'none';
+  $('view-about').style.display = state.view === 'about' ? '' : 'none';
+}
+function renderAll(){
+  renderTabs();
+  if(state.view === 'products' || state.view === 'saved'){ renderTree(); render(); }
+}
+
+// ---- chipsy kategorii: drag-to-scroll myszką + strzałki ‹ › ----
+function updateArrows(){
+  const c = $('cats');
+  const max = c.scrollWidth - c.clientWidth;
+  $('cat-l').classList.toggle('show', c.scrollLeft > 2);
+  $('cat-r').classList.toggle('show', max > 2 && c.scrollLeft < max - 2);
+}
+(function initChipScroll(){
+  const c = $('cats');
+  let drag = null, suppressClick = false;
+  c.addEventListener('pointerdown', e => {
+    if(e.pointerType !== 'mouse' || e.button !== 0) return; // dotyk/pen — natywny scroll
+    drag = {x:e.clientX, left:c.scrollLeft, moved:false, id:e.pointerId};
+  });
+  c.addEventListener('pointermove', e => {
+    if(!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if(!drag.moved && Math.abs(dx) > 5){
+      drag.moved = true; c.classList.add('dragging');
+      try{ c.setPointerCapture(e.pointerId); }catch(_){}
+    }
+    if(drag.moved){ c.scrollLeft = drag.left - dx; e.preventDefault(); }
+  });
+  const end = e => {
+    if(!drag || (e && e.pointerId !== drag.id)) return;
+    if(drag.moved){ suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
+    c.classList.remove('dragging');
+    try{ c.releasePointerCapture(drag.id); }catch(_){}
+    drag = null;
+  };
+  c.addEventListener('pointerup', end);
+  c.addEventListener('pointercancel', end);
+  c.addEventListener('lostpointercapture', end);
+  c.addEventListener('click', e => { if(suppressClick){ e.stopPropagation(); e.preventDefault(); suppressClick = false; } }, true);
+  c.addEventListener('dragstart', e => e.preventDefault());
+  c.addEventListener('scroll', updateArrows, {passive:true});
+  window.addEventListener('resize', updateArrows);
+  const step = dir => c.scrollBy({left: dir * Math.max(160, c.clientWidth * 0.7), behavior:'smooth'});
+  $('cat-l').addEventListener('click', () => step(-1));
+  $('cat-r').addEventListener('click', () => step(1));
+})();
+
+// ---- modal: pełne drzewo kategorii z checkboxami (multi-select, union) ----
+let mDraft = new Set(), mOpen = new Set(), mFilter = '';
+function openCatModal(){
+  const init = state.cats.length ? state.cats : (state.path.length ? [catKey(state.path)] : []);
+  mDraft = new Set(init);
+  mOpen = new Set();
+  for(const k of mDraft){ const p = keyPath(k); for(let i = 1; i < p.length; i++) mOpen.add(catKey(p.slice(0, i))); }
+  mFilter = ''; $('m-filter').value = '';
+  renderModalTree();
+  $('catmodal').classList.add('open'); $('catmodal').setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  setTimeout(() => $('m-apply').focus(), 0);
+}
+function closeCatModal(){
+  $('catmodal').classList.remove('open'); $('catmodal').setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+}
+function renderModalTree(){
+  const body = $('m-body'), top = body.scrollTop;
+  const f = mFilter.trim().toLowerCase();
+  const selKeys = [...mDraft];
+  const matchSub = new Map(); // czy węzeł lub potomek pasuje do filtra
+  const subMatches = n => {
+    if(matchSub.has(n)) return matchSub.get(n);
+    const r = n.name.toLowerCase().includes(f) || n.children.some(subMatches);
+    matchSub.set(n, r); return r;
+  };
+  const rows = (node, ancSel, showAll) => {
+    const kids = node.children.slice().sort((a,b) => b.count - a.count);
+    let out = '';
+    for(const c of kids){
+      const self = !f || c.name.toLowerCase().includes(f);
+      if(f && !showAll && !self && !subMatches(c)) continue;
+      const key = catKey(c.path);
+      const sel = mDraft.has(key);
+      const ind = !sel && !ancSel && selKeys.some(k => isAncestorKey(key, k));
+      const open = c.children.length && (mOpen.has(key) || (f && !showAll && !self && subMatches(c)));
+      const cls = ['frow', sel ? 'sel' : '', ancSel ? 'inh' : ''].join(' ');
+      out += `<li><div class="${cls}">
+        ${c.children.length ? `<button type="button" class="ftog" data-tog="${esc(key)}" aria-expanded="${!!open}">${open?'▼':'▶'}</button>` : '<span class="ftog ph"></span>'}
+        <label${ancSel ? ` title="${esc(t('m_inherited'))}"` : ''}><input type="checkbox" data-key="${esc(key)}"${sel||ancSel?' checked':''}${ancSel?' disabled':''}${ind?' data-ind="1"':''}>
+        <span class="fname">${esc(c.name)}</span><span class="fcnt">${c.count}</span></label></div>
+        ${open ? `<ul>${rows(c, ancSel || sel, showAll || (f && self))}</ul>` : ''}</li>`;
+    }
+    return out;
+  };
+  const html = rows(TREE, false, false);
+  body.innerHTML = html ? `<ul class="ftree">${html}</ul>` : `<div class="f-empty">${esc(t('m_none'))}</div>`;
+  body.querySelectorAll('input[data-ind]').forEach(i => { i.indeterminate = true; });
+  body.scrollTop = top;
+  $('m-sel').textContent = t('m_selected', {n:normalizeCats(selKeys).length});
+}
+$('cat-all').addEventListener('click', openCatModal);
+$('m-body').addEventListener('click', e => {
+  const tg = e.target.closest('.ftog[data-tog]'); if(!tg) return;
+  const k = tg.dataset.tog;
+  if(mOpen.has(k)) mOpen.delete(k); else mOpen.add(k);
+  renderModalTree();
 });
-document.getElementById('cats').addEventListener('click', e=>{
+$('m-body').addEventListener('change', e => {
+  const i = e.target.closest('input[data-key]'); if(!i) return;
+  const k = i.dataset.key;
+  if(i.checked){ mDraft.add(k); for(const o of [...mDraft]) if(isAncestorKey(k, o)) mDraft.delete(o); } // rodzic wchłania zaznaczone dzieci
+  else mDraft.delete(k);
+  renderModalTree();
+});
+$('m-filter').addEventListener('input', e => { mFilter = e.target.value; renderModalTree(); });
+$('m-clear').addEventListener('click', () => { mDraft.clear(); renderModalTree(); });
+$('m-close').addEventListener('click', closeCatModal);
+$('m-x').addEventListener('click', closeCatModal);
+$('catmodal').addEventListener('click', e => { if(e.target === $('catmodal')) closeCatModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('catmodal').classList.contains('open')) closeCatModal(); });
+$('m-apply').addEventListener('click', () => {
+  closeCatModal();
+  // multi-select z modala zastępuje drill-down: ścieżka wraca do roota, trail dalej działa w obrębie sumy
+  updateState({cats:normalizeCats([...mDraft]), path:[]}, {push:true});
+});
+
+// ---- events ----
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if(!b || b.dataset.view === state.view) return;
+  updateState({view:b.dataset.view}, {push:true, top:true});
+});
+$('cats').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if(!b || !b.dataset.cat) return;
-  state.path = state.path.concat(b.dataset.cat); renderTree(); render();
+  updateState({path:state.path.concat(b.dataset.cat)}, {push:true});
 });
-document.getElementById('trail').addEventListener('click', e=>{
-  const b = e.target.closest('.crumb'); if(!b) return;
-  state.path = state.path.slice(0, +b.dataset.up); renderTree(); render();
+$('trail').addEventListener('click', e => {
+  const b = e.target.closest('.crumb'); if(!b || b.classList.contains('cur')) return;
+  updateState({path:state.path.slice(0, +b.dataset.up)}, {push:true});
   window.scrollTo({top:0, behavior:'smooth'});
 });
-document.getElementById('q').addEventListener('input', e=>{ state.q = e.target.value; render(); });
-document.getElementById('sort').addEventListener('change', e=>{ state.sort = e.target.value; render(); });
-document.getElementById('minp').addEventListener('change', e=>{ state.minp = +e.target.value; render(); });
+$('activecats').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.rmAll) updateState({cats:[]}, {push:true});
+  else if(b.dataset.rm != null) updateState({cats:state.cats.filter(k => k !== b.dataset.rm)}, {push:true});
+});
+$('grid').addEventListener('click', e => {
+  const h = e.target.closest('.heart'); if(!h) return;
+  const k = h.dataset.key;
+  if(saved.has(k)) saved.delete(k); else saved.add(k);
+  storeSaved();
+  if(state.view === 'saved'){ renderAll(); return; }
+  const on = saved.has(k);
+  document.querySelectorAll('.heart').forEach(x => {
+    if(x.dataset.key !== k) return;
+    x.classList.toggle('on', on); x.textContent = on ? '❤️' : '🤍';
+    x.setAttribute('aria-pressed', on); x.title = t(on ? 'c_unsave' : 'c_save'); x.setAttribute('aria-label', x.title);
+  });
+  $('saved-cnt').textContent = saved.size;
+});
+$('q').addEventListener('input', e => updateState({q:e.target.value}, {debounce:300}));
+$('sort').addEventListener('change', e => updateState({sort:e.target.value}));
+$('dir').addEventListener('click', e => { const b = e.target.closest('button[data-dir]'); if(b) updateState({dir:b.dataset.dir}); });
+$('minp').addEventListener('change', e => updateState({minp:+e.target.value}));
+$('kcal').addEventListener('change', e => updateState({kcal:e.target.value}));
+$('lang').addEventListener('click', e => {
+  const b = e.target.closest('button[data-lang]'); if(!b || b.dataset.lang === lang) return;
+  lang = b.dataset.lang;
+  try{ localStorage.setItem('willys_lang', lang); }catch(_){}
+  applyI18n(); renderAll(); renderRecipes();
+  if($('catmodal').classList.contains('open')) renderModalTree();
+});
+// przewijanie → replaceState (pozycja w history.state, przywracana przy back/forward)
+let scrollTimer = null;
+window.addEventListener('scroll', () => {
+  if(scrollTimer) return;
+  scrollTimer = setTimeout(() => {
+    scrollTimer = null;
+    try{ history.replaceState(Object.assign({}, history.state, {y:window.scrollY}), '', location.href); }catch(_){}
+  }, 250);
+}, {passive:true});
+window.addEventListener('popstate', e => {
+  state = sanitizeState(parseState(location.search));
+  if($('catmodal').classList.contains('open')) closeCatModal();
+  syncControls(); renderAll();
+  const y = (e.state && e.state.y) || 0;
+  requestAnimationFrame(() => window.scrollTo({top:y, behavior:'instant'}));
+});
 
-// init
-TREE = buildTree();
-renderTree();
-if(window.PRODUCTS){
-  const meta = window.META||{};
-  document.getElementById('meta-sub').textContent = `high-protein finder · ${window.PRODUCTS.length} produktów · ${meta.finished||''}`;
-  document.getElementById('about-meta').textContent = `Ostatnia aktualizacja danych: ${meta.finished||'?'} · produkty: ${meta.products||'?'}`;
+// ---- init ----
+function init(){
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const y = history.state && history.state.y; // pozycja sprzed refreshu — odczyt przed nadpisaniem
+  lang = detectLang();
+  loadSaved();
+  state = sanitizeState(parseState(location.search));
+  applyI18n();
+  renderAll();
+  renderRecipes();
+  try{ history.replaceState(Object.assign({}, history.state), '', stateUrl()); }catch(_){} // kanoniczny URL (np. legacy sort=kcal-asc → sort=kcal&dir=asc)
+  if(y) requestAnimationFrame(() => window.scrollTo({top:y, behavior:'instant'}));
 }
-render();
-renderRecipes();
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
 </script>
 </body>
 </html>

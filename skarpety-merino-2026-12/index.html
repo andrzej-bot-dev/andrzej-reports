@@ -1,110 +1,446 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skarpety merino — kategoria HS 6115940000</title>
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120f1d">
+<title>🧦 Skarpety merino — porównywarka (AliExpress + Amazon)</title>
 <style>
-:root{--bg:#120f1d;--card:#1c1730;--card2:#241d3e;--ink:#ece8f7;--mut:#9a92b8;--acc:#ff8a3d;--acc2:#b98bff;--ok:#39d98a;--bad:#ff6b6b;--bd:#2e2650}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:1240px;margin:0 auto;padding:22px 14px 90px}
-h1{font-size:25px;margin:0 0 6px}
-.lead{color:var(--mut);margin:0 0 14px;max-width:860px}
-.note{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 15px;margin:12px 0 18px;font-size:13.5px}
+:root{
+  --bg:#120f1d;--bg2:#0e0b18;--card:#1c1730;--card2:#241d3e;
+  --ink:#ece8f7;--mut:#9a92b8;
+  --acc:#ff8a3d;--acc2:#b98bff;--ok:#39d98a;--bad:#ff6b6b;--warn:#ffd166;
+  --bd:#2e2650;--bd2:#443775;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark;scroll-behavior:smooth}
+[hidden]{display:none!important}
+body{
+  margin:0;color:var(--ink);
+  background:
+    radial-gradient(1100px 480px at 72% -8%,rgba(185,139,255,.09),transparent 60%),
+    radial-gradient(900px 420px at 8% -8%,rgba(255,138,61,.08),transparent 60%),
+    var(--bg);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+.wrap{max-width:1280px;margin:0 auto;padding:26px 16px 96px}
+h1{font-size:26px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em;color:#ffb37a}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1{background:linear-gradient(92deg,#ffc08a,#ff8a3d 45%,#b98bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+.lead{color:var(--mut);margin:0 0 14px;max-width:880px}
+.lead b{color:var(--warn)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.stat{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.stat b{color:var(--ink);font-size:13px}
+.note{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;margin:0 0 14px;font-size:13px;color:#cfc7e6;line-height:1.55}
 .note b{color:var(--acc)}
-.controls{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end}
-.grp{display:flex;flex-direction:column;gap:5px}
-.grp label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
-.btnrow{display:flex;gap:6px;flex-wrap:wrap}
-.btn{cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:600;transition:.12s}
-.btn:hover{border-color:var(--acc2)}
-.btn.active{background:linear-gradient(180deg,#ff9a52,#ff7a2d);border-color:transparent;color:#160f06}
-select{background:var(--card);color:var(--ink);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;font-size:13.5px}
-.counter{margin-left:auto;font-size:13.5px;color:var(--mut);white-space:nowrap}
-@media(max-width:600px){.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;padding:9px;border-radius:12px}.grp{gap:3px;min-width:0}.grp label{font-size:9.5px;letter-spacing:.03em}.btn{padding:4.5px 8px;font-size:11.5px}.btnrow{gap:4px}select{padding:5px 8px;font-size:12px;width:100%}.counter{grid-column:1/-1;margin:0;font-size:12px;text-align:left}.note{padding:10px 12px;font-size:12.5px;margin:10px 0 12px}h1{font-size:20px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.body{padding:7px 8px 10px;gap:5px}.ttl a{font-size:11.5px;line-height:1.3}.price{font-size:14px}.ppp{font-size:11px;padding:1px 5px}.meta{font-size:10.5px}.comp{font-size:10px;padding:2px 5px}.tag{font-size:9.5px;padding:1px 6px}}
-.counter b{color:var(--acc);font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:13px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
-.imgw{display:block;background:#0e0b18;aspect-ratio:1}
-.imgw img{width:100%;height:100%;object-fit:cover;display:block}
-.body{padding:9px 11px 13px;display:flex;flex-direction:column;gap:6px}
-.ttl a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;line-height:1.32;display:block}
+.note code{background:#241d3e;padding:1px 6px;border-radius:6px;font-size:12px}
+
+/* ---- kontrolki ---- */
+.panel{background:rgba(28,23,48,.92);border:1px solid var(--bd);border-radius:16px;padding:13px 15px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}
+.grp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.grp>label{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);font-weight:700}
+.search-grp{flex:1 1 300px}
+.searchbox{position:relative;display:flex;align-items:center}
+.searchbox::before{content:"🔍";position:absolute;left:11px;font-size:13px;opacity:.7;pointer-events:none}
+.searchbox input{width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;color:var(--ink);padding:9px 34px 9px 33px;font-size:14px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+.searchbox input:focus{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(185,139,255,.18)}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.iconbtn{position:absolute;right:5px;width:26px;height:26px;border-radius:50%;border:none;background:var(--card2);color:var(--mut);cursor:pointer;font-size:12px;line-height:1;transition:background .15s,color .15s}
+.iconbtn:hover{background:var(--bd2);color:var(--ink)}
+.iconbtn:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;padding:3px}
+.seg button{appearance:none;cursor:pointer;border:1px solid transparent;background:transparent;color:#c9c1e2;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;font-family:inherit;min-height:30px;transition:background .15s,color .15s,box-shadow .15s}
+.seg button:hover{background:#231b3e;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#ff9a52,#ff7a2d);color:#1a1005;box-shadow:0 2px 10px rgba(255,122,45,.35)}
+.seg button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+
+.range{display:flex;align-items:center;gap:6px}
+.range input{width:86px;background:var(--bg2);border:1px solid var(--bd);border-radius:10px;color:var(--ink);padding:8px 10px;font-size:13.5px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+.range input:focus{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(185,139,255,.18)}
+.range .dash{color:var(--mut)}
+input::placeholder{color:#6f6791}
+
+select{appearance:none;-webkit-appearance:none;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239a92b8' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;border:1px solid var(--bd);border-radius:10px;color:var(--ink);padding:8px 30px 8px 12px;font-size:13.5px;font-family:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+select:focus-visible{outline:none;border-color:var(--acc2);box-shadow:0 0 0 3px rgba(185,139,255,.18)}
+
+.resultsbar{display:flex;align-items:center;gap:10px;margin:14px 2px 12px;flex-wrap:wrap}
+.counter{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mut)}
+.counter b{color:var(--acc);font-size:15px}
+.ghostbtn{margin-left:auto;cursor:pointer;background:transparent;border:1px solid var(--bd);color:#c9c1e2;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;font-family:inherit;min-height:32px;transition:border-color .15s,color .15s,background .15s}
+.ghostbtn:hover{border-color:var(--bad);color:#ffb3b3;background:rgba(255,107,107,.07)}
+.ghostbtn:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+
+/* ---- karty ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--card),#181229);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 12px rgba(0,0,0,.28);transition:transform .16s,border-color .16s,box-shadow .16s}
+.card:hover{transform:translateY(-3px);border-color:var(--bd2);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.card:focus-within{border-color:var(--acc2)}
+.imgw{position:relative;display:block;background:repeating-linear-gradient(45deg,#151024 0 12px,#1b1530 12px 24px);aspect-ratio:1}
+.imgw img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+.imgw img.broken{opacity:0}
+.shop{position:absolute;top:8px;left:8px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.shop.ali{background:linear-gradient(180deg,#ff7a2d,#ff5e00);color:#fff}
+.shop.az{background:linear-gradient(180deg,#ffd166,#ffb700);color:#191104}
+.chip-merino{position:absolute;top:8px;right:8px;z-index:2;font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,#8a5cff,#b98bff);color:#fff;box-shadow:0 2px 10px rgba(138,92,255,.5)}
+.body{padding:10px 12px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
+.ttl{margin:0}
+.ttl a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:650;line-height:1.34;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transition:color .15s}
 .ttl a:hover{color:var(--acc)}
-.prow{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-.price{font-size:16px;font-weight:800;color:var(--ok)}
-.ppp{font-size:13px;font-weight:800;color:#ffd166;background:#2a2410;border-radius:7px;padding:1px 7px}
-.meta{font-size:12px;color:var(--mut)} .rat{color:#ffd166;font-weight:700}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.price{font-size:17px;font-weight:800;color:var(--ok)}
+.ppp{font-size:12.5px;font-weight:800;color:#3a2a00;background:linear-gradient(180deg,#ffe08a,#ffc94d);border-radius:8px;padding:3px 9px;white-space:nowrap;box-shadow:0 1px 6px rgba(255,201,77,.25)}
+.meta{font-size:11.5px;color:var(--mut)}
+.rat{color:var(--warn);font-weight:800}
 .tags{display:flex;gap:5px;flex-wrap:wrap}
-.tag{font-size:10.5px;padding:1px 8px;border-radius:20px;font-weight:700}
-.g-on{background:#123055;color:#7cc4ff} .g-ona{background:#4a112d;color:#ff9ec4} .g-uni{background:#1d4a2c;color:#7bf0b0}
-.comp{font-size:11px;color:#cbb8ff;background:#221a3d;border-radius:7px;padding:3px 7px}
-.sb{display:grid;gap:1px} .sbrow{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--mut)}
-.sbrow span:first-child{width:18px;text-align:right} .sbv{width:32px}
-.sbbar{flex:1;height:5px;background:#0e0b18;border-radius:3px;overflow:hidden} .sbbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb566,#ff8a3d)}
-.empty{color:var(--mut);padding:30px;text-align:center}
-footer{margin-top:40px;color:var(--mut);font-size:12px;border-top:1px solid var(--bd);padding-top:14px}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:9px}}
-</style></head><body><div class="wrap">
-<h1>🧦 Skarpety merino AliExpress — jedna kategoria celna: <code>6115940000</code></h1>
-<p class="lead">Pokazuję <b>wyłącznie największą kategorię HS</b> = skarpety z wełny (6115.94). Wszystkie poniższe mają ten sam kod z koszyka AliExpress → kupując je razem (najlepiej od jednego sprzedawcy) płacisz <b>€3 cła raz</b>, nie za każdą sztukę.</p>
-<div class="note">
-<b>Jak filtrować:</b> płeć (on / ona / unisex), sortowanie po <b>cenie za parę</b>, progu oceny (np. od 4.7) i liczbie ocen. Ceny za parę liczone z tytułu (pakiety). Cena = najtańszy wariant (SEK).
-</div>
-<div class="controls">
-  <div class="grp"><label>Kto</label><div class="btnrow" id="fgender"></div></div>
-  <div class="grp"><label>Sortuj</label>
-    <select id="fsort">
-      <option value="ppp_asc">Cena za parę ↑</option>
-      <option value="ppp_desc">Cena za parę ↓</option>
-      <option value="total_desc">Liczba ocen</option>
-      <option value="rating_desc">Średnia ocen</option>
-      <option value="sold_desc">Sprzedanych</option>
-    </select>
+.tag{font-size:10.5px;padding:2px 9px;border-radius:999px;font-weight:700}
+.g-on{background:#123055;color:#7cc4ff}
+.g-ona{background:#4a112d;color:#ff9ec4}
+.g-uni{background:#1d4a2c;color:#7bf0b0}
+.tag.mer{background:linear-gradient(135deg,#3a2a63,#271d47);color:#d6c2ff;border:1px solid #4a3673}
+.tag.hs{background:#16233d;color:#9dc2ff;border:1px solid #33456e;font-weight:800}
+.comp{font-size:11px;color:#cbb8ff;background:#221a3d;border-radius:8px;padding:4px 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sb{display:grid;gap:2px;margin-top:1px}
+.sbrow{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--mut)}
+.sbrow span:first-child{width:20px;text-align:right;flex:none}
+.sbv{width:34px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.sbbar{flex:1;height:6px;background:#0e0b18;border-radius:3px;overflow:hidden}
+.sbbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb566,#ff8a3d);border-radius:3px}
+
+/* ---- negatywne opinie ---- */
+.neg{border:1px solid rgba(255,107,107,.32);background:rgba(255,107,107,.07);border-radius:10px;overflow:hidden}
+.neg summary{cursor:pointer;list-style:none;padding:6px 10px;font-size:11.5px;font-weight:800;color:#ff9b9b;display:flex;align-items:center;gap:6px;user-select:none;transition:background .15s}
+.neg summary::-webkit-details-marker{display:none}
+.neg summary::before{content:"▸";transition:transform .15s;color:#ff6b6b}
+.neg[open] summary::before{transform:rotate(90deg)}
+.neg summary:hover{background:rgba(255,107,107,.08)}
+.neg ul{margin:0;padding:2px 11px 9px;list-style:none}
+.neg li{font-size:11px;color:#ffc2c2;line-height:1.45;padding:4px 0;border-top:1px dashed rgba(255,107,107,.18)}
+.neg li:first-child{border-top:none}
+.nstar{display:inline-block;background:rgba(255,107,107,.18);color:#ff8f8f;border-radius:6px;padding:0 5px;font-weight:800;margin-right:5px;font-size:10px}
+
+.empty{border:1px dashed var(--bd2);border-radius:16px;padding:44px 20px;text-align:center;color:var(--mut);margin:8px 0}
+.em-ico{font-size:34px;margin-bottom:8px}
+.empty .ghostbtn{margin:14px auto 0;display:inline-block;margin-left:auto}
+
+.errbox{border:1px solid rgba(255,107,107,.4);background:rgba(255,107,107,.08);border-radius:16px;padding:20px 22px;margin:30px 0;color:#ffd9d9;font-size:14px;line-height:1.6}
+.errbox h2{margin:0 0 10px;color:var(--bad);font-size:18px}
+.errbox code{background:#241d3e;padding:1px 6px;border-radius:6px}
+.errbox pre{background:#0e0b18;border:1px solid var(--bd);border-radius:10px;padding:10px 14px;overflow:auto;font-size:13px;margin:10px 0}
+
+footer{margin-top:44px;color:var(--mut);font-size:12px;border-top:1px solid var(--bd);padding-top:14px;line-height:1.6}
+
+#toTop{position:fixed;right:18px;bottom:18px;z-index:90;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;font-size:19px;font-weight:900;color:#1a1005;background:linear-gradient(180deg,#ff9a52,#ff7a2d);box-shadow:0 8px 22px rgba(255,122,45,.45);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s,transform .2s,box-shadow .15s}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{box-shadow:0 10px 26px rgba(255,122,45,.6)}
+#toTop:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+
+@media(min-width:601px){
+  .panel{position:sticky;top:10px;z-index:50;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
+@media(max-width:600px){
+  .wrap{padding:16px 10px 84px}
+  h1{font-size:20px}
+  .lead{font-size:13px;margin-bottom:10px}
+  .stat{padding:4px 10px;font-size:11.5px}
+  .stat b{font-size:12px}
+  .note{padding:9px 11px;font-size:12px;margin-bottom:10px}
+  .panel{padding:10px;border-radius:13px}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;align-items:end}
+  .search-grp{grid-column:1/-1;flex:none}
+  .grp-sort{grid-column:1/-1}
+  .grp>label{font-size:9.5px;letter-spacing:.04em}
+  .seg{padding:2.5px;gap:2px}
+  .seg button{padding:6px 9px;font-size:11.5px;min-height:31px}
+  .searchbox input{padding:8px 32px 8px 31px;font-size:13px}
+  .range input{width:auto;flex:1;min-width:0;padding:8px 9px;font-size:13px}
+  select{width:100%;padding:8px 28px 8px 10px;font-size:12.5px}
+  .resultsbar{margin:10px 0;gap:8px}
+  .counter{padding:5px 11px;font-size:12px}
+  .counter b{font-size:13.5px}
+  .ghostbtn{padding:6px 11px;font-size:11.5px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .card{border-radius:13px}
+  .body{padding:8px 9px 10px;gap:5px}
+  .ttl a{font-size:11.5px}
+  .price{font-size:14px}
+  .ppp{font-size:11px;padding:2px 6px}
+  .meta{font-size:10.3px}
+  .tag{font-size:9.5px;padding:1.5px 7px}
+  .comp{font-size:10px;padding:3px 6px}
+  .sbrow{font-size:9px}
+  .sbv{width:26px}
+  .shop{font-size:9px;padding:2px 7px}
+  .chip-merino{font-size:9px;padding:2px 7px}
+  .neg summary{font-size:10.5px;padding:5px 8px}
+  .neg li{font-size:10px}
+  .empty{padding:30px 14px}
+  footer{font-size:11px}
+  #toTop{right:12px;bottom:12px;width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+  <h1>🧦 Skarpety merino — porównywarka</h1>
+  <p class="lead">AliExpress + Amazon w jednym miejscu. Ceny w SEK, <b>cena za parę</b> liczona z liczby par w paczce. Kliknij zdjęcie lub tytuł, aby otworzyć ofertę w nowej karcie.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="note"><b>Cło / opłata:</b> od 1.07.2026 Tull pobiera opłatę <b>€3 za przesyłkę</b> — kupując kilka par <b>razem</b> (najlepiej u jednego sprzedawcy) płacisz ją <b>raz</b>, nie za sztukę. Oferty z Ali oznaczone plakietką <span class="tag hs" style="font-size:10px">🛃 6115.94</span> to potwierdzone skarpety wełniane (kod celny <code>6115940000</code>) — te możesz łączyć w jedną paczkę. Cena = najtańszy wariant. Filtry łączą się (AND); klawisz <code>/</code> skacze do wyszukiwania. Stan danych: 2026-12-06.</div>
+
+<section class="panel" id="controls" aria-label="Filtry i sortowanie">
+  <div class="controls">
+    <div class="grp search-grp">
+      <label for="fq">Szukaj w tytule / składzie</label>
+      <div class="searchbox">
+        <input id="fq" type="search" placeholder="np. hiking, knee-high, WRELS…  ( / )" autocomplete="off" spellcheck="false" aria-label="Szukaj w tytule i składzie">
+        <button id="fqx" class="iconbtn" type="button" aria-label="Wyczyść wyszukiwanie" hidden>✕</button>
+      </div>
+    </div>
+    <div class="grp"><label id="l-shop">Sklep</label><div class="seg" id="fshop" role="group" aria-labelledby="l-shop"></div></div>
+    <div class="grp"><label id="l-g">Kto</label><div class="seg" id="fgender" role="group" aria-labelledby="l-g"></div></div>
+    <div class="grp"><label id="l-r">Min. ocena</label><div class="seg" id="frating" role="group" aria-labelledby="l-r"></div></div>
+    <div class="grp"><label id="l-c">Min. liczba ocen</label><div class="seg" id="fcount" role="group" aria-labelledby="l-c"></div></div>
+    <div class="grp"><label id="l-m">Merino</label><div class="seg" id="fmerino" role="group" aria-labelledby="l-m"></div></div>
+    <div class="grp"><label id="l-n">Opinie negatywne</label><div class="seg" id="fneg" role="group" aria-labelledby="l-n"></div></div>
+    <div class="grp"><label id="l-p">Cena za parę (SEK)</label>
+      <div class="range">
+        <input id="fpmin" type="number" min="0" step="any" placeholder="min" aria-label="Cena za parę — minimum" inputmode="decimal">
+        <span class="dash">–</span>
+        <input id="fpmax" type="number" min="0" step="any" placeholder="max" aria-label="Cena za parę — maksimum" inputmode="decimal">
+      </div>
+    </div>
+    <div class="grp grp-sort"><label for="fsort">Sortuj</label>
+      <select id="fsort">
+        <option value="ppp_asc">Cena / para — od najtańszej ↑</option>
+        <option value="ppp_desc">Cena / para — od najdroższej ↓</option>
+        <option value="rating_desc">Średnia ocena ↓</option>
+        <option value="total_desc">Liczba ocen ↓</option>
+        <option value="sold_desc">Liczba sprzedanych ↓</option>
+        <option value="merino_desc">Zawartość merino ↓</option>
+      </select>
+    </div>
   </div>
-  <div class="grp"><label>Min. ocena</label><div class="btnrow" id="frating"></div></div>
-  <div class="grp"><label>Min. liczba ocen</label><div class="btnrow" id="fcount"></div></div>
-  <div class="counter">Pokazuję <b id="shown">0</b> z <b id="all">0</b> ofert</div>
+</section>
+
+<div class="resultsbar" id="resultsbar">
+  <div class="counter" aria-live="polite">Pokazuję <b id="shown">0</b> z <b id="all">0</b> ofert</div>
+  <button id="freset" class="ghostbtn" type="button">↺ Reset filtrów</button>
 </div>
-<div class="grid" id="grid"></div>
-<div class="empty" id="empty" style="display:none">Brak ofert dla tych filtrów — poluzuj kryteria.</div>
-<footer>Źródło: AliExpress (search + PDP + feedback API + cart.render hsCode). Kategoria HS potwierdzona realnie w koszyku. Ceny w SEK, stan 2026-12-06.</footer>
+
+<main class="grid" id="grid"></main>
+
+<div class="empty" id="empty" hidden>
+  <div class="em-ico">🧦</div>
+  <p>Brak ofert dla tych filtrów.</p>
+  <button id="emptyReset" class="ghostbtn" type="button">↺ Zeruj filtry</button>
 </div>
+
+<div class="errbox" id="err" hidden>
+  <h2>⚠️ Nie udało się wczytać danych</h2>
+  <p id="errmsg"></p>
+  <p>Ten raport ładuje dane z pliku <code>data.json</code> leżącego w tym samym katalogu. Jeśli otworzysz plik bezpośrednio (<code>file://</code>), przeglądarka zablokuje <code>fetch()</code>. Uruchom lokalny serwer:</p>
+  <pre>cd &lt;katalog-z-raportem&gt; &amp;&amp; python3 -m http.server 8000</pre>
+  <p>i wejdź na <code>http://localhost:8000/</code>.</p>
+</div>
+
+<footer>Źródła: AliExpress (search + PDP + feedback API + hsCode z koszyka) i Amazon. UI: pojedynczy plik HTML, dane przez <code>data.json</code>. Ceny w SEK, stan 2026-12-06.</footer>
+</div>
+
+<button id="toTop" type="button" aria-label="Przewiń do góry">↑</button>
+
 <script>
-const DATA = [{"pid": "1005010001105641", "title": "Winter Merino Wool Socks Thickened Warm Moisture Wicking Hiking Socks Men Women Thermal Breathable Durable Cycling Outdoor Socks", "url": "https://www.aliexpress.com/item/1005010001105641.html", "img": "img_sm/1005010001105641.jpg", "price": 49.77, "priceF": "SEK 49.77", "pairs": 1, "ppp": 49.77, "rating": 4.6, "total": 1045, "stars": {"5": 831, "4": 135, "3": 57, "2": 20, "1": 17}, "sold": "5,000+ sold", "soldn": 5000, "merino": "", "comp": "premium Merino Wool", "gender": "unisex", "neg": []}, {"pid": "1005010566772047", "title": "5 Pairs Merino Wool Mid-Calf Socks for Men And Women Winter Thermal Thickened Lined Outdoor Sports Towel Sock For Hiking Camping", "url": "https://www.aliexpress.com/item/1005010566772047.html", "img": "img_sm/1005010566772047.jpg", "price": 101.57, "priceF": "SEK 101.57", "pairs": 5, "ppp": 20.31, "rating": 4.6, "total": 656, "stars": {"5": 505, "4": 83, "3": 32, "2": 15, "1": 21}, "sold": "5,000+ sold", "soldn": 5000, "merino": "", "comp": "", "gender": "unisex", "neg": [{"s": 3.0, "c": "These are thick wool socks for outdoor winter months only. Careful when ordering"}, {"s": 1.0, "c": "The fabric appears to be polyester, not Merino Wool as advertised. Disappointed with the material."}]}, {"pid": "1005006405065100", "title": "4Pairs/Lot Men's Winter Super Thick Thermal Socks Wool Men Women Solid High Quality Merino Wool Socks Cold Snow Warm Wool Socks", "url": "https://www.aliexpress.com/item/1005006405065100.html", "img": "img_sm/1005006405065100.jpg", "price": 141.76, "priceF": "SEK 141.76", "pairs": 4, "ppp": 35.44, "rating": 4.8, "total": 531, "stars": {"5": 443, "4": 70, "3": 16, "2": 5, "1": 4}, "sold": "3K+ sold", "soldn": 3000, "merino": "", "comp": "High-quality merino wool blend fabric Made with Wool≥38% and a bl", "gender": "unisex", "neg": []}, {"pid": "1005008041730375", "title": "3Pairs Super Thick Merino Wool Socks Male Men Winter Thermal Cashmere Socks Fleece Terry Loop Middle Tube Socks High Quality", "url": "https://www.aliexpress.com/item/1005008041730375.html", "img": "img_sm/1005008041730375.jpg", "price": 157.23, "priceF": "SEK 157.23", "pairs": 3, "ppp": 52.41, "rating": 4.7, "total": 487, "stars": {"5": 401, "4": 65, "3": 16, "2": 8, "1": 6}, "sold": "3K+ sold", "soldn": 3000, "merino": "", "comp": "", "gender": "on", "neg": [{"s": 1.0, "c": "poor quality, after 1 wash it turned into a big cotton swab!"}]}, {"pid": "1005011653670997", "title": "Merino Wool Thermal Socks, Suitable for Both Men and Women, 3 Pairs of Fully Cushioned Winter Boot Socks, Ideal for Hiking and Working in Cold Weather", "url": "https://www.aliexpress.com/item/1005011653670997.html", "img": "img_sm/1005011653670997.jpg", "price": 232.79, "priceF": "SEK 232.79", "pairs": 3, "ppp": 77.6, "rating": 4.9, "total": 68, "stars": {"5": 231, "4": 22, "3": 1, "2": 0, "1": 0}, "sold": "2K+ sold", "soldn": 2000, "merino": "", "comp": "", "gender": "unisex", "neg": []}, {"pid": "1005010525999249", "title": "Merino Wool Thermal Socks, Suitable for Both Men and Women, 3 Pairs of Fully Cushioned Winter Boot Socks, Ideal for Hiking and Working in Cold Weather", "url": "https://www.aliexpress.com/item/1005010525999249.html", "img": "img_sm/1005010525999249.jpg", "price": 230.43, "priceF": "SEK 230.43", "pairs": 3, "ppp": 76.81, "rating": 4.8, "total": 191, "stars": {"5": 172, "4": 14, "3": 1, "2": 1, "1": 3}, "sold": "2K+ sold", "soldn": 2000, "merino": "", "comp": "", "gender": "unisex", "neg": []}, {"pid": "1005003507394711", "title": "Thick Merino Wool Women's Socks - Solid Color, Casual, Middle Tube", "url": "https://www.aliexpress.com/item/1005003507394711.html", "img": "img_sm/1005003507394711.jpg", "price": 47.68, "priceF": "SEK 47.68", "pairs": 1, "ppp": 47.68, "rating": 4.6, "total": 349, "stars": {"5": 292, "4": 21, "3": 16, "2": 10, "1": 15}, "sold": "2,000+ sold", "soldn": 2000, "merino": "", "comp": "a blend of Acrylic, Elastane, and Wool", "gender": "ona", "neg": [{"s": 1.0, "c": "The first time I bought these socks they were of exceptional quality, made with long lasting thick wool. The last order I just received is pathetic. Thin wool and small size, definitely not the quality I expected. Very d"}, {"s": 1.0, "c": "The first time I bought these socks they were of exceptional quality, made with long lasting thick wool. The last order I just received is pathetic. Thin wool and small size, definitely not the quality I expected. Very d"}]}, {"pid": "1005002565054709", "title": "80% Merino Wool Socks For Men Women Thicken Warm Hiking Cushion Crew Socks Merino Wool Sports Socks Moisture Wicking Euro Size", "url": "https://www.aliexpress.com/item/1005002565054709.html", "img": "img_sm/1005002565054709.jpg", "price": 277.28, "priceF": "SEK 277.28", "pairs": 1, "ppp": 277.28, "rating": 4.8, "total": 147, "stars": {"5": 132, "4": 14, "3": 3, "2": 0, "1": 1}, "sold": "1,000+ sold", "soldn": 1000, "merino": "80%", "comp": "80% Merino Wool", "gender": "unisex", "neg": []}, {"pid": "1005008042636168", "title": "3 Pairs Men Women Merino Wool Crew Socks Thickened Thermal and Warm Socks for Winter Work Outdoor Hiking Running Sports Large", "url": "https://www.aliexpress.com/item/1005008042636168.html", "img": "img_sm/1005008042636168.jpg", "price": 181.27, "priceF": "SEK 181.27", "pairs": 3, "ppp": 60.42, "rating": 4.8, "total": 238, "stars": {"5": 207, "4": 21, "3": 8, "2": 1, "1": 4}, "sold": "1,000+ sold", "soldn": 1000, "merino": "", "comp": "", "gender": "unisex", "neg": []}, {"pid": "4000211200485", "title": "Men's Thick Wool Socks 3/5 Pair Winter Casual", "url": "https://www.aliexpress.com/item/4000211200485.html", "img": "img_sm/4000211200485.jpg", "price": 162.78, "priceF": "SEK 162.78", "pairs": 5, "ppp": 32.56, "rating": 4.8, "total": 161, "stars": {"5": 144, "4": 13, "3": 0, "2": 1, "1": 2}, "sold": "1K+ sold", "soldn": 1000, "merino": "", "comp": "", "gender": "on", "neg": []}, {"pid": "1005005028868774", "title": "Winter Men's Merino Wool Socks Super Thick Warm High Quality Harajuku Retro Snow Casual Antifreeze Cashmere Socks Men 3 Pair", "url": "https://www.aliexpress.com/item/1005005028868774.html", "img": "img_sm/1005005028868774.jpg", "price": 132.51, "priceF": "SEK 132.51", "pairs": 3, "ppp": 44.17, "rating": 4.9, "total": 193, "stars": {"5": 177, "4": 16, "3": 3, "2": 1, "1": 0}, "sold": "1K+ sold", "soldn": 1000, "merino": "", "comp": "a premium mix of Elastane", "gender": "on", "neg": []}, {"pid": "1005007987627599", "title": "3 Pair Winter Thick Warm Knee-High Men's Wool Socks Men's Merino Calf Socks Casual Cashmere Terry Socks Fashion Stockings Men", "url": "https://www.aliexpress.com/item/1005007987627599.html", "img": "img_sm/1005007987627599.jpg", "price": 101.79, "priceF": "SEK 101.79", "pairs": 3, "ppp": 33.93, "rating": 4.9, "total": 42, "stars": {"5": 140, "4": 16, "3": 10, "2": 0, "1": 0}, "sold": "1K+ sold", "soldn": 1000, "merino": "", "comp": "Buy 3 Pair Winter Thick Warm Knee-High Men's Wool Socks Men's Merino Calf Socks Casual Cashmere Terry Socks Fa", "gender": "on", "neg": []}, {"pid": "1005006350121474", "title": "2Pairs/Men's Socks Super Thick Wool High Quality Merino Wool Socks Business Fall Winter Comfortable Mid-leg Socks Large Size Men", "url": "https://www.aliexpress.com/item/1005006350121474.html", "img": "img_sm/1005006350121474.jpg", "price": 85.68, "priceF": "SEK 85.68", "pairs": 2, "ppp": 42.84, "rating": 4.7, "total": 256, "stars": {"5": 217, "4": 20, "3": 14, "2": 4, "1": 3}, "sold": "1K+ sold", "soldn": 1000, "merino": "", "comp": "High-quality breathable comfort Made from a blend of COTTON, Elastane, POLY", "gender": "on", "neg": []}, {"pid": "1005007722383850", "title": "1 Pair Merino Wool Cotton Winter Men Warm Ski Socks Thicker Sports Snowboard Cycling Soccer Socks High Elastic Thermal Socks", "url": "https://www.aliexpress.com/item/1005007722383850.html", "img": "img_sm/1005007722383850.jpg", "price": 87.64, "priceF": "SEK 87.64", "pairs": 1, "ppp": 87.64, "rating": 4.8, "total": 219, "stars": {"5": 194, "4": 17, "3": 7, "2": 1, "1": 2}, "sold": "1,000+ sold", "soldn": 1000, "merino": "", "comp": "", "gender": "on", "neg": [{"s": 2.0, "c": "Beaucoup trop serrées tissu désagréable"}]}, {"pid": "1005009211713035", "title": "Merino Wool Sports Socks Thermal Warm Moisture Wicking Socks Breathable Quick Dry Men Woman Ski Hiking Running 5 Toe Long Socks", "url": "https://www.aliexpress.com/item/1005009211713035.html", "img": "img_sm/1005009211713035.jpg", "price": 72.71, "priceF": "SEK 72.71", "pairs": 1, "ppp": 72.71, "rating": 4.4, "total": 54, "stars": {"5": 40, "4": 5, "3": 3, "2": 2, "1": 4}, "sold": "1K+ sold", "soldn": 1000, "merino": "", "comp": "premium Merino Wool", "gender": "unisex", "neg": [{"s": 1.0, "c": "Skarpetki bardzo niewygodne w części na palce."}, {"s": 3.0, "c": "Item is very thin,  I wore once and stitching between ball of foot and toes started to separate leaving a hole. Refunded item with no issues."}, {"s": 3.0, "c": "erg strak, ik heb maat 45 en koos L maar deze dit bij de benen erg strak, er zit ook teveel stof bij de hak in de breedte. ik heb ook de coolmax sokken van wrels in maat L en deze passen beter. ze zijn wel netjes verpakt"}]}, {"pid": "1005012118594318", "title": "Merino Wool Socks Winter Warm Soft Hiking Camping Sports Crew Socks For Men Woman Adult Teenager Running Cycling", "url": "https://www.aliexpress.com/item/1005012118594318.html", "img": "img_sm/1005012118594318.jpg", "price": 75.31, "priceF": "SEK 75.31", "pairs": 1, "ppp": 75.31, "rating": 4.9, "total": 122, "stars": {"5": 113, "4": 3, "3": 5, "2": 0, "1": 1}, "sold": "1,000+ sold", "soldn": 1000, "merino": "", "comp": "a blend of Wool, Polyester, and Elastane", "gender": "unisex", "neg": []}, {"pid": "1005010110602229", "title": "WRELS Merino Wool Hiking Socks 1-3 Pairs", "url": "https://www.aliexpress.com/item/1005010110602229.html", "img": "img_sm/1005010110602229.jpg", "price": 55.24, "priceF": "SEK 55.24", "pairs": 3, "ppp": 18.41, "rating": 4.7, "total": 268, "stars": {"5": 223, "4": 26, "3": 9, "2": 5, "1": 5}, "sold": "969 sold", "soldn": 969, "merino": "", "comp": "", "gender": "unisex", "neg": [{"s": 3.0, "c": "Comfy, but not wool. The opening is tight. Color is great!"}, {"s": 2.0, "c": "The socks are small and thin. The bottom of the sock does not has cushion. Definitely not for hiking."}]}, {"pid": "1005010374124491", "title": "Merino Wool Thermal Socks, Suitable for Both Men and Women, 3 Pairs of Fully Cushioned Winter Boot Socks, Ideal for Hiking and Working in Cold Weather", "url": "https://www.aliexpress.com/item/1005010374124491.html", "img": "img_sm/1005010374124491.jpg", "price": 179.88, "priceF": "SEK 179.88", "pairs": 3, "ppp": 59.96, "rating": 4.8, "total": 127, "stars": {"5": 112, "4": 11, "3": 1, "2": 1, "1": 2}, "sold": "910 sold", "soldn": 910, "merino": "", "comp": "a blend of Nylon, Polyamide, and Wool", "gender": "unisex", "neg": []}, {"pid": "1005006012928164", "title": "Socks Men Super Thicker Solid Sock Merino Wool Rabbit Socks Against Cold Snow Russia Winter Warm Funny Happy Male Socks", "url": "https://www.aliexpress.com/item/1005006012928164.html", "img": "img_sm/1005006012928164.jpg", "price": 51.46, "priceF": "SEK 51.46", "pairs": 1, "ppp": 51.46, "rating": 4.7, "total": 137, "stars": {"5": 115, "4": 13, "3": 5, "2": 3, "1": 4}, "sold": "882 sold", "soldn": 882, "merino": "", "comp": "High-Quality Merino Wool & Rabbit Blend Made from a premium blend of W", "gender": "on", "neg": [{"s": 3.0, "c": "두툼해요. 아직 안신어 봤는데 좋아 보이네요"}]}, {"pid": "1005010229889526", "title": "WRELS Merino Wool Winter Socks 1/2/3 Pairs", "url": "https://www.aliexpress.com/item/1005010229889526.html", "img": "img_sm/1005010229889526.jpg", "price": 85.18, "priceF": "SEK 85.18", "pairs": 1, "ppp": 85.18, "rating": 4.8, "total": 127, "stars": {"5": 113, "4": 8, "3": 2, "2": 2, "1": 2}, "sold": "808 sold", "soldn": 808, "merino": "", "comp": "", "gender": "unisex", "neg": []}, {"pid": "1005007653445154", "title": "1 Pair Merino Wool Thermal Socks Men Women Winter Long Warm Compression Socks For Ski Hiking Snowboarding Climbing Sports Socks", "url": "https://www.aliexpress.com/item/1005007653445154.html", "img": "img_sm/1005007653445154.jpg", "price": 83.59, "priceF": "SEK 83.59", "pairs": 1, "ppp": 83.59, "rating": 4.9, "total": 58, "stars": {"5": 52, "4": 5, "3": 1, "2": 0, "1": 0}, "sold": "600+ sold", "soldn": 600, "merino": "", "comp": "", "gender": "unisex", "neg": []}, {"pid": "1005010283781785", "title": "Merino Wool Thick Hiking Socks for Men Women", "url": "https://www.aliexpress.com/item/1005010283781785.html", "img": "img_sm/1005010283781785.jpg", "price": 76.09, "priceF": "SEK 76.09", "pairs": 1, "ppp": 76.09, "rating": 4.7, "total": 103, "stars": {"5": 84, "4": 13, "3": 4, "2": 0, "1": 2}, "sold": "520 sold", "soldn": 520, "merino": "", "comp": "premium Merino Wool", "gender": "unisex", "neg": []}, {"pid": "1005005072747387", "title": "6 Pairs Winter Wool Socks Male Men's Socks Super Thicker Solid Socks Merino Plush Women's Socks Against Cold Snow Terry Socks", "url": "https://www.aliexpress.com/item/1005005072747387.html", "img": "img_sm/1005005072747387.jpg", "price": 201.44, "priceF": "SEK 201.44", "pairs": 6, "ppp": 33.57, "rating": 4.8, "total": 91, "stars": {"5": 84, "4": 5, "3": 2, "2": 0, "1": 2}, "sold": "446 sold", "soldn": 446, "merino": "", "comp": "", "gender": "unisex", "neg": []}, {"pid": "4000032404280", "title": "Angola Rabbit&Merino Wool Socks Women Brand Thick Winter Socks Fashion Warm Socks Women Female Socks Big Size", "url": "https://www.aliexpress.com/item/4000032404280.html", "img": "img_sm/4000032404280.jpg", "price": 67.51, "priceF": "SEK 67.51", "pairs": 1, "ppp": 67.51, "rating": 4.9, "total": 84, "stars": {"5": 80, "4": 1, "3": 2, "2": 0, "1": 1}, "sold": "349 sold", "soldn": 349, "merino": "", "comp": "Angora, Merino Wool, Nylon, Polyester, Viscose, Elastane", "gender": "ona", "neg": []}, {"pid": "1005005067110591", "title": "Unisex Merino Wool Socks 70% Wool Breathable Low Cut Ankle Height Moisture Wicking Socks for Men And Women", "url": "https://www.aliexpress.com/item/1005005067110591.html", "img": "img_sm/1005005067110591.jpg", "price": 92.39, "priceF": "SEK 92.39", "pairs": 1, "ppp": 92.39, "rating": 4.6, "total": 27, "stars": {"5": 20, "4": 4, "3": 2, "2": 0, "1": 1}, "sold": "301 sold", "soldn": 301, "merino": "70%", "comp": "70% Merino wool", "gender": "unisex", "neg": [{"s": 3.0, "c": "Parece tecido sintético e não lã, não sei ao certo pois comprei outras meias dee merino e são bem diferentes!"}]}, {"pid": "1005012567432403", "title": "5 Pairs Merino Wool Socks for Women Hiking Fawn Pattern Thermal Warm Winter Thick Boot Cozy Crew Comfy Work Socks for Ladies", "url": "https://www.aliexpress.com/item/1005012567432403.html", "img": "img_sm/1005012567432403.jpg", "price": 164.77, "priceF": "SEK 164.77", "pairs": 5, "ppp": 32.95, "rating": 5.0, "total": 30, "stars": {"5": 29, "4": 1, "3": 0, "2": 0, "1": 0}, "sold": "243 sold", "soldn": 243, "merino": "", "comp": "", "gender": "ona", "neg": []}, {"pid": "1005010398376227", "title": "Hiking Socks Merino Wool Socks for Men Women 80% Merino Wool Ski Winter Thick Thermal Crew Socks Men Walk Warm Anti-Odor", "url": "https://www.aliexpress.com/item/1005010398376227.html", "img": "img_sm/1005010398376227.jpg", "price": 108.63, "priceF": "SEK 108.63", "pairs": 1, "ppp": 108.63, "rating": 5.0, "total": 14, "stars": {"5": 14, "4": 0, "3": 0, "2": 0, "1": 0}, "sold": "44 sold", "soldn": 44, "merino": "80%", "comp": "80% Merino Wool", "gender": "unisex", "neg": []}, {"pid": "1005010140058203", "title": "3 Pairs Merino Wool Hiking Socks for Men Women Autumn Winter Warm Hiking Trekking Skiing Hunting Fishing Seamless Outdoor Sports", "url": "https://www.aliexpress.com/item/1005010140058203.html", "img": "img_sm/1005010140058203.jpg", "price": 178.76, "priceF": "SEK 178.76", "pairs": 3, "ppp": 59.59, "rating": 5.0, "total": 3, "stars": {"5": 3, "4": 0, "3": 0, "2": 0, "1": 0}, "sold": "42 sold", "soldn": 42, "merino": "", "comp": "", "gender": "unisex", "neg": []}, {"pid": "1005010081266860", "title": "Naturehike Merino Wool Hiking Socks for Men & Women", "url": "https://www.aliexpress.com/item/1005010081266860.html", "img": "img_sm/1005010081266860.jpg", "price": 246.98, "priceF": "SEK 246.98", "pairs": 1, "ppp": 246.98, "rating": 5.0, "total": 4, "stars": {"5": 4, "4": 0, "3": 0, "2": 0, "1": 0}, "sold": "37 sold", "soldn": 37, "merino": "", "comp": "60.7% Merino Wool", "gender": "unisex", "neg": []}, {"pid": "1005013326850998", "title": "3 Pairs of Merino Wool Socks, Suitable for Both Men and Women, Warm Winter Crew Socks", "url": "https://www.aliexpress.com/item/1005013326850998.html", "img": "img_sm/1005013326850998.jpg", "price": 208.11, "priceF": "SEK 208.11", "pairs": 3, "ppp": 69.37, "rating": 5.0, "total": 6, "stars": {"5": 6, "4": 0, "3": 0, "2": 0, "1": 0}, "sold": "32 sold", "soldn": 32, "merino": "", "comp": "a blend of Acetate, Nylon, and Wool", "gender": "unisex", "neg": []}, {"pid": "1005010667165545", "title": "4Pairs Merino Wool Socks Women's Thick Thermal Winter Socks for Work Skiing Running Hiking Outdoor Sports Soft Cozy", "url": "https://www.aliexpress.com/item/1005010667165545.html", "img": "img_sm/1005010667165545.jpg", "price": 141.5, "priceF": "SEK 141.50", "pairs": 4, "ppp": 35.38, "rating": 5.0, "total": 5, "stars": {"5": 5, "4": 0, "3": 0, "2": 0, "1": 0}, "sold": "28 sold", "soldn": 28, "merino": "", "comp": "", "gender": "ona", "neg": []}, {"pid": "1005009751087204", "title": "3Pairs Super Thick Merino Wool Socks Women Winter Thermal Soft Cozy Mid Tube Socks Fleece Lined Outdoor Sport Sock for Cold Snow", "url": "https://www.aliexpress.com/item/1005009751087204.html", "img": "img_sm/1005009751087204.jpg", "price": 197.44, "priceF": "SEK 197.44", "pairs": 3, "ppp": 65.81, "rating": 5.0, "total": 2, "stars": {"5": 2, "4": 0, "3": 0, "2": 0, "1": 0}, "sold": "26 sold", "soldn": 26, "merino": "", "comp": "", "gender": "ona", "neg": []}, {"pid": "1005010745460145", "title": "4Pairs Winter Merino Wool Crew Socks Women's Thicken Warm Moisture Wicking Hiking Sock   Durable Cozy Sports Mid Calf Sock", "url": "https://www.aliexpress.com/item/1005010745460145.html", "img": "img_sm/1005010745460145.jpg", "price": 187.44, "priceF": "SEK 187.44", "pairs": 4, "ppp": 46.86, "rating": 5.0, "total": 5, "stars": {"5": 5, "4": 0, "3": 0, "2": 0, "1": 0}, "sold": "22 sold", "soldn": 22, "merino": "", "comp": "", "gender": "ona", "neg": []}, {"pid": "1005013301643382", "title": "WRELS Merino Wool Socks Thermal Cushioned Hiking Socks Breathable Moisture Wicking Outdoor Trekking Work Men Women Crew Socks", "url": "https://www.aliexpress.com/item/1005013301643382.html", "img": "img_sm/1005013301643382.jpg", "price": 217.81, "priceF": "SEK 217.81", "pairs": 1, "ppp": 217.81, "rating": 5.0, "total": 4, "stars": {"5": 3, "4": 0, "3": 0, "2": 0, "1": 0}, "sold": "18 sold", "soldn": 18, "merino": "", "comp": "merino wool", "gender": "unisex", "neg": []}, {"pid": "1005012532913835", "title": "6 Pairs Merino Wool Ankle Hiking Running Socks Compression Thick Cushion Breathable No Show Socks for Men Women", "url": "https://www.aliexpress.com/item/1005012532913835.html", "img": "img_sm/1005012532913835.jpg", "price": 259.41, "priceF": "SEK 259.41", "pairs": 6, "ppp": 43.24, "rating": 5.0, "total": 2, "stars": {"5": 2, "4": 0, "3": 0, "2": 0, "1": 0}, "sold": "16 sold", "soldn": 16, "merino": "", "comp": "a blend of Wool, Nylon, Polyester, and Elas", "gender": "unisex", "neg": []}, {"pid": "1005004852787753", "title": "80% Merino Wool Socks Boot Women Hiking Socks Merino Wool Thicken Warmest Winter Skiing Cycling Thermal Socks Breathable Soft", "url": "https://www.aliexpress.com/item/1005004852787753.html", "img": "img_sm/1005004852787753.jpg", "price": 386.57, "priceF": "SEK 386.57", "pairs": 1, "ppp": 386.57, "rating": 5.0, "total": 2, "stars": {"5": 2, "4": 0, "3": 0, "2": 0, "1": 0}, "sold": "13 sold", "soldn": 13, "merino": "80%", "comp": "80% Merino Wool", "gender": "ona", "neg": []}, {"pid": "1005005994857656", "title": "2026 New Winter Super Thicker Warm Socks Wool Male Men Women Socks Solid Socks Merino Wool Socks Against Cold Snow Terry Socks", "url": "https://www.aliexpress.com/item/1005005994857656.html", "img": "img_sm/1005005994857656.jpg", "price": 0, "priceF": "", "pairs": 1, "ppp": null, "rating": 4.7, "total": 2910, "stars": {"5": 2408, "4": 376, "3": 109, "2": 43, "1": 59}, "sold": "", "soldn": 0, "merino": "", "comp": "a blend of Wool, Cotton", "gender": "unisex", "neg": []}, {"pid": "1005012939925403", "title": "3 Pairs of Army Green Merino Wool Socks, Ultra-Thick Warm Sailor Insole Socks, Military Socks", "url": "https://www.aliexpress.com/item/1005012939925403.html", "img": "img_sm/1005012939925403.jpg", "price": 189.0, "priceF": "SEK 189.00", "pairs": 3, "ppp": 63.0, "rating": 4.8, "total": 122, "stars": {"5": 109, "4": 6, "3": 6, "2": 0, "1": 1}, "sold": "", "soldn": 0, "merino": "", "comp": "", "gender": "unisex", "neg": []}, {"pid": "1005008182790705", "title": "Super Thicken Merino Wool Socks Male Unisex Winter Warm Thermal Cashmere Socks Fleece Terry Loop Middle Tube Socks High Quality", "url": "https://www.aliexpress.com/item/1005008182790705.html", "img": "img_sm/1005008182790705.jpg", "price": 58.8, "priceF": "SEK 58.80", "pairs": 1, "ppp": 58.8, "rating": 4.2, "total": 224, "stars": {"5": 149, "4": 30, "3": 21, "2": 8, "1": 19}, "sold": "", "soldn": 0, "merino": "", "comp": "Cashmere and Cotton Made from a premium mix", "gender": "on", "neg": [{"s": 1.0, "c": "picture shows 3  socks  you know real thick  warm socks, but what i got was child thin pair of cheap useless to me  don't do business with this fraud. POC, and why aliexpress is allowing more of these"}]}, {"pid": "1005012370789198", "title": "Merino Wool Thermal Socks, Suitable for Both Men and Women, 3 Pairs of Fully Cushioned Winter Boot Socks, Ideal for Hiking and Working in Cold Weather", "url": "https://www.aliexpress.com/item/1005012370789198.html", "img": "img_sm/1005012370789198.jpg", "price": 186.65, "priceF": "SEK 186.65", "pairs": 3, "ppp": 62.22, "rating": 4.9, "total": 52, "stars": {"5": 200, "4": 18, "3": 1, "2": 0, "1": 0}, "sold": "", "soldn": 0, "merino": "", "comp": "", "gender": "unisex", "neg": []}];
-const gLabel={on:"on",ona:"ona",unisex:"unisex"};
-const state={gender:"all",rating:0,count:0,sort:"ppp_asc"};
-function el(id){return document.getElementById(id)}
-function mkBtn(label,val,cur,setter){const b=document.createElement("button");b.className="btn"+(cur===val?" active":"");b.textContent=label;b.onclick=()=>setter(val);return b}
-function renderBtns(){
-  const fg=el("fgender");fg.innerHTML="";
-  [["Wszystkie","all"],["on","on"],["ona","ona"],["unisex","unisex"]].forEach(([l,v])=>fg.appendChild(mkBtn(l,v,state.gender,v=>{state.gender=v;draw()})));
-  const fr=el("frating");fr.innerHTML="";
-  [["Wszystkie",0],["≥4.5",4.5],["≥4.7",4.7],["≥4.8",4.8],["≥4.9",4.9]].forEach(([l,v])=>fr.appendChild(mkBtn(l,v,state.rating,v=>{state.rating=v;draw()})));
-  const fc=el("fcount");fc.innerHTML="";
-  [["Wszystkie",0],["≥20",20],["≥50",50],["≥100",100],["≥300",300]].forEach(([l,v])=>fc.appendChild(mkBtn(l,v,state.count,v=>{state.count=v;draw()})));
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA=[];
+const state={shop:'all',gender:'all',rating:0,count:0,merino:'any',neg:'all',q:'',pmin:null,pmax:null,sort:'ppp_asc'};
+const gLabel={on:'On',ona:'Ona',unisex:'Unisex'};
+
+function parseNum(v){v=String(v==null?'':v).trim();if(v==='')return null;const n=parseFloat(v);return Number.isFinite(n)?n:null}
+function merinoPct(x){if(x.merino){const m=parseInt(String(x.merino).replace(/[^0-9]/g,''),10);if(Number.isFinite(m))return m}return 0}
+function hasMerino(x){return merinoPct(x)>0||/merino/i.test(x.comp||'')}
+function imgSrc(x){const s=String(x.img||'');return s.includes('/')?s:'img_sm/'+s}
+function pluralPar(n){n=n||1;if(n===1)return'para';const m10=n%10,m100=n%100;return(m10>=2&&m10<=4&&(m100<12||m100>14))?'pary':'par'}
+window.imgFail=el=>{el.classList.add('broken')};
+
+function seg(boxId,opts,getVal,setVal){
+  const box=$(boxId);box.innerHTML='';
+  opts.forEach(([label,val])=>{
+    const b=document.createElement('button');
+    b.type='button';b.textContent=label;
+    b.setAttribute('aria-pressed',String(getVal()===val));
+    b.addEventListener('click',()=>{setVal(val);renderSegs();draw();});
+    box.appendChild(b);
+  });
 }
-function starBar(st){const tot=Object.values(st||{}).reduce((a,b)=>a+b,0);if(!tot)return"";let h="";for(const k of ["5","4","3","2","1"]){const v=(st||{})[k]||0;const p=100*v/tot;h+='<div class="sbrow"><span>'+k+'★</span><div class="sbbar"><i style="width:'+p.toFixed(0)+'%"></i></div><span class="sbv">'+v+'</span></div>'}return h}
-function card(x){const pp=(x.ppp!=null)?parseFloat(x.ppp).toFixed(2):"—";const pr=parseFloat(String(x.priceF||"").replace(/[^0-9.]/g,""))||0;
- return '<div class="card"><a class="imgw" href="'+x.url+'" target="_blank"><img loading="lazy" src="'+x.img+'" alt=""></a><div class="body">'+
- '<div class="ttl"><a href="'+x.url+'" target="_blank">'+x.title+'</a></div>'+
- '<div class="prow"><span class="price">'+x.priceF+'</span><span class="ppp">'+pp+' kr/para</span></div>'+
- '<div class="meta"><span class="rat">'+x.rating+'★</span> · '+x.total+' ocen · '+ (x.sold||'').replace(' sold','') +' · '+x.pairs+' '+(x.pairs>1?'par':'para')+'</div>'+
- '<div class="tags"><span class="tag g-'+(x.gender==='on'?'on':x.gender==='ona'?'ona':'uni')+'">'+gLabel[x.gender]+'</span>'+(x.merino?'<span class="tag g-uni">merino '+x.merino+'</span>':'')+'</div>'+
- (x.comp?'<div class="comp">🧵 '+x.comp+'</div>':'')+
- '<div class="sb">'+starBar(x.stars)+'</div></div></div>'}
+function renderSegs(){
+  seg('fshop',[['Wszystkie','all'],['AliExpress','aliexpress'],['Amazon','amazon']],()=>state.shop,v=>state.shop=v);
+  seg('fgender',[['Wszystkie','all'],['On','on'],['Ona','ona'],['Unisex','unisex']],()=>state.gender,v=>state.gender=v);
+  seg('frating',[['Wszystkie',0],['≥4.5',4.5],['≥4.7',4.7],['≥4.8',4.8],['≥4.9',4.9]],()=>state.rating,v=>state.rating=v);
+  seg('fcount',[['Wszystkie',0],['≥20',20],['≥50',50],['≥100',100],['≥300',300]],()=>state.count,v=>state.count=v);
+  seg('fmerino',[['Wszystkie','any'],['Z merino','has'],['≥50%','50'],['≥70%','70'],['≥80%','80']],()=>state.merino,v=>state.merino=v);
+  seg('fneg',[['Wszystkie','all'],['⚠ Z neg.','with'],['✓ Bez neg.','without']],()=>state.neg,v=>state.neg=v);
+}
+
+function matches(x){
+  if(state.shop!=='all'&&(x.shop||'aliexpress')!==state.shop)return false;
+  if(state.gender!=='all'&&x.gender!==state.gender)return false;
+  if((x.rating||0)<state.rating)return false;
+  if((x.total||0)<state.count)return false;
+  if(state.merino==='has'&&!hasMerino(x))return false;
+  if(state.merino!=='any'&&state.merino!=='has'&&merinoPct(x)<parseInt(state.merino,10))return false;
+  const negN=(x.neg||[]).length;
+  if(state.neg==='with'&&negN===0)return false;
+  if(state.neg==='without'&&negN>0)return false;
+  if(state.q){
+    const q=state.q.toLowerCase();
+    if(!((x.title||'').toLowerCase().includes(q)||(x.comp||'').toLowerCase().includes(q)))return false;
+  }
+  if(state.pmin!=null&&!(x.ppp!=null&&x.ppp>=state.pmin))return false;
+  if(state.pmax!=null&&!(x.ppp!=null&&x.ppp<=state.pmax))return false;
+  return true;
+}
+function pn(x){const v=parseFloat(x.ppp);return Number.isFinite(v)?v:(state.sort==='ppp_desc'?-1e12:1e12)}
+function cmp(a,b){
+  switch(state.sort){
+    case'ppp_asc':return pn(a)-pn(b)||(b.total||0)-(a.total||0);
+    case'ppp_desc':return pn(b)-pn(a)||(b.total||0)-(a.total||0);
+    case'rating_desc':return(b.rating||0)-(a.rating||0)||(b.total||0)-(a.total||0);
+    case'total_desc':return(b.total||0)-(a.total||0);
+    case'sold_desc':return(b.soldn||0)-(a.soldn||0);
+    case'merino_desc':return merinoPct(b)-merinoPct(a)||(b.total||0)-(a.total||0);
+  }
+  return 0;
+}
+
+function starBar(st){
+  st=st||{};
+  const tot=['5','4','3','2','1'].reduce((a,k)=>a+(+st[k]||0),0);
+  if(!tot)return'';
+  let h='<div class="sb" aria-label="Rozkład ocen">';
+  for(const k of['5','4','3','2','1']){
+    const v=+st[k]||0,p=100*v/tot;
+    h+='<div class="sbrow"><span>'+k+'★</span><div class="sbbar" title="'+k+'★: '+p.toFixed(0)+'%"><i style="width:'+p.toFixed(1)+'%"></i></div><span class="sbv">'+v+'</span></div>';
+  }
+  return h+'</div>';
+}
+function negBlock(neg){
+  let h='<details class="neg"><summary>⚠️ Negatywne opinie ('+neg.length+')</summary><ul>';
+  for(const n of neg){h+='<li><span class="nstar">'+esc(n.s==null?'?':n.s)+'★</span>'+esc(n.c)+'</li>';}
+  return h+'</ul></details>';
+}
+function card(x){
+  const pp=x.ppp!=null?parseFloat(x.ppp).toFixed(2):null;
+  const neg=x.neg||[];
+  const pct=merinoPct(x);
+  const shop=x.shop||'aliexpress';
+  const soldTxt=String(x.sold||'').replace(/\s*sold\s*$/i,'');
+  const metaParts=['<span class="rat">★ '+(x.rating!=null?x.rating:'—')+'</span>',(x.total||0)+' ocen'];
+  if(soldTxt)metaParts.push(esc(soldTxt));
+  metaParts.push((x.pairs||1)+' '+pluralPar(x.pairs||1));
+  return '<article class="card">'
+    +'<a class="imgw" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'
+    +(shop==='amazon'?'<span class="shop az">Amazon</span>':'<span class="shop ali">AliExpress</span>')
+    +(pct>0?'<span class="chip-merino">'+pct+'% merino</span>':'')
+    +'<img loading="lazy" decoding="async" src="'+esc(imgSrc(x))+'" alt="'+esc(x.title)+'" onerror="imgFail(this)"></a>'
+    +'<div class="body">'
+    +'<h3 class="ttl"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a></h3>'
+    +'<div class="prow"><span class="price">'+(x.priceF?esc(x.priceF):'—')+'</span>'
+    +(pp?'<span class="ppp" title="Cena za jedną parę">'+pp+' kr/para</span>':'<span class="ppp" title="Brak ceny za parę">— /para</span>')+'</div>'
+    +'<div class="meta">'+metaParts.join(' · ')+'</div>'
+    +'<div class="tags"><span class="tag g-'+(x.gender==='on'?'on':x.gender==='ona'?'ona':'uni')+'">'+esc(gLabel[x.gender]||x.gender||'?')+'</span>'
+    +(hasMerino(x)?'<span class="tag mer">🐑 merino'+(pct?' '+pct+'%':'')+'</span>':'')+(x.hs==='6115940000'?'<span class="tag hs" title="Kod celny skarpet z wełny — łącz z jedną paczką">🛃 6115.94</span>':'')+'</div>'
+    +(x.comp?'<div class="comp" title="'+esc(x.comp)+'">🧵 '+esc(x.comp)+'</div>':'')
+    +starBar(x.stars)
+    +(neg.length?negBlock(neg):'')
+    +'</div></article>';
+}
+
+function renderStats(){
+  const n=DATA.length;
+  const ali=DATA.filter(x=>(x.shop||'aliexpress')==='aliexpress').length;
+  const pp=DATA.map(x=>parseFloat(x.ppp)).filter(Number.isFinite);
+  const minP=pp.length?Math.min.apply(null,pp).toFixed(2):'—';
+  const bestR=DATA.reduce((m,x)=>Math.max(m,x.rating||0),0);
+  const withMer=DATA.filter(hasMerino).length;
+  $('stats').innerHTML=
+    '<span class="stat">🧦 <b>'+n+'</b> ofert</span>'
+    +'<span class="stat">🟠 <b>'+ali+'</b> AliExpress</span>'
+    +'<span class="stat">🟡 <b>'+(n-ali)+'</b> Amazon</span>'
+    +'<span class="stat">💸 od <b>'+minP+'</b> kr/para</span>'
+    +'<span class="stat">⭐ max <b>'+bestR.toFixed(1)+'</b></span>'
+    +'<span class="stat">🐑 <b>'+withMer+'</b> z merino</span>'
+    +'<span class="stat">🛃 <b>'+DATA.filter(x=>x.hs==='6115940000').length+'</b> w kat. 6115.94</span>';
+}
 function draw(){
-  let a=DATA.filter(x=>(state.gender==="all"||x.gender===state.gender)&&((x.rating||0)>=state.rating)&&((x.total||0)>=state.count));
-  const s=state.sort;
-  a.sort((x,y)=>{
-    if(s==="ppp_asc")return (x.ppp||1e9)-(y.ppp||1e9);
-    if(s==="ppp_desc")return (y.ppp||0)-(x.ppp||0);
-    if(s==="total_desc")return (y.total||0)-(x.total||0);
-    if(s==="rating_desc")return (y.rating||0)-(x.rating||0)||(y.total||0)-(x.total||0);
-    if(s==="sold_desc")return (y.soldn||0)-(x.soldn||0);
-    return 0});
-  el("grid").innerHTML=a.map(card).join("");
-  el("shown").textContent=a.length; el("all").textContent=DATA.length;
-  el("empty").style.display=a.length?"none":"block";
+  const a=DATA.filter(matches);
+  a.sort(cmp);
+  $('grid').innerHTML=a.map(card).join('');
+  $('shown').textContent=a.length;
+  $('all').textContent=DATA.length;
+  $('empty').hidden=a.length>0;
 }
-renderBtns();
-el("fsort").onchange=e=>{state.sort=e.target.value;draw()};
-draw();
-</script></body></html>
+function onQ(){
+  state.q=$('fq').value.trim();
+  $('fqx').hidden=!state.q;
+  draw();
+}
+function clearQ(){
+  state.q='';$('fq').value='';$('fqx').hidden=true;
+  $('fq').focus();draw();
+}
+function resetAll(){
+  Object.assign(state,{shop:'all',gender:'all',rating:0,count:0,merino:'any',neg:'all',q:'',pmin:null,pmax:null,sort:'ppp_asc'});
+  $('fq').value='';$('fqx').hidden=true;
+  $('fpmin').value='';$('fpmax').value='';
+  $('fsort').value='ppp_asc';
+  renderSegs();draw();
+}
+function wire(){
+  $('fq').addEventListener('input',onQ);
+  $('fqx').addEventListener('click',clearQ);
+  $('fpmin').addEventListener('input',()=>{state.pmin=parseNum($('fpmin').value);draw();});
+  $('fpmax').addEventListener('input',()=>{state.pmax=parseNum($('fpmax').value);draw();});
+  $('fsort').addEventListener('change',e=>{state.sort=e.target.value;draw();});
+  $('freset').addEventListener('click',resetAll);
+  $('emptyReset').addEventListener('click',resetAll);
+  const tt=$('toTop');
+  window.addEventListener('scroll',()=>{tt.classList.toggle('show',window.scrollY>420)},{passive:true});
+  tt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();$('fq').focus();}
+  });
+}
+function showErr(e){
+  $('err').hidden=false;
+  $('errmsg').textContent=String((e&&e.message)||e);
+  $('controls').hidden=true;
+  $('resultsbar').hidden=true;
+  $('grid').innerHTML='';
+  $('empty').hidden=true;
+}
+async function boot(){
+  try{
+    const r=await fetch('data.json',{cache:'no-store'});
+    if(!r.ok)throw new Error('data.json → HTTP '+r.status);
+    const d=await r.json();
+    if(!Array.isArray(d)||!d.length)throw new Error('data.json jest pusty lub nie jest tablicą ofert');
+    DATA=d;
+    renderStats();renderSegs();wire();draw();
+  }catch(err){showErr(err);}
+}
+boot();
+</script>
+</body>
+</html>

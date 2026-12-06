@@ -10,7 +10,7 @@ h1{font-size:25px;margin:0 0 6px}
 .lead{color:var(--mut);margin:0 0 14px;max-width:860px}
 .note{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 15px;margin:12px 0 18px;font-size:13.5px}
 .note b{color:var(--acc)}
-.controls{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#120f1dee,#120f1ddd);backdrop-filter:blur(8px);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end}
+.controls{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end}
 .grp{display:flex;flex-direction:column;gap:5px}
 .grp label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 .btnrow{display:flex;gap:6px;flex-wrap:wrap}
@@ -19,6 +19,7 @@ h1{font-size:25px;margin:0 0 6px}
 .btn.active{background:linear-gradient(180deg,#ff9a52,#ff7a2d);border-color:transparent;color:#160f06}
 select{background:var(--card);color:var(--ink);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;font-size:13.5px}
 .counter{margin-left:auto;font-size:13.5px;color:var(--mut);white-space:nowrap}
+@media(max-width:600px){.controls{padding:9px;gap:10px 12px}.grp label{font-size:10px}.btn{padding:6px 10px;font-size:12.5px}select{padding:7px 8px;font-size:12.5px}.counter{margin-left:0;width:100%}}
 .counter b{color:var(--acc);font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:13px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}

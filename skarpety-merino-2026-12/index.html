@@ -102,6 +102,8 @@ select:focus-visible{outline:none;border-color:var(--acc2);box-shadow:0 0 0 3px 
 .g-ona{background:#4a112d;color:#ff9ec4}
 .g-uni{background:#1d4a2c;color:#7bf0b0}
 .tag.mer{background:linear-gradient(135deg,#3a2a63,#271d47);color:#d6c2ff;border:1px solid #4a3673}
+.tag.nod{background:#20263a;color:#9fb0d8;border:1px dashed #3a4a6e}
+.tag.non{background:#3a1f1f;color:#ffb0a0;border:1px solid #6e3434}
 .tag.hs{background:#16233d;color:#9dc2ff;border:1px solid #33456e;font-weight:800}
 .comp{font-size:11px;color:#cbb8ff;background:#221a3d;border-radius:8px;padding:4px 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sb{display:grid;gap:2px;margin-top:1px}
@@ -196,7 +198,7 @@ footer{margin-top:44px;color:var(--mut);font-size:12px;border-top:1px solid var(
   <div class="stats" id="stats"></div>
 </header>
 
-<div class="note"><b>Cło / opłata:</b> od 1.07.2026 Tull pobiera opłatę <b>€3 za przesyłkę</b> — kupując kilka par <b>razem</b> (najlepiej u jednego sprzedawcy) płacisz ją <b>raz</b>, nie za sztukę. Oferty z Ali oznaczone plakietką <span class="tag hs" style="font-size:10px">🛃 6115.94</span> to potwierdzone skarpety wełniane (kod celny <code>6115940000</code>) — te możesz łączyć w jedną paczkę. Cena = najtańszy wariant. Filtry łączą się (AND); klawisz <code>/</code> skacze do wyszukiwania. Stan danych: 2026-12-06.</div>
+<div class="note"><b>Cło / opłata:</b> od 1.07.2026 Tull pobiera opłatę <b>€3 za przesyłkę</b> — kupując kilka par <b>razem</b> (najlepiej u jednego sprzedawcy) płacisz ją <b>raz</b>, nie za sztukę. Oferty z Ali oznaczone plakietką <span class="tag hs" style="font-size:10px">🛃 6115.94</span> to potwierdzone skarpety wełniane (kod celny <code>6115940000</code>) — te możesz łączyć w jedną paczkę. Cena = najtańszy wariant. Filtry łączą się (AND); klawisz <code>/</code> skacze do wyszukiwania.<br><b>Merino — jak czytać skład:</b> <span class="tag mer" style="font-size:10px">🐑 potwierdzone</span> = skład wprost podaje merino, <span class="tag nod" style="font-size:10px">❓ brak składu</span> = sprzedawca nie podał składu w opisie, <span class="tag non" style="font-size:10px">⚠️ bez merino</span> = skład wymienia inne włókna (syntetyk / inna wełna). <b>To nie jest lista samych merino</b> — z 69 ofert tylko część ma potwierdzony skład. Stan danych: 2026-12-06.</div>
 
 <section class="panel" id="controls" aria-label="Filtry i sortowanie">
   <div class="controls">
@@ -270,6 +272,7 @@ const gLabel={on:'On',ona:'Ona',unisex:'Unisex'};
 function parseNum(v){v=String(v==null?'':v).trim();if(v==='')return null;const n=parseFloat(v);return Number.isFinite(n)?n:null}
 function merinoPct(x){if(x.merino){const m=parseInt(String(x.merino).replace(/[^0-9]/g,''),10);if(Number.isFinite(m))return m}return 0}
 function hasMerino(x){return merinoPct(x)>0||/merino/i.test(x.comp||'')}
+function merinoStatus(x){if(merinoPct(x)>0||/merino/i.test(x.comp||''))return'confirmed';return((x.comp||'').trim()?'none':'nodata')}
 function imgSrc(x){const s=String(x.img||'');return s.includes('/')?s:'img_sm/'+s}
 function pluralPar(n){n=n||1;if(n===1)return'para';const m10=n%10,m100=n%100;return(m10>=2&&m10<=4&&(m100<12||m100>14))?'pary':'par'}
 window.imgFail=el=>{el.classList.add('broken')};
@@ -289,7 +292,7 @@ function renderSegs(){
   seg('fgender',[['Wszystkie','all'],['On','on'],['Ona','ona'],['Unisex','unisex']],()=>state.gender,v=>state.gender=v);
   seg('frating',[['Wszystkie',0],['≥4.5',4.5],['≥4.7',4.7],['≥4.8',4.8],['≥4.9',4.9]],()=>state.rating,v=>state.rating=v);
   seg('fcount',[['Wszystkie',0],['≥20',20],['≥50',50],['≥100',100],['≥300',300]],()=>state.count,v=>state.count=v);
-  seg('fmerino',[['Wszystkie','any'],['Z merino','has'],['≥50%','50'],['≥70%','70'],['≥80%','80']],()=>state.merino,v=>state.merino=v);
+  seg('fmerino',[['Wszystkie','any'],['🐑 Potwierdzone','confirmed'],['❓ Brak składu','nodata'],['⚠️ Bez merino','none'],['≥70%','70'],['≥80%','80']],()=>state.merino,v=>state.merino=v);
   seg('fneg',[['Wszystkie','all'],['⚠ Z neg.','with'],['✓ Bez neg.','without']],()=>state.neg,v=>state.neg=v);
 }
 
@@ -298,8 +301,10 @@ function matches(x){
   if(state.gender!=='all'&&x.gender!==state.gender)return false;
   if((x.rating||0)<state.rating)return false;
   if((x.total||0)<state.count)return false;
-  if(state.merino==='has'&&!hasMerino(x))return false;
-  if(state.merino!=='any'&&state.merino!=='has'&&merinoPct(x)<parseInt(state.merino,10))return false;
+  if(state.merino==='confirmed'&&merinoStatus(x)!=='confirmed')return false;
+  if(state.merino==='none'&&merinoStatus(x)!=='none')return false;
+  if(state.merino==='nodata'&&merinoStatus(x)!=='nodata')return false;
+  if(['50','70','80'].indexOf(state.merino)>=0&&merinoPct(x)<parseInt(state.merino,10))return false;
   const negN=(x.neg||[]).length;
   if(state.neg==='with'&&negN===0)return false;
   if(state.neg==='without'&&negN>0)return false;
@@ -344,6 +349,7 @@ function card(x){
   const pp=x.ppp!=null?parseFloat(x.ppp).toFixed(2):null;
   const neg=x.neg||[];
   const pct=merinoPct(x);
+  const ms=merinoStatus(x);
   const shop=x.shop||'aliexpress';
   const soldTxt=String(x.sold||'').replace(/\s*sold\s*$/i,'');
   const metaParts=['<span class="rat">★ '+(x.rating!=null?x.rating:'—')+'</span>',(x.total||0)+' ocen'];
@@ -360,7 +366,7 @@ function card(x){
     +(pp?'<span class="ppp" title="Cena za jedną parę">'+pp+' kr/para</span>':'<span class="ppp" title="Brak ceny za parę">— /para</span>')+'</div>'
     +'<div class="meta">'+metaParts.join(' · ')+'</div>'
     +'<div class="tags"><span class="tag g-'+(x.gender==='on'?'on':x.gender==='ona'?'ona':'uni')+'">'+esc(gLabel[x.gender]||x.gender||'?')+'</span>'
-    +(hasMerino(x)?'<span class="tag mer">🐑 merino'+(pct?' '+pct+'%':'')+'</span>':'')+(x.hs==='6115940000'?'<span class="tag hs" title="Kod celny skarpet z wełny — łącz z jedną paczką">🛃 6115.94</span>':'')+'</div>'
+    +(ms==='confirmed'?'<span class="tag mer">🐑 merino'+(pct?' '+pct+'%':'')+'</span>':ms==='none'?'<span class="tag non">⚠️ bez merino</span>':'<span class="tag nod">❓ brak składu</span>')+(x.hs==='6115940000'?'<span class="tag hs" title="Kod celny skarpet z wełny — łącz z jedną paczką">🛃 6115.94</span>':'')+'</div>'
     +(x.comp?'<div class="comp" title="'+esc(x.comp)+'">🧵 '+esc(x.comp)+'</div>':'')
     +starBar(x.stars)
     +(neg.length?negBlock(neg):'')
@@ -373,14 +379,18 @@ function renderStats(){
   const pp=DATA.map(x=>parseFloat(x.ppp)).filter(Number.isFinite);
   const minP=pp.length?Math.min.apply(null,pp).toFixed(2):'—';
   const bestR=DATA.reduce((m,x)=>Math.max(m,x.rating||0),0);
-  const withMer=DATA.filter(hasMerino).length;
+  const nConf=DATA.filter(x=>merinoStatus(x)==='confirmed').length;
+  const nNo=DATA.filter(x=>merinoStatus(x)==='nodata').length;
+  const nNon=DATA.filter(x=>merinoStatus(x)==='none').length;
   $('stats').innerHTML=
     '<span class="stat">🧦 <b>'+n+'</b> ofert</span>'
     +'<span class="stat">🟠 <b>'+ali+'</b> AliExpress</span>'
     +'<span class="stat">🟡 <b>'+(n-ali)+'</b> Amazon</span>'
     +'<span class="stat">💸 od <b>'+minP+'</b> kr/para</span>'
     +'<span class="stat">⭐ max <b>'+bestR.toFixed(1)+'</b></span>'
-    +'<span class="stat">🐑 <b>'+withMer+'</b> z merino</span>'
+    +'<span class="stat">🐑 <b>'+nConf+'</b> potw. merino</span>'
+    +'<span class="stat">❓ <b>'+nNo+'</b> brak składu</span>'
+    +'<span class="stat">⚠️ <b>'+nNon+'</b> bez merino</span>'
     +'<span class="stat">🛃 <b>'+DATA.filter(x=>x.hs==='6115940000').length+'</b> w kat. 6115.94</span>';
 }
 function draw(){

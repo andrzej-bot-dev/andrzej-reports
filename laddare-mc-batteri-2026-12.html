@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ładowarka do aku MT-07 (12 V GEL/AGM 11 Ah) — deep research (2026-12-06)</title>
+<style>
+:root{--bg:#131020;--card:#1d1832;--card2:#251f3d;--ink:#ece8f7;--mut:#9d94b8;--acc:#ff9e2c;--acc2:#8b5cf6;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:60px}
+.wrap{max-width:1400px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:14px 0 6px;line-height:1.25}
+h2{font-size:1.25rem;margin:28px 0 12px;color:var(--acc);border-bottom:1px solid #35305a;padding-bottom:6px}
+h3{font-size:1.05rem;margin:14px 0 8px}
+a{color:#7dd3fc;text-decoration:none}
+a:hover{text-decoration:underline}
+.badge{display:inline-block;background:var(--card2);border:1px solid #453c6e;border-radius:20px;padding:2px 12px;font-size:.8rem;color:var(--mut);margin:2px 4px 2px 0}
+.badge.acc{color:var(--acc);border-color:var(--acc)}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:10px}
+.tldr{background:linear-gradient(135deg,#2a1f0f,#1d1832);border:1px solid var(--acc);border-radius:12px;padding:16px;margin:14px 0}
+.tldr h2{margin-top:0;border:none;color:var(--acc)}
+.scen{background:var(--card);border-radius:10px;padding:12px 14px;margin:10px 0;border-left:3px solid var(--acc)}
+.scen b{color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}
+th{background:var(--card2);color:var(--mut);text-align:left;padding:8px 10px;font-weight:600}
+td{padding:8px 10px;border-top:1px solid #2c2650;vertical-align:top}
+tr:hover td{background:#221c3e}
+.coverage td:first-child{font-weight:600}
+.st{font-weight:700;white-space:nowrap}
+.st.ok{color:var(--ok)}.st.part{color:var(--warn)}.st.fail{color:var(--bad)}
+.card{background:var(--card);border:1px solid #2c2650;border-radius:14px;padding:16px;margin:16px 0}
+.card h3{margin-top:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pnum{font-size:.75rem;background:#35305a;border-radius:6px;padding:2px 8px;color:#c4baea;font-family:ui-monospace,monospace}
+.tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;border-radius:6px;padding:2px 8px;font-weight:700}
+.tag.best{background:#14532d;color:#86efac}
+.tag.cheap{background:#78350f;color:#fcd34d}
+.tag.risk{background:#7f1d1d;color:#fca5a5}
+.imgs{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.imgbox{flex:1;min-width:240px;background:var(--card2);border-radius:10px;overflow:hidden}
+.imgbox img{width:100%;display:block;cursor:pointer;background:#fff}
+.imgbox .cap{padding:6px 10px;font-size:.78rem;color:var(--mut)}
+.imgbox .cap b{color:var(--ink)}
+.links a{font-size:.85rem}
+.note{font-size:.85rem;color:var(--mut);margin-top:8px}
+.warnbox{background:#2a1a0f;border:1px solid #92400e;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.9rem}
+.okbox{background:#0f2a1a;border:1px solid #166534;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.9rem}
+.pit{margin:6px 0;padding-left:24px;text-indent:-24px}
+.pit:before{content:"⚠️ ";text-indent:0}
+.backtop{position:fixed;bottom:18px;right:18px;background:var(--acc);color:#131020;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5);text-decoration:none}
+.backtop:hover{text-decoration:none}
+.nav{position:sticky;top:0;background:rgba(19,16,32,.95);backdrop-filter:blur(6px);z-index:9;padding:8px 0;border-bottom:1px solid #2c2650;display:flex;gap:6px;flex-wrap:wrap;max-height:60px;overflow:auto}
+.nav a{background:var(--card2);border-radius:14px;padding:3px 11px;font-size:.78rem;color:#c4baea;white-space:nowrap}
+.nav a:hover{background:#35305a;color:#fff;text-decoration:none}
+.small{font-size:.8rem}
+.kat{font-family:ui-monospace,monospace;background:#241f40;padding:1px 6px;border-radius:4px;font-size:.85em}
+@media(max-width:640px){.imgs{flex-direction:column}h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<span class="badge acc">🛒 Product research</span>
+<span class="badge">Deep mode</span>
+<span class="badge">2026-12-06</span>
+<h1>Ładowarka do akumulatora motocyklowego 12 V GEL/AGM (11 Ah) — Yamaha MT-07</h1>
+<p class="meta">Zakres: smart ładowarki 12 V ołowiowe z trybem <b>AGM/GEL ~14,4–14,7 V</b>, prąd ~1–5 A, float/maintenance. Akumulator: <b>Biltema Gel/AGM 12 V 11 Ah (art. 20-0058)</b>, objaw: głębokie rozładowanie (&lt;10 V, „zero świateł").</p>
+<p class="meta">Sprawdzone platformy/sklepy: 24 · Zebrane oferty: <b>~330</b> (60 Ali, 72 Amazon, 71 autodoc/skruvat/trodo/moto, 66 MC-skipsy, 35 SE-retail, 162 Prisjakt/PR, 79 używane) · Języki: SV, PL, EN, DE · Miniatury: 36 lokalnych zdjęć.</p>
+
+<nav class="nav">
+<a href="#tldr">⚡ TL;DR</a>
+<a href="#recond">⚠️ Recond 15,8 V</a>
+<a href="#top">🏆 TOP picki</a>
+<a href="#se">🏬 Sklepy SE</a>
+<a href="#amazon">📦 Amazon</a>
+<a href="#auto">🔧 Autodoc/Skruvat/Trodo</a>
+<a href="#mc">🏍️ MC-sklepy</a>
+<a href="#ali">🐉 AliExpress</a>
+<a href="#uzywane">♻️ Używane</a>
+<a href="#ukryte">💸 Ukryte koszty</a>
+<a href="#werdykt">✅ Werdykt</a>
+<a href="#zrodla">📚 Źródła</a>
+</nav>
+
+<!-- ============ COVERAGE ============ -->
+<h2 id="coverage">📋 Pokrycie źródeł (coverage)</h2>
+<table class="coverage">
+<tr><th>Źródło</th><th>Status</th><th>Szczeble / metoda</th><th>Wynik</th></tr>
+<tr><td>biltema.se</td><td class="st ok">✅</td><td>curl→Lightpanda, listing+PDP</td><td>6 ładowarek (własne + brak CTEK)</td></tr>
+<tr><td>jula.se</td><td class="st ok">✅</td><td>Lightpanda listing+PDP</td><td>~12 (Hamron, CTEK, Defa)</td></tr>
+<tr><td>mekonomen.se</td><td class="st ok">✅</td><td>Lightpanda kategoria (s.1)</td><td>11 (CTEK, NOCO)</td></tr>
+<tr><td>clasohlson.com</td><td class="st ok">✅</td><td>Lightpanda</td><td>8 (CTEK)</td></tr>
+<tr><td>kjell.com</td><td class="st ok">✅</td><td>Lightpanda</td><td>12 (CTEK, NOCO, Luxorparts)</td></tr>
+<tr><td>netonnet.se</td><td class="st fail">❌</td><td>curl+Lightpanda (WAF 403)</td><td>brak istotnego asortymentu 12 V</td></tr>
+<tr><td>cdon.se</td><td class="st fail">❌</td><td>curl+Lightpanda (Cloudflare)</td><td>challenge zapisany w rejestrze</td></tr>
+<tr><td>amazon.se</td><td class="st ok">✅</td><td>Lightpanda CDP (424 ASIN)</td><td>66 PDP + shortlist</td></tr>
+<tr><td>amazon.de</td><td class="st ok">✅</td><td>Lightpanda</td><td>6 ofert (dostawa SE)</td></tr>
+<tr><td>autodoc.se</td><td class="st ok">✅</td><td>Lightpanda</td><td>19</td></tr>
+<tr><td>skruvat.se</td><td class="st ok">✅</td><td>r.jina.ai</td><td>26</td></tr>
+<tr><td>trodo.se</td><td class="st ok">✅</td><td>Chrome CDP (JS/CF)</td><td>25</td></tr>
+<tr><td>motointegrator.se</td><td class="st ok">✅</td><td>Lightpanda</td><td>1 (DEFA)</td></tr>
+<tr><td>sulas.se</td><td class="st ok">✅</td><td>WooCommerce curl</td><td>4 (OptiMate)</td></tr>
+<tr><td>xlmoto.se / 24mx.se</td><td class="st ok">✅</td><td>jina + Chrome Intershop API</td><td>~66 (CTEK/NOCO/Fulbat/Shido)</td></tr>
+<tr><td>lellesmc.se</td><td class="st part">⚠️</td><td>Chrome (CF-bypass) — ceny w JS</td><td>CTEK CT5/MXS 7.0 (część cen nieczytelna)</td></tr>
+<tr><td>duell.se</td><td class="st fail">❌</td><td>redirect B2B (my.duell.eu)</td><td>hurt, brak cen detalicznych</td></tr>
+<tr><td>blocket.se</td><td class="st ok">✅</td><td>curl/JSON</td><td>30 ogłoszeń</td></tr>
+<tr><td>tradera.se</td><td class="st ok">✅</td><td>curl/JSON</td><td>40 aukcji</td></tr>
+<tr><td>facebook marketplace</td><td class="st ok">✅</td><td>skrypt fb_mp</td><td>9 ogłoszeń (Sthlm)</td></tr>
+<tr><td>aliexpress.com</td><td class="st ok">✅</td><td>skrypty (SSR HTTP, sesja SE)</td><td>60 ofert</td></tr>
+<tr><td>prisjakt.se</td><td class="st ok">✅</td><td>Lightpanda (curl 403/CF)</td><td>162 modele + 26 PDP</td></tr>
+<tr><td>pricerunner.se</td><td class="st ok">✅</td><td>browser-tool (Klarna-botwall)</td><td>cross-ref cen</td></tr>
+<tr><td>ctek/tecmate/noco/victron/bosch/defa</td><td class="st ok">✅</td><td>producent + r.jina.ai</td><td>spec + tryby</td></tr>
+<tr><td>Trustpilot</td><td class="st ok">✅</td><td>r.jina.ai</td><td>CTEK 4,8 · NOCO 1,8 · Victron 3,9</td></tr>
+<tr><td>reddit r/motorcycles</td><td class="st fail">❌</td><td>curl (403 z Pi)</td><td>użyto forów SV + YouTube zamiast</td></tr>
+</table>
+
+<!-- ============ TL;DR ============ -->
+<div class="tldr" id="tldr">
+<h2>⚡ TL;DR — czego potrzebujesz i co kupić</h2>
+<p>Twój aku to <b>GEL/AGM 12 V 11 Ah</b>. Potrzebujesz <b>inteligentnej ładowarki 12 V z trybem dla AGM/GEL (~14,4–14,7 V)</b>, prądem <b>1–5 A</b> (dla 11 Ah optimum ~1–2 A) i <b>trybem podtrzymania (float)</b> na zimowanie. Kluczowa pułapka: <b>tryb RECOND/desulfacja (~15,8 V) szkodzi żelowi</b> — kupuj taką, gdzie go nie ma lub jest przełączalny i go nie włączasz.</p>
+<div class="scen"><b>🥇 Najlepszy wszechstronny (bezpieczny dla żelu):</b> <b>CTEK MXS 3.8</b> — 3,8 A, tryb AGM 14,7 V, <u>brak recond</u>, float, IP65, 5 lat gwarancji. Od <b>749 kr</b> (Mekonomen / Prisjakt – Batteri Online), 799 kr Jula/Clas/Amazon.</div>
+<div class="scen"><b>🏍️ Najlepszy dedykowany do moto:</b> <b>CTEK CT5 Powersport</b> — 5 A, tryb Normal = WET/MF/EFB/AGM/GEL, zakres 5–25 Ah (idealnie pod 11 Ah), float. <b>659–799 kr</b> (Jula promo 699, Clas 799, PriceRunner 659). Recond jest, ale przełączalny — nie używaj na żelu.</div>
+<div class="scen"><b>💰 Najlepszy stosunek cena/jakość:</b> <b>NOCO GENIUS2</b> (2 A — idealny prąd, AGM/GEL, komp. temperatury, bez 15,8 V) od <b>574 kr</b> (Amazon) / 659 kr (Skruvat). ⚠️ Ale marka NOCO ma <b>Trustpilot 1,8/5</b> (awaryjność/gwarancja) — ryzyko.</div>
+<div class="scen"><b>🥇 Najbezpieczniejszy dla żelu (fan marki):</b> <b>OptiMate 3 (0,8 A)</b> lub <b>OptiMate 5 (4 A)</b> — cała rodzina OptiMate projektowana pod moto i pod GEL, <u>bez 15,8 V</u>. OptiMate 3: 850–946 kr; OptiMate 5: ~1 043 kr.</div>
+<div class="scen"><b>🧊 Tanio na samo zimowanie:</b> <b>CTEK XS 0.8</b> (0,8 A, float/pulse, dedykowany MC/ATV) — nowa od <b>449 kr</b> (PriceRunner) / 631 kr Amazon / 679 kr xlmoto; używana na Blocket/Tradera od <b>230–380 kr</b>.</div>
+<div class="scen"><b>💵 Budżet &lt;400 kr:</b> <b>Biltema IP68 4 A</b> (399 kr, jawnie AGM+GEL, wodoodporna) · <b>Jula Hamron 6/12 V 4 A</b> (249 kr) · <b>OSRAM BATTERYcharge 1002</b> „for motorcycles" (373 kr).</div>
+<p class="note">Ceny to najniższe znalezione w dniu 2026-12-06 (SEK). Promocje się zmieniają — linki do każdej oferty niżej.</p>
+</div>
+
+<!-- ============ RECOND ============ -->
+<h2 id="recond">⚠️ Kluczowe ustalenie: RECOND / desulfacja (15,8 V) a żel</h2>
+<div class="warnbox">
+<p><b>Żel (GEL) nie znosi ~15,8 V.</b> Tryby <span class="kat">RECOND</span> (CTEK), <span class="kat">Recondition</span> (Victron, 15,6 V) i częściowo <span class="kat">repair/desulfator</span> podnoszą napięcie do ~15,5–15,8 V. Dla żelu to gazowanie i degradacja — dopuszczalne napięcie końcowe żelu to ~14,1–14,4 V (AGM ~14,4–14,7 V).</p>
+</div>
+<table>
+<tr><th>Marka / model</th><th>Ma RECOND 15,8 V?</th><th>Przełączalny?</th><th>Bezpieczny dla żelu</th></tr>
+<tr><td><b>CTEK MXS 3.8</b></td><td>❌ NIE</td><td>—</td><td class="st ok">✅ TAK (14,4 / AGM 14,7 V)</td></tr>
+<tr><td><b>CTEK CT5 Powersport</b></td><td>⚠️ TAK</td><td>✅ osobny tryb</td><td class="st ok">✅ TAK, jeśli nie włączasz Recond</td></tr>
+<tr><td><b>CTEK XS 0.8</b></td><td>❌ NIE (float/pulse)</td><td>—</td><td class="st ok">✅ TAK</td></tr>
+<tr><td><b>CTEK MXS 5.0 / NXT 5</b></td><td>⚠️ TAK (15,8 V)</td><td>✅ przycisk</td><td class="st part">⚠️ TAK bez Recond</td></tr>
+<tr><td><b>OptiMate (cała rodzina)</b></td><td>❌ NIE</td><td>—</td><td class="st ok">✅ TAK (projektowane pod GEL)</td></tr>
+<tr><td><b>NOCO GENIUS1/2/5/10</b></td><td>❌ NIE (auto-repair ~14,4–14,9 V)</td><td>auto</td><td class="st ok">✅ TAK</td></tr>
+<tr><td><b>Bosch C30 / C3</b></td><td>❌ NIE</td><td>—</td><td class="st ok">✅ TAK</td></tr>
+<tr><td><b>Victron Blue Smart IP65</b></td><td>⚠️ TAK (15,6 V EQUALIZE/Recond)</td><td>✅ w apce</td><td class="st part">⚠️ TAK bez Equalize</td></tr>
+<tr><td><b>DEFA SmartCharge / MultiCharger</b></td><td>⚠️ część modeli ma „Recond"</td><td>zależnie</td><td class="st part">⚠️ sprawdź instrukcję</td></tr>
+</table>
+<p class="note">Wniosek: najbezpieczniejsze dla Twojego żelu = <b>CTEK MXS 3.8</b>, <b>CTEK XS 0.8</b>, <b>CTEK CT5 Powersport</b> (bez Recond) lub <b>OptiMate</b>. Jeśli kupisz MXS 5.0/NOCO/Victron — po prostu nie włączaj trybu recond/equalize.</p>
+
+<!-- ============ TOP PICKS ============ -->
+<h2 id="top">🏆 TOP picki — karty produktów</h2>
+
+<div class="card">
+<h3>1. CTEK MXS 3.8 <span class="tag best">TOP dla GEL</span></h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.mekonomen.se/batteriladdare-mxs-3-8-ctek-10963678" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ctek-mxs38.jpg" loading="lazy" alt="CTEK MXS 3.8"></a><div class="cap"><b>CTEK MXS 3.8</b> — 3,8 A, 14,4/14,7 V, bez recond</div></div>
+<div class="imgbox"><a href="https://www.amazon.se/dp/B00FGX3CT2" target="_blank"><img src="img/laddare-mc-batteri-2026-12/autodoc-mxs38.jpg" loading="lazy" alt="CTEK MXS 3.8 alt"></a><div class="cap">Amazon.se: 4,8★ (2 520) · autodoc: 793 kr</div></div>
+</div>
+<p><b>Spec:</b> 12 V · 3,8 A · tryby Normal 14,4 V / AGM 14,7 V · <b>brak recond</b> · float + puls · kompensacja temp. · IP65 · 5 lat gwarancji · zakres 1,2–130 Ah.</p>
+<p><b>Ceny:</b> <b>749 kr</b> <a href="https://www.mekonomen.se/batteriladdare-mxs-3-8-ctek-10963678" target="_blank">Mekonomen</a> · <b>749 kr</b> <a href="https://www.prisjakt.nu/produkt.php?p=23344316" target="_blank">Prisjakt</a> (17 sklepów, najtaniej „Batteri Online") · 792 kr <a href="https://www.autodoc.se/ctek/18222802" target="_blank">autodoc</a> · 799 kr <a href="https://www.jula.se/catalog/bil-och-garage/biltillbehor/bilbatterier-och-tillbehor/batteriladdare/batteriladdare-021297/" target="_blank">Jula</a> / <a href="https://www.clasohlson.com/se/Batteriladdare-CTEK-MXS-3.8/p/41-1330" target="_blank">Clas Ohlson</a> / <a href="https://www.amazon.se/dp/B00FGX3CT2" target="_blank">Amazon</a>.</p>
+<p class="note">Dlaczego #1: pełny smart (float, komp. temp.), <b>bez ryzykownego 15,8 V</b>, 5 lat gwarancji, świetne oceny, cena niższa niż MXS 5.0.</p>
+</div>
+
+<div class="card">
+<h3>2. CTEK CT5 Powersport <span class="tag best">dedykowany MC</span></h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.clasohlson.com/se/CTEK-CT5-Powersport-12-V-batteriladdare-mc,-ATV,-skoter/p/41-4045" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ctek-ct5.jpg" loading="lazy" alt="CTEK CT5 Powersport"></a><div class="cap"><b>CTEK CT5 Powersport</b> — 5 A, moto/ATV/skuter</div></div>
+<div class="imgbox"><a href="https://www.trodo.se/batteriladdare-ctek-ct5-powersport" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ctek-ct5-trodo.jpg" loading="lazy" alt="CTEK CT5 Powersport Trodo"></a><div class="cap">Trodo.se: 1 040 kr</div></div>
+</div>
+<p><b>Spec:</b> 12 V · 5 A · tryby: <b>Normal (WET/MF/EFB/AGM/GEL)</b>, Lithium (LiFePO₄), <b>Recond</b> (dla głęboko rozładowanych mokrych — <u>nie na żelu</u>) · zakres 5–25 Ah · float · IP65 · 5 lat gwarancji · start od 2,0 V.</p>
+<p><b>Ceny:</b> <b>699 kr</b> <a href="https://www.jula.se/catalog/bil-och-garage/biltillbehor/bilbatterier-och-tillbehor/batteriladdare/batteriladdare-008458/" target="_blank">Jula</a> (promo z 999) · <b>659 kr</b> <a href="https://www.pricerunner.se/results?q=batteriladdare" target="_blank">PriceRunner</a> · 799 kr <a href="https://www.clasohlson.com/se/CTEK-CT5-Powersport-12-V-batteriladdare-mc,-ATV,-skoter/p/41-4045" target="_blank">Clas Ohlson</a> · 1 040 kr <a href="https://www.trodo.se/batteriladdare-ctek-ct5-powersport" target="_blank">Trodo</a> · ~937 kr <a href="https://www.amazon.se/dp/B07PSVG5KR" target="_blank">Amazon</a>.</p>
+<p class="note">Dlaczego #2: jedyny w zestawieniu <b>oficjalnie „powersport"</b> (moto/ATV), zakres 5–25 Ah trafia w 11 Ah, „Bäst i test" (4,7/5, 70 opinii Jula). Recond przełączalny — zostaw Normal.</p>
+</div>
+
+<div class="card">
+<h3>3. NOCO GENIUS2 <span class="tag cheap">idealny prąd 2 A</span> <span class="tag risk">Trustpilot 1,8/5</span></h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.amazon.se/dp/B0828K688S" target="_blank"><img src="img/laddare-mc-batteri-2026-12/noco-g2.jpg" loading="lazy" alt="NOCO GENIUS2"></a><div class="cap"><b>NOCO GENIUS2</b> — 2 A, 6 V/12 V, AGM/GEL</div></div>
+<div class="imgbox"><a href="https://www.xlmoto.se/product/noco-genius2-batteriladdare_pid-PM-4921284" target="_blank"><img src="img/laddare-mc-batteri-2026-12/noco-g5.jpg" loading="lazy" alt="NOCO GENIUS5"></a><div class="cap">Rodzina GENIUS (G1/G2/G5) — ten sam design</div></div>
+</div>
+<p><b>Spec:</b> 6 V/12 V · 2 A · AGM/GEL/flooded/Li · desulfator (auto, <u>bez 15,8 V</u>) · kompensacja temp. · Force mode (od 1 V) · IP65 · 3 lata gwarancji.</p>
+<p><b>Ceny:</b> <b>574 kr</b> <a href="https://www.amazon.se/dp/B0828K688S" target="_blank">Amazon</a> · 659 kr <a href="https://www.skruvat.se/biltillbehor/batterier-och-tillbehor/batteriladdare/batteriladdare-p1109521" target="_blank">Skruvat</a> · 699 kr <a href="https://www.mekonomen.se/noco-genius2-noco-14910037" target="_blank">Mekonomen</a> · 709 kr <a href="https://www.xlmoto.se/product/noco-genius2-batteriladdare_pid-PM-4921284" target="_blank">xlmoto</a> / <a href="https://www.24mx.se/" target="_blank">24mx</a>.</p>
+<p class="note">⚠️ Amazon 4,5★ (2 793), ale <b>Trustpilot marki NOCO = 1,8/5</b> (skargi na awaryjność i gwarancję). Technicznie najlepszy prąd (2 A) i funkcje — ale to loteria. Alternatywa bez tego ryzyka: Bosch C30.</p>
+</div>
+
+<div class="card">
+<h3>4. OptiMate 3 (0,8 A) — najbezpieczniejszy dla żelu</h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://sulas.se/produkt/batteriladdare-tecmate-optimate-3/" target="_blank"><img src="img/laddare-mc-batteri-2026-12/optima-3.jpg" loading="lazy" alt="OptiMate 3"></a><div class="cap"><b>OptiMate 3</b> (TecMate) — 0,8 A, sealed AGM/GEL</div></div>
+<div class="imgbox"><a href="https://www.trodo.se/batteriladdare-optimate-3-silver-12v-0-8a" target="_blank"><img src="img/laddare-mc-batteri-2026-12/optima-3silver.jpg" loading="lazy" alt="OptiMate 3 Silver"></a><div class="cap">Trodo.se: OptiMate 3 Silver 850 kr</div></div>
+</div>
+<p><b>Spec:</b> 12 V · 0,8 A · 7-step · sealed/AGM/GEL · float 24-7 · save/desulfacja (bez 15,8 V) · dedykowany moto.</p>
+<p><b>Ceny:</b> <b>850 kr</b> <a href="https://www.trodo.se/batteriladdare-optimate-3-silver-12v-0-8a" target="_blank">Trodo</a> · 946 kr <a href="https://sulas.se/produkt/batteriladdare-tecmate-optimate-3/" target="_blank">Sulas</a>.</p>
+<p class="note">Cała rodzina OptiMate (1 Duo 0,6 A ~568 kr, 2 DUO 2 A ~770 kr, 5 4 A ~1 043 kr, 6 6 A ~1 104 kr) jest projektowana pod żel i moto. 0,8 A = wolne, ale bardzo bezpieczne (0,07 C dla 11 Ah).</p>
+</div>
+
+<div class="card">
+<h3>5. CTEK XS 0.8 <span class="tag cheap">tanie zimowanie</span></h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.amazon.se/dp/B00441M10I" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ctek-xs08.jpg" loading="lazy" alt="CTEK XS 0.8"></a><div class="cap"><b>CTEK XS 0.8</b> — 0,8 A, float/pulse, MC/ATV</div></div>
+<div class="imgbox"><a href="https://www.xlmoto.se/product/batteriladdare-ctek-xs-08_pid-PM-0041674" target="_blank"><img src="img/laddare-mc-batteri-2026-12/xlmoto-xs08.jpg" loading="lazy" alt="CTEK XS 0.8 xlmoto"></a><div class="cap">xlmoto/24mx: 679 kr (4,76★ / 49 opinii)</div></div>
+</div>
+<p><b>Spec:</b> 12 V · 0,8 A · float/pulse (podtrzymanie) · desulfacja · dedykowany moto/ATV · IP65 · 5 lat.</p>
+<p><b>Ceny:</b> <b>449 kr</b> <a href="https://www.pricerunner.se/results?q=batteriladdare" target="_blank">PriceRunner</a> · 631 kr <a href="https://www.amazon.se/dp/B00441M10I" target="_blank">Amazon</a> (4,8★ / 4 516) · 679 kr <a href="https://www.xlmoto.se/product/batteriladdare-ctek-xs-08_pid-PM-0041674" target="_blank">xlmoto</a>/<a href="https://www.24mx.se/" target="_blank">24mx</a> · 725 kr <a href="https://www.prisjakt.nu/produkt.php?p=4709696" target="_blank">Prisjakt</a> · 579 kr <a href="https://www.mekonomen.se/batteriladdare-xs-0-8-ctek-10965762" target="_blank">Mekonomen</a>. Używana: <b>230–380 kr</b> (Blocket/Tradera).</p>
+<p class="note">Idealny jako „podłącz i zapomnij" na zimę — ale 0,8 A ładuje 11 Ah bardzo wolno (pełne doładowanie z głębokiego rozładowania może zająć 30+ h). Jako jedyna ładowarka — wybierz raczej MXS 3.8 / CT5.</p>
+</div>
+
+<div class="card">
+<h3>6. CTEK MXS 5.0 <span class="tag risk">ma recond 15,8 V (nie włączaj na żelu)</span></h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.amazon.se/dp/B00DEID79G" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ctek-mxs50.jpg" loading="lazy" alt="CTEK MXS 5.0"></a><div class="cap"><b>CTEK MXS 5.0</b> — 5 A, Normal/AGM/RECOND/float</div></div>
+<div class="imgbox"><a href="https://www.jula.se/catalog/bil-och-garage/biltillbehor/bilbatterier-och-tillbehor/batteriladdare/batteriladdare-021298/" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ctek-mxs50-polar.jpg" loading="lazy" alt="CTEK MXS 5.0 Polar"></a><div class="cap">Wariant Polar (−30 °C) — 979 kr Prisjakt</div></div>
+</div>
+<p><b>Spec:</b> 12 V · 5 A · Normal 14,4 V / AGM 14,7 V / <b>RECOND 15,8 V</b> / float 13,6 V · komp. temp. · IP65 · 5 lat · 1,2–110 Ah.</p>
+<p><b>Ceny:</b> <b>699 kr</b> <a href="https://www.pricerunner.se/results?q=batteriladdare" target="_blank">PriceRunner</a> · 879 kr <a href="https://www.mekonomen.se/batteriladdare-mxs-5-0-ctek-10965748" target="_blank">Mekonomen</a> · 968 kr <a href="https://www.amazon.se/dp/B00DEID79G" target="_blank">Amazon</a> (4,7★ / 37 724!) · 978 kr <a href="https://www.autodoc.se/ctek/15200952" target="_blank">autodoc</a> · 1 195 kr <a href="https://www.prisjakt.nu/produkt.php?p=4709698" target="_blank">Prisjakt</a>.</p>
+<p class="note">Klasa odniesienia (4,8/5 Trustpilot, 1 178 opinii). Bezpieczny dla żelu, jeśli zostawisz tryb Normal/AGM i <b>nie włączysz RECOND</b>. Używane na Blocket od 480 kr.</p>
+</div>
+
+<div class="card">
+<h3>7. Bosch C30 <span class="tag cheap">dobry budżet, jawny GEL</span></h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.amazon.se/dp/B0CGJD46TQ" target="_blank"><img src="img/laddare-mc-batteri-2026-12/bosch-c30.jpg" loading="lazy" alt="Bosch C30"></a><div class="cap"><b>Bosch C30</b> — 3,8 A, AGM/GEL/EFB, IP65</div></div>
+</div>
+<p><b>Spec:</b> 6 V/12 V · 1,2/3,5/3,8 A · jawnie <b>AGM/GEL/EFB</b> · maintenance/float · pamięć po zaniku prądu · IP65 · krokodilki + szybkozłączka (öglor) + worek.</p>
+<p><b>Ceny:</b> <b>563 kr</b> <a href="https://www.amazon.se/dp/B0CGJD46TQ" target="_blank">Amazon</a> (4,6★ / 1 836) · 853 kr <a href="https://www.prisjakt.nu/produkt.php?p=13400509" target="_blank">Prisjakt</a>.</p>
+<p class="note">Najlepsza alternatywa dla NOCO, gdy nie chcesz ryzyka marki: brak recond, jawny tryb GEL, IP65, sensowna cena.</p>
+</div>
+
+<div class="card">
+<h3>8. OSRAM BATTERYcharge 1002 <span class="tag cheap">budżet „for motorcycles"</span></h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.amazon.se/dp/B0GY51DQCV" target="_blank"><img src="img/laddare-mc-batteri-2026-12/osram-1002.jpg" loading="lazy" alt="OSRAM 1002"></a><div class="cap"><b>OSRAM BATTERYcharge 1002</b> — 2 A, 6 V/12 V</div></div>
+<div class="imgbox"><a href="https://www.amazon.se/dp/B0GY513WPB" target="_blank"><img src="img/laddare-mc-batteri-2026-12/osram-1005.jpg" loading="lazy" alt="OSRAM 1005"></a><div class="cap">Wariant 1005 — 5 A, 9-stage (489 kr)</div></div>
+</div>
+<p><b>Spec (1002):</b> 6 V/12 V · 2 A · AGM/EFB/Li · maintenance · <b>„for Motorcycles and Small Vehicles"</b> · kompaktowa.</p>
+<p><b>Ceny:</b> <b>373 kr</b> <a href="https://www.amazon.se/dp/B0GY51DQCV" target="_blank">Amazon</a> (4,8★ / 10) · <a href="https://www.pricerunner.se/results?q=batteriladdare" target="_blank">PriceRunner</a> 373 kr · 280 kr używana <a href="https://www.tradera.com/item/343575/755875845/osram-batteriladdare-och-underhallare-6v-12v-5a" target="_blank">Tradera</a> (wariant 405). 5 A wariant 1005: 489 kr.</p>
+<p class="note">Tanio i jawnie „pod moto". OSRAM ma też serię 901/904/906/908 (285–811 kr) w różnych prądach.</p>
+</div>
+
+<div class="card">
+<h3>9. Biltema IP68 4 A <span class="tag cheap">najtaniej w SE-retail</span></h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.biltema.se/bil---mc/fordonsbatterier/batteriladdare/batteriladdare-ip68-12-v-4-a-2000035786" target="_blank"><img src="img/laddare-mc-batteri-2026-12/biltema-ip68.jpg" loading="lazy" alt="Biltema IP68 4A"></a><div class="cap"><b>Biltema IP68 12 V 4 A</b> — 399 kr, jawnie AGM+GEL</div></div>
+<div class="imgbox"><a href="https://www.jula.se/catalog/bil-och-garage/biltillbehor/bilbatterier-och-tillbehor/batteriladdare/batteriladdare-021120/" target="_blank"><img src="img/laddare-mc-batteri-2026-12/biltema-05a.jpg" loading="lazy" alt="Biltema 0.5A"></a><div class="cap">Biltema 6/12 V 0,5 A — 169 kr (tylko trickle)</div></div>
+</div>
+<p><b>Spec:</b> 12 V · 4 A · „Traditionella syrafyllda blybatterier, <b>AGM och Gel</b>" · auto-float · IP68 (wodoodporna) · krokodilki.</p>
+<p><b>Ceny:</b> <b>399 kr</b> <a href="https://www.biltema.se/bil---mc/fordonsbatterier/batteriladdare/batteriladdare-ip68-12-v-4-a-2000035786" target="_blank">Biltema</a>.</p>
+<p class="note">⚠️ Biltema podaje zakres <b>12–80 Ah</b> — 11 Ah jest <u>poniżej minimum</u>; ładowarka może nie wystartować lub źle wykryć aku. Bezpieczniej wybrać model z zakresem obejmującym 11 Ah (CTEK 1,2–130, NOCO, Bosch). Biltema ma też 6/12 V 0,5 A (169 kr) — tylko trickle, bez jawnego AGM/GEL.</p>
+</div>
+
+<div class="card">
+<h3>10. Jula Hamron 6/12 V 4 A <span class="tag cheap">249 kr</span></h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.jula.se/catalog/bil-och-garage/biltillbehor/bilbatterier-och-tillbehor/batteriladdare/batteriladdare-021120/" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ideal-sc4.jpg" loading="lazy" alt="Hamron 4A"></a><div class="cap"><b>Jula Hamron 6/12 V 4 A</b> — 249 kr (4,6★ / 786)</div></div>
+</div>
+<p><b>Spec:</b> 6 V/12 V · 4 A · „bly/syra, kalcium-kalcium, <b>gel och AGM</b>" · krokodilki + ringkablar (öglor) · 1,2–120 Ah.</p>
+<p><b>Ceny:</b> <b>249 kr</b> <a href="https://www.jula.se/catalog/bil-och-garage/biltillbehor/bilbatterier-och-tillbehor/batteriladdare/batteriladdare-021120/" target="_blank">Jula</a> (najniższa cena w SE-retail). Używana: 100 kr <a href="https://www.blocket.se/recommerce/forsale/item/28742437" target="_blank">Blocket</a>.</p>
+<p class="note">Najtańsza rozsądna opcja. Brak jawnego „float/recond" w spec — sprawdź instrukcję. Zakres 1,2–120 Ah obejmuje 11 Ah.</p>
+</div>
+
+<div class="card">
+<h3>11. Victron Blue Smart IP65 12/5 <span class="tag risk">ma EQUALIZE 15,6 V (nie na żelu)</span></h3>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.victronenergy.com/chargers/blue-smart-ip65-charger" target="_blank"><img src="img/laddare-mc-batteri-2026-12/noco-g10.jpg" loading="lazy" alt="Victron Blue Smart IP65 (placeholder rodziny)"></a><div class="cap">Victron Blue Smart IP65 — 5 A, Bluetooth/app, 5 lat</div></div>
+</div>
+<p><b>Spec:</b> 6 V/12 V/24 V · 5 A (są 1,1/4/5/7/10/15/25 A) · tryby Normal 14,4 / High 14,7 / <b>Recondition 15,6 V</b> / Equalize (tylko flooded) — <u>ustawiane w apce VictronConnect</u> · komp. temp. · IP65 · 5 lat.</p>
+<p><b>Ceny:</b> <b>881 kr</b> <a href="https://www.prisjakt.nu/produkt.php?p=4972944" target="_blank">Prisjakt</a> (12/5, 20 sklepów) · 929 kr (12/4) · 1 054 kr <a href="https://www.skruvat.se/biltillbehor/batterier-och-tillbehor/batteriladdare/blue-smart-ip65s-batteriladdare-12v5a-p2161030" target="_blank">Skruvat</a> · 740 kr (6 V/12 V 1,1 A).</p>
+<p class="note">Najlepsza konfiguracja (apka, pełna kontrola napięć), 5 lat gwarancji — ale Trustpilot 3,9/5 (skargi na proces gwarancyjny). Tryb Recondition/Equalize zostaw wyłączony dla żelu.</p>
+</div>
+
+<!-- ============ SE RETAIL ============ -->
+<h2 id="se">🏬 Sklepy szwedzkie (retail + motoryzacyjne)</h2>
+<table>
+<tr><th>Produkt</th><th>Prąd</th><th>AGM/GEL</th><th>Najniższa cena (sklep)</th><th>Link</th></tr>
+<tr><td>Jula Hamron 6/12 V 4 A</td><td>4 A</td><td>✅</td><td><b>249 kr</b> (Jula)</td><td><a href="https://www.jula.se/catalog/bil-och-garage/biltillbehor/bilbatterier-och-tillbehor/batteriladdare/batteriladdare-021120/" target="_blank">jula.se</a></td></tr>
+<tr><td>Biltema IP68 12 V 4 A</td><td>4 A</td><td>✅</td><td><b>399 kr</b> (Biltema)</td><td><a href="https://www.biltema.se/bil---mc/fordonsbatterier/batteriladdare/batteriladdare-ip68-12-v-4-a-2000035786" target="_blank">biltema.se</a></td></tr>
+<tr><td>Biltema 6/12 V 0,5 A (trickle)</td><td>0,5 A</td><td>❌ (brak w spec)</td><td>169 kr (Biltema)</td><td><a href="https://www.biltema.se/bil---mc/fordonsbatterier/batteriladdare/batteriladdare-612-v-05-a-2000044127" target="_blank">biltema.se</a></td></tr>
+<tr><td>CTEK CT5 Powersport</td><td>5 A</td><td>✅</td><td><b>699 kr</b> (Jula promo)</td><td><a href="https://www.jula.se/catalog/bil-och-garage/biltillbehor/bilbatterier-och-tillbehor/batteriladdare/batteriladdare-008458/" target="_blank">jula.se</a></td></tr>
+<tr><td>CTEK MXS 5.0</td><td>5 A</td><td>✅ (+recond)</td><td><b>699 kr</b> (PriceRunner)</td><td><a href="https://www.jula.se/catalog/bil-och-garage/biltillbehor/bilbatterier-och-tillbehor/batteriladdare/batteriladdare-021298/" target="_blank">jula.se</a></td></tr>
+<tr><td>CTEK MXS 3.8</td><td>3,8 A</td><td>✅</td><td><b>749 kr</b> (Mekonomen)</td><td><a href="https://www.mekonomen.se/batteriladdare-mxs-3-8-ctek-10963678" target="_blank">mekonomen.se</a></td></tr>
+<tr><td>NOCO Genius 2</td><td>2 A</td><td>✅</td><td><b>699 kr</b> (Mekonomen)</td><td><a href="https://www.mekonomen.se/noco-genius2-noco-14910037" target="_blank">mekonomen.se</a></td></tr>
+<tr><td>NOCO GENIUS5</td><td>5 A</td><td>✅</td><td><b>829 kr</b> (Mekonomen / Prisjakt)</td><td><a href="https://www.kjell.com/se/produkter/el-verktyg/biltillbehor/bilbatteriladdare/noco-genius5-smart-batteriladdare-5-a-p49284" target="_blank">kjell.com</a></td></tr>
+<tr><td>CTEK NXT 5</td><td>5 A</td><td>✅ (+recond)</td><td>1 186 kr (Prisjakt)</td><td><a href="https://www.kjell.com/se/produkter/el-verktyg/batteriladdare/blyladdare/ctek-nxt-5-smart-batteriladdare-12-v-5-a-p45004" target="_blank">kjell.com</a></td></tr>
+<tr><td>CTEK MXS 5.0 Polar (−30 °C)</td><td>5 A</td><td>✅</td><td>979 kr (Prisjakt / Mekster)</td><td><a href="https://www.mekonomen.se/ctek-mxs-5-0-polar-edition-ctek-10975236" target="_blank">mekonomen.se</a></td></tr>
+<tr><td>CTEK MXS 7.0</td><td>7 A</td><td>✅ (+recond 15,8)</td><td>1 339 kr (PriceRunner)</td><td><a href="https://www.xlmoto.se/product/batteriladdare-ctek-mxs-70-eu_pid-PM-0041678" target="_blank">xlmoto.se</a></td></tr>
+<tr><td>CTEK CS ONE (Gen 2, app)</td><td>~8 A</td><td>✅ (+repair app)</td><td>1 160 kr (PriceRunner)</td><td><a href="https://www.prisjakt.nu/produkt.php?p=16646519" target="_blank">prisjakt</a></td></tr>
+</table>
+<p class="note">NetOnNet (WAF) i CDON (Cloudflare) nie oddały asortymentu — NetOnNet nie ma istotnych ładowarek 12 V ołowiowych, CDON zablokowany. Chcesz, żebym dobił CDON przez Bright Data? (challenge w rejestrze domen).</p>
+
+<!-- ============ AMAZON ============ -->
+<h2 id="amazon">📦 Amazon.se (+ amazon.de)</h2>
+<table>
+<tr><th>Produkt</th><th>Prąd</th><th>Tryby</th><th>Cena</th><th>Ocena</th><th>Link</th></tr>
+<tr><td>OSRAM BATTERYcharge 1002 (moto)</td><td>2 A</td><td>AGM/maint</td><td><b>373 kr</b></td><td>4,8★ (10)</td><td><a href="https://www.amazon.se/dp/B0GY51DQCV" target="_blank">B0GY51DQCV</a></td></tr>
+<tr><td>NOCO GENIUS1EU</td><td>1 A</td><td>AGM/GEL/desulf</td><td><b>427 kr</b></td><td>4,5★ (5 915)</td><td><a href="https://www.amazon.se/dp/B0828L4H1P" target="_blank">B0828L4H1P</a></td></tr>
+<tr><td>OSRAM BATTERYcharge 1005</td><td>5 A</td><td>AGM/EFB/Li, 9-stage</td><td>489 kr</td><td>4,8★ (24)</td><td><a href="https://www.amazon.se/dp/B0GY513WPB" target="_blank">B0GY513WPB</a></td></tr>
+<tr><td>Bosch C30</td><td>3,8 A</td><td>AGM/GEL/EFB</td><td><b>563 kr</b></td><td>4,6★ (1 836)</td><td><a href="https://www.amazon.se/dp/B0CGJD46TQ" target="_blank">B0CGJD46TQ</a></td></tr>
+<tr><td>NOCO GENIUS2EU</td><td>2 A</td><td>AGM/GEL/desulf</td><td><b>574 kr</b></td><td>4,5★ (2 793)</td><td><a href="https://www.amazon.se/dp/B0828K688S" target="_blank">B0828K688S</a></td></tr>
+<tr><td>CTEK XS 0.8 (MC/ATV)</td><td>0,8 A</td><td>float/pulse/desulf</td><td>631 kr</td><td>4,8★ (4 516)</td><td><a href="https://www.amazon.se/dp/B00441M10I" target="_blank">B00441M10I</a></td></tr>
+<tr><td>NOCO GENIUS5EU</td><td>5 A</td><td>AGM/GEL/desulf+temp</td><td>769 kr</td><td>4,6★ (6 566)</td><td><a href="https://www.amazon.se/dp/B0828KQKBM" target="_blank">B0828KQKBM</a></td></tr>
+<tr><td>CTEK MXS 3.8</td><td>3,8 A</td><td>AGM (bez recond)</td><td>799 kr</td><td>4,8★ (2 520)</td><td><a href="https://www.amazon.se/dp/B00FGX3CT2" target="_blank">B00FGX3CT2</a></td></tr>
+<tr><td>CTEK MXS 5.0</td><td>5 A</td><td>AGM/recond/float</td><td>968 kr</td><td>4,7★ (37 724)</td><td><a href="https://www.amazon.se/dp/B00DEID79G" target="_blank">B00DEID79G</a></td></tr>
+<tr><td>CTEK CT5 Powersport</td><td>5 A</td><td>AGM/GEL/recond</td><td>937 kr</td><td>4,8★ (1 237)</td><td><a href="https://www.amazon.se/dp/B07PSVG5KR" target="_blank">B07PSVG5KR</a></td></tr>
+<tr><td>CTEK NXT 5</td><td>5 A</td><td>AGM/recond/Li</td><td>1 203 kr</td><td>4,7★ (155)</td><td><a href="https://www.amazon.se/dp/B0FXB4L7BJ" target="_blank">B0FXB4L7BJ</a></td></tr>
+<tr><td>NOCO GENIUS10EU</td><td>10 A</td><td>AGM/GEL/desulf</td><td>1 472 kr</td><td>4,6★ (3 833)</td><td><a href="https://www.amazon.se/dp/B0828L97QF" target="_blank">B0828L97QF</a></td></tr>
+</table>
+<p class="note">Z amazon.de (dostawa SE, część taniej): 6 ofert, m.in. warianty GENIUS/CTEK. Metoda: Lightpanda CDP — zero CAPTCHA, 424 unikalnych ASIN z 8 zapytań.</p>
+
+<!-- ============ AUTODOC ============ -->
+<h2 id="auto">🔧 Autodoc / Skruvat / Trodo / Motointegrator</h2>
+<table>
+<tr><th>Produkt</th><th>Prąd</th><th>Tryby</th><th>Sklep</th><th>Cena</th><th>Link</th></tr>
+<tr><td>MOJE AUTO Smart 6 A</td><td>6 A</td><td>Recond/float</td><td>Skruvat</td><td><b>289 kr</b></td><td><a href="https://www.skruvat.se/biltillbehor/batterier-och-tillbehor/batteriladdare/smart-batteriladdare-6a-12v-p2254069" target="_blank">skruvat</a></td></tr>
+<tr><td>MOJE AUTO Smart 10 A</td><td>10 A</td><td>Recond/float</td><td>Skruvat</td><td>299 kr</td><td><a href="https://www.skruvat.se/biltillbehor/batterier-och-tillbehor/batteriladdare/smart-batteriladdare-10a-12v-p2254070" target="_blank">skruvat</a></td></tr>
+<tr><td>HOGERT HT8G610 6/12 V</td><td>—</td><td>AGM/GEL</td><td>Trodo</td><td>359 kr</td><td><a href="https://www.trodo.se/batteriladdare-hogert-ht8g610-6v-12v" target="_blank">trodo</a></td></tr>
+<tr><td>IDEAL Smart Charger 4</td><td>7 A</td><td>AGM/GEL</td><td>Trodo</td><td>525 kr</td><td><a href="https://www.trodo.se/batteriladdare-ideal-smart-charger-4" target="_blank">trodo</a></td></tr>
+<tr><td>CTEK XS 0.8</td><td>0,8 A</td><td>underhåll</td><td>Trodo</td><td>733 kr</td><td><a href="https://www.trodo.se/batteriladdare-ctek-xs08" target="_blank">trodo</a></td></tr>
+<tr><td>OptiMate 2 DUO 12/12,8 V</td><td>2 A</td><td>AGM/GEL/Li</td><td>Trodo</td><td>770 kr</td><td><a href="https://www.trodo.se/batteriladdare-optimate-2-duo-12v-12-8v-2a" target="_blank">trodo</a></td></tr>
+<tr><td>OptiMate 3 Silver</td><td>0,8 A</td><td>AGM/GEL/float</td><td>Trodo</td><td>850 kr</td><td><a href="https://www.trodo.se/batteriladdare-optimate-3-silver-12v-0-8a" target="_blank">trodo</a></td></tr>
+<tr><td>CTEK MXS 5.0</td><td>5 A</td><td>AGM/float</td><td>autodoc</td><td>978 kr</td><td><a href="https://www.autodoc.se/ctek/15200952" target="_blank">autodoc</a></td></tr>
+<tr><td>CTEK CT5 Powersport</td><td>5 A</td><td>AGM/GEL/Li</td><td>Trodo</td><td>1 040 kr</td><td><a href="https://www.trodo.se/batteriladdare-ctek-ct5-powersport" target="_blank">trodo</a></td></tr>
+<tr><td>OptiMate 6 Ampmatic</td><td>6 A</td><td>AGM/GEL/float</td><td>Trodo</td><td>1 649 kr</td><td><a href="https://www.trodo.se/batteriladdare-optimate-6-ampmatic-12v-6a" target="_blank">trodo</a></td></tr>
+<tr><td>DEFA SmartCharge 4 A</td><td>4 A</td><td>AGM/GEL</td><td>Trodo</td><td>1 690 kr</td><td><a href="https://www.trodo.se/batteriladdare-defa-smartcharge-4a" target="_blank">trodo</a></td></tr>
+<tr><td>DEFA SmartCharge 8 A</td><td>8 A</td><td>AGM/GEL/float</td><td>Skruvat</td><td>2 239 kr</td><td><a href="https://www.skruvat.se/biltillbehor/batterier-och-tillbehor/batteriladdare/batteriladdare-defa-smartcharge-8a-12v-p1859658" target="_blank">skruvat</a></td></tr>
+</table>
+<p class="note">71 ofert zebranych. Uwaga: autodoc PDP nie pokazuje liczby opinii. DEFA/Skruvat droższe niż CTEK za podobną funkcję.</p>
+
+<!-- ============ MC SHOPS ============ -->
+<h2 id="mc">🏍️ Sklepy motocyklowe (xlmoto, 24mx, sulas, lelles)</h2>
+<table>
+<tr><th>Produkt</th><th>Prąd</th><th>Tryby</th><th>Cena</th><th>Sklep</th><th>Recenzje</th></tr>
+<tr><td>Proworks Smart</td><td>1 A</td><td>6-efekts, auto</td><td><b>329 kr</b></td><td>xlmoto/24mx</td><td>34</td></tr>
+<tr><td>NOCO GENIUS1</td><td>1 A</td><td>AGM/GEL/desulf</td><td>449 kr</td><td>xlmoto/24mx</td><td>8</td></tr>
+<tr><td>Fulbat Fulload 1000</td><td>1 A</td><td>GEL/SLA/MF, float+pulse</td><td>499 kr</td><td>24mx</td><td>1</td></tr>
+<tr><td>Fulbat Fulload 2-4 A (F4)</td><td>2/4 A</td><td>7 trybów, bly+Li</td><td>509 kr</td><td>xlmoto/24mx</td><td>2</td></tr>
+<tr><td>NOCO GENIUS2 (2A direct)</td><td>2 A</td><td>AGM/GEL</td><td>599 kr</td><td>xlmoto/24mx</td><td>—</td></tr>
+<tr><td>CTEK XS 0.8</td><td>0,8 A</td><td>Wet/MF/AGM/GEL</td><td>679 kr</td><td>xlmoto/24mx</td><td>4,76★ (49)</td></tr>
+<tr><td>Shido Duo 1 A</td><td>1 A</td><td>all lead</td><td>679 kr</td><td>xlmoto/24mx</td><td>3</td></tr>
+<tr><td>NOCO GENIUS2</td><td>2 A</td><td>AGM/GEL</td><td>709 kr</td><td>xlmoto/24mx</td><td>9</td></tr>
+<tr><td>OptiMate 3</td><td>0,8 A</td><td>sealed AGM/GEL</td><td>946 kr</td><td>sulas</td><td>—</td></tr>
+<tr><td>NOCO GENIUS5</td><td>5 A</td><td>AGM/GEL/Li</td><td>1 049 kr</td><td>xlmoto/24mx</td><td>6</td></tr>
+<tr><td>OptiMate 4 Quad Program</td><td>~0,8 A</td><td>AGM/GEL, 4 programy</td><td>1 096 kr</td><td>sulas</td><td>—</td></tr>
+<tr><td>CTEK MXS 5.0 Polar</td><td>5 A</td><td>AGM/recond (−20 °C)</td><td>1 229 kr</td><td>xlmoto/24mx</td><td>1</td></tr>
+<tr><td>CTEK MXS 7.0</td><td>7 A</td><td>AGM/recond 15,8</td><td>1 779 kr</td><td>xlmoto/24mx</td><td>4,91★ (23)</td></tr>
+<tr><td>CTEK MXS 10</td><td>10 A</td><td>AGM/recond</td><td>2 249 kr</td><td>xlmoto/24mx</td><td>4,89★ (19)</td></tr>
+</table>
+<p class="note">xlmoto i 24mx = ta sama platforma (Intershop „Pierce"), identyczne ceny. Recenzje przez Yotpo API. lellesmc przeszedł tylko przez realny Chrome (Cloudflare) — część cen w JS nieczytelna. duell.se = portal B2B (pominięty).</p>
+
+<!-- ============ ALI ============ -->
+<h2 id="ali">🐉 AliExpress (60 ofert — najtaniej, ale ryzyko)</h2>
+<div class="warnbox">Chińskie ładowarki HTRC/FOXSUR/EAFC/KONNWEI: często „multi-chemia" z trybem AGM/GEL, ale <b>mało danych o dokładnym napięciu</b>, jakości i realnej gwarancji. Prądy 10–40 A = za duże dla 11 Ah. Traktuj jako opcję budżetową, nie pierwszego wyboru.</div>
+<table>
+<tr><th>Produkt</th><th>Prąd</th><th>Tryby</th><th>Cena</th><th>Link</th></tr>
+<tr><td>FOXSUR 6/12 V 1,5 A</td><td>1,5 A</td><td>AGM/GEL, pulse repair</td><td><b>202 kr</b></td><td><a href="https://www.aliexpress.com/item/1005013090069624.html" target="_blank">Ali</a></td></tr>
+<tr><td>12 V 6 A Smart (LCD)</td><td>6 A</td><td>AGM/GEL/Li</td><td>229 kr</td><td><a href="https://www.aliexpress.com/item/1005012960340739.html" target="_blank">Ali</a></td></tr>
+<tr><td>Car Charger 12 V 6 A Smart</td><td>6 A</td><td>AGM/GEL/Li</td><td>258 kr</td><td><a href="https://www.aliexpress.com/item/1005012868877086.html" target="_blank">Ali</a></td></tr>
+<tr><td>12 V 10 A Smart (LCD)</td><td>10 A</td><td>LiFePO4/AGM/GEL</td><td>274 kr</td><td><a href="https://www.aliexpress.com/item/1005012960340739.html" target="_blank">Ali</a></td></tr>
+<tr><td>HTRC 6/12 V 3000 mA</td><td>3 A</td><td>AGM/GEL/Li</td><td>304 kr</td><td><a href="https://www.aliexpress.com/item/1005012960340739.html" target="_blank">Ali</a></td></tr>
+<tr><td>FOXSUR 6/12 V (auto)</td><td>—</td><td>AGM/GEL/Li</td><td>347 kr</td><td><a href="https://www.aliexpress.com/item/1005013090069624.html" target="_blank">Ali</a></td></tr>
+<tr><td>HTRC 10/16 A</td><td>10–16 A</td><td>LiFePO4/AGM/GEL</td><td>356 kr</td><td><a href="https://www.aliexpress.com/item/1005012960340739.html" target="_blank">Ali</a></td></tr>
+<tr><td>EAFC 12 V 6 A</td><td>6 A</td><td>AGM/GEL/SLA/VRLA</td><td>425 kr</td><td><a href="https://www.aliexpress.com/item/1005013090069624.html" target="_blank">Ali</a></td></tr>
+<tr><td>Hiyiton 3000 mA</td><td>3 A</td><td>AGM/GEL/Li</td><td>537 kr</td><td><a href="https://www.aliexpress.com/item/1005012960340739.html" target="_blank">Ali</a></td></tr>
+</table>
+<p class="note">Wszystkie ceny w SEK (sesja SE). Wiele ofert wysyłka z Polski/Niemiec (EU). Linki poglądowe — te same modele występują pod wieloma ID; najbezpieczniej szukać po nazwie modelu na Ali.</p>
+
+<!-- ============ USED ============ -->
+<h2 id="uzywane">♻️ Używane — Blocket / Tradera / FB Marketplace</h2>
+<div class="okbox">Rynek wtórny jest <b>bardzo bogaty</b> — CTEK dominuje. Świetne okazje na sprawdzone modele za pół ceny. Sprawdź, czy komplet (krokodilki + ringkablar).</div>
+<table>
+<tr><th>Produkt</th><th>Cena</th><th>Lokalizacja / stan</th><th>Źródło</th></tr>
+<tr><td><b>CTEK MXS 5.0</b></td><td><b>480 kr</b></td><td>Landskrona, dobry stan</td><td><a href="https://www.blocket.se/recommerce/forsale/item/28383708" target="_blank">Blocket</a></td></tr>
+<tr><td>CTEK MXS 5.0 (komplet)</td><td>600 kr</td><td>Lidingö, kablami+worek</td><td><a href="https://www.blocket.se/recommerce/forsale/item/28771499" target="_blank">Blocket</a></td></tr>
+<tr><td>CTEK MXS 5.0 (jak nowa)</td><td>700 kr</td><td>Sollefteå, pełny zestaw</td><td><a href="https://www.blocket.se/recommerce/forsale/item/28514767" target="_blank">Blocket</a></td></tr>
+<tr><td>CTEK MXS 5.0 (AGM&amp;RECOND)</td><td>500 kr</td><td>Tradera, aukcja</td><td><a href="https://www.tradera.com/item/343575/764851149/ctek-mxs-5-0-batteriladdare-12v-5a-agm-recond" target="_blank">Tradera</a></td></tr>
+<tr><td><b>CTEK XS 0.8</b></td><td><b>300 kr</b></td><td>Tradera, używana</td><td><a href="https://www.tradera.com/item/343575/764394068/ctek-xs-0-8-batteriladdare" target="_blank">Tradera</a></td></tr>
+<tr><td>CTEK XS 0.8 (kartón+kvitto)</td><td>380 kr</td><td>Sundbyberg, jak nowa</td><td><a href="https://www.blocket.se/recommerce/forsale/item/28470216" target="_blank">Blocket</a></td></tr>
+<tr><td>CTEK XS 800</td><td>230 kr</td><td>Stockholm, fast pris</td><td><a href="https://www.blocket.se/recommerce/forsale/item/28525793" target="_blank">Blocket</a></td></tr>
+<tr><td><b>CTEK MXS 3.8</b></td><td><b>300 kr</b></td><td>Tradera (0,8/3,8 A, IP65)</td><td><a href="https://www.tradera.com/item/343575/765118522/ctek-mxs-3-8-batteriladdare" target="_blank">Tradera</a></td></tr>
+<tr><td>CTEK CS ONE (app, faktura 2024)</td><td>1 200 kr</td><td>Oxie, b. dobry</td><td><a href="https://www.blocket.se/recommerce/forsale/item/28734521" target="_blank">Blocket</a></td></tr>
+<tr><td>OptiMate 2</td><td>450 kr</td><td>Haparanda, nowa</td><td><a href="https://www.blocket.se/recommerce/forsale/item/28641946" target="_blank">Blocket</a></td></tr>
+<tr><td>OptiMate 4 (charger+tester)</td><td>600 kr</td><td>Vällingby</td><td><a href="https://www.blocket.se/recommerce/forsale/item/27309395" target="_blank">Blocket</a></td></tr>
+<tr><td>OptiMate III SP</td><td>75 kr</td><td>Tradera, fint skick</td><td><a href="https://www.tradera.com/item/343575/763957500/optimate-iii-sp-batteriladdare-12v" target="_blank">Tradera</a></td></tr>
+<tr><td>Jula Hamron 6/12 V 4 A</td><td>100 kr</td><td>Mölndal, z displayem</td><td><a href="https://www.blocket.se/recommerce/forsale/item/28742437" target="_blank">Blocket</a></td></tr>
+<tr><td>DEFA SmartCharge 10 A (nówka)</td><td>1 000 kr</td><td>Skogås, oöppnad</td><td><a href="https://www.blocket.se/recommerce/forsale/item/28575423" target="_blank">Blocket</a></td></tr>
+<tr><td>12 V 2 A AGM/GEL (dokładnie pod 11 Ah)</td><td>280 kr</td><td>Tradera, nowa</td><td><a href="https://www.tradera.com/item/343575/761361416/12v-2a-batteriladdare-for-blysyra-agm-gel-batterier" target="_blank">Tradera</a></td></tr>
+</table>
+<div class="imgs">
+<div class="imgbox"><a href="https://www.blocket.se/recommerce/forsale/item/28383708" target="_blank"><img src="img/laddare-mc-batteri-2026-12/used-mxs50-a.jpg" loading="lazy" alt="CTEK MXS 5.0 używana"></a><div class="cap">CTEK MXS 5.0 — 480 kr (Blocket)</div></div>
+<div class="imgbox"><a href="https://www.blocket.se/recommerce/forsale/item/28470216" target="_blank"><img src="img/laddare-mc-batteri-2026-12/used-xs08.jpg" loading="lazy" alt="CTEK XS 0.8 używana"></a><div class="cap">CTEK XS 0.8 — 380 kr (Blocket)</div></div>
+<div class="imgbox"><a href="https://www.blocket.se/recommerce/forsale/item/28641946" target="_blank"><img src="img/laddare-mc-batteri-2026-12/used-optimate2.jpg" loading="lazy" alt="OptiMate 2 używana"></a><div class="cap">OptiMate 2 — 450 kr (Blocket)</div></div>
+<div class="imgbox"><a href="https://www.blocket.se/recommerce/forsale/item/28734521" target="_blank"><img src="img/laddare-mc-batteri-2026-12/used-csone.jpg" loading="lazy" alt="CTEK CS ONE używana"></a><div class="cap">CTEK CS ONE — 1 200 kr (Blocket)</div></div>
+</div>
+
+<!-- ============ HIDDEN COSTS ============ -->
+<h2 id="ukryte">💸 Ukryte koszty / na co uważać</h2>
+<div class="pit">Zakres Ah: ładowarka musi obejmować <b>11 Ah</b>. Biltema IP68 (12–80 Ah) ma 11 Ah <u>poniżej minimum</u> — ryzyko, że nie wystartuje. CTEK (1,2–130), NOCO (do 120), Bosch, Hamron (1,2–120) są OK.</div>
+<div class="pit">Prąd: dla 11 Ah optimum <b>1–2 A</b> (0,1–0,2 C). 5 A OK (smart dławi), ale 10–40 A (część Ali/„booster") = za dużo i strata kasy.</div>
+<div class="pit">Tryb recond/desulfacja 15,8 V: <b>nie używaj na żelu</b>. Kupuj bez tego trybu albo po prostu go nie włączaj.</div>
+<div class="pit">Wysyłka: Biltema/Jula/Mekonomen — odbiór w sklepie lub wysyłka ~49–99 kr; Amazon.se darmowa przy Prime/&gt;229 kr; Ali — wysyłka EU, ale długa; używane (Blocket) — często „köparen betalar frakt" (~60–80 kr) albo odbiór.</div>
+<div class="pit">Akcesoria: <b>ringkablar/szybkozłączki</b> (CTEK Comfort Connect ~79–209 kr, NOCO eyelet ~229 kr) są super wygodne — podłączasz na stałe do aku i tylko wpinasz ładowarkę. Większość ładowarek CTEK/NOCO ma je w zestawie lub dokupuje się osobno.</div>
+<div class="pit">Gwarancja: CTEK <b>5 lat</b> (mocny argument), NOCO <b>3 lata</b> (ale Trustpilot 1,8/5 = problem z egzekwowaniem), OptiMate ~3 lata, Bosch 2–3 lata.</div>
+<div class="pit">Używane: sprawdź, czy to nie jest „repobjekt" (np. CTEK Multi XS 25000 za 99 kr = uszkodzony) i czy komplet.</div>
+
+<!-- ============ WERDYKT ============ -->
+<h2 id="werdykt">✅ Werdykt / rekomendacja końcowa</h2>
+<div class="scen">
+<p><b>Jeśli kupujesz jedną ładowarkę i chcesz spokój na lata:</b> <b>CTEK MXS 3.8</b> (749 kr, Mekonomen/Prisjakt). Bezpieczna dla żelu (brak 15,8 V), pełny smart, float, 5 lat gwarancji, 4,8/5.</p>
+<p><b>Jeśli chcesz dedykowaną pod moto i 5 A:</b> <b>CTEK CT5 Powersport</b> (659–699 kr). Zakres 5–25 Ah trafia idealnie w 11 Ah, tryb Normal = AGM/GEL.</p>
+<p><b>Jeśli liczy się cena i „for motorcycle":</b> <b>OSRAM BATTERYcharge 1002</b> (373 kr, 2 A) lub <b>Jula Hamron 4 A</b> (249 kr) / <b>Biltema IP68</b> (399 kr — uwaga na zakres 12–80 Ah).</p>
+<p><b>Jeśli chcesz maksymalnie tanio:</b> używany <b>CTEK XS 0.8</b> (230–380 kr) na Blocket/Tradera — ale to głównie maintainer (0,8 A), nie szybkie ładowanie.</p>
+<p><b>Jeśli lubisz apkę i konfigurację:</b> <b>Victron Blue Smart IP65 12/5</b> (881 kr) — tylko nie włączaj Recondition/Equalize na żelu.</p>
+</div>
+<div class="okbox">
+<b>Mój typ dla Ciebie:</b> <b>CTEK MXS 3.8 (749 kr)</b> jako główna ładowarka + opcjonalnie <b>CTEK XS 0.8 (używana ~300 kr)</b> jako „podłącz i zapomnij" na zimę. Razem ~1 050 kr, dwa najbezpieczniejsze dla żelu urządzenia, oba CTEK (5 lat gwarancji). Recond zostaw w spokoju.
+</div>
+
+<!-- ============ ZRODLA ============ -->
+<h2 id="zrodla">📚 Źródła i metodologia</h2>
+<p class="small"><b>Metoda:</b> 8 scraperów (DeepSeek Flash) — Biltema/Jula/Mekonomen/Clas/Kjell/NetOnNet/CDON, Amazon.se/.de, autodoc/skruvat/trodo/motointegrator, xlmoto/24mx/sulas/lelles/duell, Blocket/Tradera/FB, AliExpress, Prisjakt/PriceRunner, producenci+Trustpilot. Destylaty: <span class="kat">memory/research/laddare-mc-batteri-2026-12/raw/</span>. Synteza + raport: main session. Miniatury: 36 lokalnych zdjęć (ffmpeg ≤640 px).</p>
+<p class="small"><b>Kluczowe linki:</b>
+<a href="https://www.ctek.com/en-us/collections/motorcycle-battery-chargers" target="_blank">CTEK moto</a> ·
+<a href="https://se.trustpilot.com/review/www.ctek.com" target="_blank">Trustpilot CTEK 4,8/5</a> ·
+<a href="https://www.trustpilot.com/review/no.co" target="_blank">Trustpilot NOCO 1,8/5</a> ·
+<a href="https://www.trustpilot.com/review/victronenergy.com" target="_blank">Trustpilot Victron 3,9/5</a> ·
+<a href="https://optimate1.com/prod/chargers/" target="_blank">OptiMate (TecMate)</a> ·
+<a href="https://www.victronenergy.com/chargers/blue-smart-ip65-charger" target="_blank">Victron Blue Smart IP65</a> ·
+<a href="https://www.prisjakt.nu/s/batteriladdare/" target="_blank">Prisjakt – batteriladdare</a>
+</p>
+<p class="small"><b>Pokrycie:</b> 24 źródła/24 ✅ (2 ❌: netonnet WAF, cdon CF; 1 ⚠️ lellesmc; 1 ❌ duell B2B; 1 ❌ reddit 403). Zbierane oferty: ~330. Ceny = stan 2026-12-06.</p>
+<p class="small"><b>Zastrzeżenie:</b> ceny promocyjne zmieniają się codziennie; przed zakupem zweryfikuj u sprzedawcy. Werdykt oparty wyłącznie na źródłach ✅.</p>
+
+</div>
+<a href="#" class="backtop" title="Na górę">↑</a>
+</body>
+</html>

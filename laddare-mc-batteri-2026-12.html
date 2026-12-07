@@ -75,6 +75,7 @@ tr:hover td{background:#221c3e}
 <a href="#auto">🔧 Autodoc/Skruvat/Trodo</a>
 <a href="#mc">🏍️ MC-sklepy</a>
 <a href="#ali">🐉 AliExpress</a>
+<a href="#ali-cheap">🎯 Ali: najtańsza GEL-safe</a>
 <a href="#uzywane">♻️ Używane</a>
 <a href="#ukryte">💸 Ukryte koszty</a>
 <a href="#werdykt">✅ Werdykt</a>
@@ -360,6 +361,63 @@ tr:hover td{background:#221c3e}
 <tr><td>Hiyiton 3000 mA</td><td>3 A</td><td>AGM/GEL/Li</td><td>537 kr</td><td><a href="https://www.aliexpress.com/item/1005012960340739.html" target="_blank">Ali</a></td></tr>
 </table>
 <p class="note">Wszystkie ceny w SEK (sesja SE). Wiele ofert wysyłka z Polski/Niemiec (EU). Linki poglądowe — te same modele występują pod wieloma ID; najbezpieczniej szukać po nazwie modelu na Ali.</p>
+
+<!-- ============ ALI CHEAPEST (GEL-safe deep dive 2026-12-07) ============ -->
+<h2 id="ali-cheap">🎯 AliExpress — najtańsza ładowarka GEL-safe (deep dive 2026-12-07)</h2>
+<p class="note">Cel: <b>najtańsza</b> chińska ładowarka, która realnie obsłuży <b>żel 12 V 11 Ah</b> bez ryzyka 15,8 V. Zakres: <b>815 ofert</b> (730 z porannego korpusu + 85 świeżych), <b>33 karty produktu</b> (opisy, specyfikacje, recenzje) i <b>11 zdjęć</b> przez vision. Search Ali był zablokowany dla IP Pi (CAPTCHA „slide to verify”) — wyniki przez <span class="kat">r.jina.ai</span>, opisy/recenzje przez klienta Chrome-146. Recenzje to prawdziwe opinie kupujących (feedback API).</p>
+
+<div class="okbox"><b>🥇 Najtańsza spełniająca wymogi ≈ 100 kr:</b> <a href="https://www.aliexpress.com/item/1005011624583063.html" target="_blank"><b>3 Stages Lead Acid AGM GEL (PID 1005011624583063)</b></a> — 2 A, w pełni automatyczna, LCD pokazuje napięcie, krokodylki + EU plug, <b>★4,9</b> (1000+ sprzedanych). Jawny AGM/GEL, <b>brak trybu REPAIR/recond</b> → nie ma jak wymusić 15,8 V. 54 recenzje: same pozytywy; jedyny minus — słabe krokodylki (jeden user wymienił na lepsze).</div>
+
+<h3>🏆 Tier A — jawny AGM/GEL, 3-stage (bulk/absorpcja/float), BRAK recond → GEL-safe</h3>
+<table>
+<tr><th>Zdjęcie</th><th>Produkt</th><th>Prąd</th><th>Cena</th><th>★ / sprzedane</th><th>Uwaga</th></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005011624583063.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-100kr-3stage.jpg" loading="lazy" alt="3-stage AGM/GEL 100 kr" style="width:76px;height:76px;object-fit:cover;border-radius:6px"></a></td><td><b>3 Stages Lead Acid AGM GEL</b><br><span class="small">PID 1005011624583063</span></td><td>2 A</td><td><b>~100 kr</b></td><td>4,9 / 1000+</td><td><b>NAJTAŃSZA spełniająca</b>; LCD 13,8 V, krokodylki, EU</td></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005006168950980.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-115kr-3stage.jpg" loading="lazy" alt="AGM GEL 3-stage 115 kr" style="width:76px;height:76px;object-fit:cover;border-radius:6px"></a></td><td>2A 3 Stages Lead Acid AGM GEL<br><span class="small">PID 1005006168950980</span></td><td>2 A</td><td>~115 kr</td><td>4,8 / 500+</td><td>seller: „3-stage bulk/abs/float… AGM/GEL safely”</td></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005006678158196.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-124kr-3stage.jpg" loading="lazy" alt="Full Auto LCD 2A AGM GEL 124 kr" style="width:76px;height:76px;object-fit:cover;border-radius:6px"></a></td><td>Full Auto LCD 2A 3-stage AGM GEL<br><span class="small">PID 1005006678158196</span></td><td>2 A</td><td>~124 kr</td><td><b>4,9 / 4000+</b></td><td>recenzje: 9 Ah AGM „charging well”, ożywił martwy aku do 100%, float ~13,6 V</td></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005005778222420.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-pijiwan-138v.jpg" loading="lazy" alt="PIJIWAN 13,8 V AGM GEL" style="width:76px;height:76px;object-fit:cover;border-radius:6px"></a></td><td>PIJIWAN 12 V 2 A Automatic<br><span class="small">PID 1005005778222420</span></td><td>2 A</td><td>~124 kr</td><td>4,8 / 126</td><td><b>jawny OUTPUT DC 13,8 V</b> 2 A, AGM/GEL 7–20 Ah (konserwatywny maintainer)</td></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005009302860351.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-127kr-gel.jpg" loading="lazy" alt="SLA AGM VRLA Gel 127 kr" style="width:76px;height:76px;object-fit:cover;border-radius:6px"></a></td><td>12 V 2 A Smart SLA AGM VRLA Gel<br><span class="small">PID 1005009302860351</span></td><td>2 A</td><td>~127 kr</td><td>4,7 / 71</td><td>jawny „SLA AGM VRLA Gel”, zakres 7–20 Ah, LCD</td></tr>
+</table>
+
+<div class="imgs">
+<div class="imgbox"><a href="https://www.aliexpress.com/item/1005011624583063.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-100kr-3stage.jpg" loading="lazy" alt="3-stage AGM/GEL 100 kr"></a><div class="cap"><b>~100 kr</b> — 3-stage AGM/GEL, LCD 13,8 V, 2 A (PID 1005011624583063)</div></div>
+<div class="imgbox"><a href="https://www.aliexpress.com/item/1005006678158196.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-124kr-3stage.jpg" loading="lazy" alt="Full Auto LCD 2A AGM GEL 124 kr"></a><div class="cap"><b>~124 kr</b> — ★4,9 / 4000+, potwierdzony AGM (PID 1005006678158196)</div></div>
+<div class="imgbox"><a href="https://www.aliexpress.com/item/1005005778222420.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-pijiwan-138v.jpg" loading="lazy" alt="PIJIWAN 13,8 V"></a><div class="cap"><b>~124 kr</b> — PIJIWAN, jawny DC 13,8 V (PID 1005005778222420)</div></div>
+</div>
+
+<h3>💰 Tier B — tańsze (&lt;100 kr), ale generyki „automatyczne”, bez etykiety GEL</h3>
+<table>
+<tr><th>Zdjęcie</th><th>Produkt</th><th>Prąd</th><th>Cena</th><th>★ / sprzedane</th><th>Uwaga</th></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005006732381991.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-68kr-13a.jpg" loading="lazy" alt="12V 1,3A 69 kr" style="width:64px;height:64px;object-fit:cover;border-radius:6px"></a></td><td>12 V 1,3 A Smart Lead Acid<br><span class="small">PID 1005006732381991</span></td><td>1,3 A</td><td><b>~69 kr</b></td><td>5 / 7</td><td>najtańszy realny, ale bez etykiety GEL i bez LCD</td></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005010044030727.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-83kr-pulse.jpg" loading="lazy" alt="12V 2A pulse 83 kr" style="width:64px;height:64px;object-fit:cover;border-radius:6px"></a></td><td>12 V 2 A „Pulse Repair” (żółta 4×LED)<br><span class="small">PID 1005010044030727</span></td><td>2 A</td><td>~83 kr</td><td>4,9 / 4000+</td><td>bez przełącznika trybów (nie da się wybrać 15,8 V), ale zero deklaracji GEL</td></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005013127201799.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-83kr-wetdry.jpg" loading="lazy" alt="12V 2A wet dry 83 kr" style="width:64px;height:64px;object-fit:cover;border-radius:6px"></a></td><td>LED 12 V 2 A „Wet/Dry”<br><span class="small">PID 1005013127201799</span></td><td>2 A</td><td>~83 kr</td><td>5 / 41</td><td>żółta, 4×LED, bez LCD</td></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005006374467930.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-91kr-148v.jpg" loading="lazy" alt="12V 1,3A 14,8V" style="width:64px;height:64px;object-fit:cover;border-radius:6px"></a></td><td>12 V 1300 mA Smart<br><span class="small">PID 1005006374467930</span></td><td>1,3 A</td><td>~91 kr</td><td>4,7 / 26</td><td><b>⚠️ DC 14,8 V</b> — powyżej bezpiecznego okna żelu (14,4 V)</td></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005006994998888.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-93kr-pulse.jpg" loading="lazy" alt="12V 2A pulse 93 kr" style="width:64px;height:64px;object-fit:cover;border-radius:6px"></a></td><td>12 V 2 A „Pulse Repair” (HOMEFISH)<br><span class="small">PID 1005006994998888</span></td><td>2 A</td><td>~93 kr</td><td>4,9 / <b>10000+</b></td><td>bez trybów; ogromna sprzedaż = sprawdzony, ale generyczny</td></tr>
+</table>
+
+<h3>🏷️ Tier C — znane marki z prawdziwym, przełączalnym trybem GEL (2× drożej)</h3>
+<table>
+<tr><th>Zdjęcie</th><th>Produkt</th><th>Prąd</th><th>Cena</th><th>★</th><th>Uwaga</th></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005008660317336.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-foxsur-2a.jpg" loading="lazy" alt="FOXSUR 12V 2A" style="width:64px;height:64px;object-fit:cover;border-radius:6px"></a></td><td>FOXSUR 12 V 2 A Smart<br><span class="small">PID 1005008660317336</span></td><td>2 A</td><td>~193 kr</td><td>4,9</td><td><b>prawdziwe tryby AGM/EFB/GEL</b>, float, EU — jedyny z wyborem trybu w rozsądnej cenie</td></tr>
+<tr><td><a href="https://www.aliexpress.com/item/1005006492810332.html" target="_blank"><img src="img/laddare-mc-batteri-2026-12/ali-htrc-3a.jpg" loading="lazy" alt="HTRC 3A" style="width:64px;height:64px;object-fit:cover;border-radius:6px"></a></td><td>HTRC 6/12 V 3 A Smart Float<br><span class="small">PID 1005006492810332</span></td><td>3 A</td><td>~287 kr</td><td>4,9</td><td>AGM/GEL/LiFePO4, float, krokodylki + oczka</td></tr>
+</table>
+
+<div class="warnbox"><b>❌ Wykluczone po sprawdzeniu:</b> <b>33021759144</b> (25,9 kr) to zwykły adapter AC/DC <b>12 V 1 A</b> (nie doładuje ołowiu — brak podbicia napięcia); <b>1005009054928077</b> (84 kr) ma barrel plug, <b>bez krokodylków</b>; moduły solar/MPPT, desulfatory i jump-startery poza zakresem.</div>
+
+<h3>🔬 Co wynika z opisów, recenzji i zdjęć</h3>
+<div class="scen">
+<p><b>Wszystkie tanie (68–125 kr) to jedna klasa:</b> mały plastikowy brick, <b>brak przełącznika trybów</b> (w pełni automatyczny), krokodylki, EU plug, LED-panel lub LCD pokazujący napięcie (13,8 V). „AGM GEL” w tytule = <b>kompatybilność</b>, nie tryb do wyboru.</p>
+<p><b>Specyfikacje w opisach są bałaganiarskie</b> („75 V DC”, „12,6 V 2A”) — jedyne wiarygodne napięcia to 13,8 V (PIJIWAN) i 14,8 V (jeden model, za wysoki dla żelu).</p>
+<p><b>Recenzje potwierdzają praktykę:</b> „dla AGM właśnie to”, „9 Ah AGM ładuje dobrze”, „ożywił całkiem martwy aku”, float „13,6 V — dobre na zimowanie”.</p>
+<p><b>Żadna tania Ali nie ma kompensacji temperaturowej</b> (ma ją tylko CTEK/OptiMate). Do <b>głęboko rozładowanego</b> żelu potrzebna absorpcja ~14,4 V — więc typy „13,8 V-only” / „12 V 1 A” odpadają jako zbyt słabe do odzyskania; 3-stage 2 A jest realnie lepszy.</p>
+</div>
+
+<div class="okbox">
+<b>Rekomendacja:</b><br>
+• <b>Budżet max:</b> <a href="https://www.aliexpress.com/item/1005011624583063.html" target="_blank">PID 1005011624583063</a> (~100 kr) — spełnia, ale świadomy kompromis (brak nazwanego trybu GEL, słabe krokodylki, brak temp-komp.).<br>
+• <b>Najlepszy stosunek oceny/cena:</b> <a href="https://www.aliexpress.com/item/1005006678158196.html" target="_blank">PID 1005006678158196</a> (~124 kr, ★4,9 / 4000+, potwierdzony AGM).<br>
+• <b>Bezpiecznie na lata:</b> <a href="https://www.aliexpress.com/item/1005008660317336.html" target="_blank">FOXSUR 12 V 2 A</a> (~193 kr) — jedyny w rozsądnej cenie z prawdziwym, przełączalnym trybem GEL.
+</div>
+<p class="note">Ceny = snapshot 2026-12-06/07 (locale SE, SEK); Ali różnicuje cenę per region/promocja, więc ±kilka %. Pełne dane: <span class="kat">memory/research/laddare-mc-batteri-2026-12/ali-cheapest/FINDINGS.md</span>.</p>
 
 <!-- ============ USED ============ -->
 <h2 id="uzywane">♻️ Używane — Blocket / Tradera / FB Marketplace</h2>

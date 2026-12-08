@@ -2,49 +2,64 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Julren 3D — podgląd obrotowy</title>
 <style>
   :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #0e0f13; color: #e8e8ef;
     font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header { padding: 12px 18px 8px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-  h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
-  .controls { display: flex; gap: 8px; }
-  .controls button { background: #171922; color: #c9d0dd; border: 1px solid #2a2d38; border-radius: 999px;
-    padding: 6px 14px; font-size: 13px; cursor: pointer; }
-  .controls button.on { background: #22304a; border-color: #3f5c8f; color: #fff; }
-  .meta { color: #98a0ae; font-size: 12.5px; }
+  #app { display: flex; flex-direction: column; height: 100dvh; }
+  header { flex: 0 0 auto; padding: 10px 14px 8px; display: grid; gap: 8px;
+    padding-top: calc(10px + env(safe-area-inset-top)); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
+  .meta { color: #98a0ae; font-size: 12px; }
   .meta a { color: #7fb6ff; text-decoration: none; }
-  #wrap { position: fixed; inset: 52px 0 0 0; }
-  model-viewer { width: 100%; height: 100%; background: radial-gradient(120% 90% at 50% 15%, #1b1e27 0%, #0d0e12 70%); }
-  .hint { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); color: #778094; font-size: 12px;
-    background: #12141a99; border: 1px solid #232633; padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(6px); }
+  .controls { display: flex; gap: 8px; }
+  .controls button { flex: 1 1 auto; background: #171922; color: #c9d0dd; border: 1px solid #2a2d38;
+    border-radius: 999px; padding: 8px 12px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .controls button.on { background: #22304a; border-color: #3f5c8f; color: #fff; }
+  main { position: relative; flex: 1 1 auto; min-height: 0; }
+  model-viewer { width: 100%; height: 100%; display: block;
+    background: radial-gradient(120% 90% at 50% 15%, #1b1e27 0%, #0d0e12 70%); }
+  .hint { position: absolute; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); color: #8a92a6; font-size: 11.5px; text-align: center; white-space: nowrap;
+    background: #12141acc; border: 1px solid #232633; padding: 5px 12px; border-radius: 999px; backdrop-filter: blur(6px); }
+  @media (max-width: 420px) {
+    .meta { display: none; }
+    h1 { font-size: 14.5px; }
+    .controls button { padding: 9px 10px; font-size: 12.5px; }
+  }
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
 </head>
 <body>
-<header>
-  <h1>Julren — model obrotowy</h1>
-  <div class="controls">
-    <button id="btn-deer" class="on">Renifer (Hunyuan 3D)</button>
-    <button id="btn-skelf">Szkielet do druku</button>
-  </div>
-  <div class="meta">przeciągnij = obrót · scroll = zoom · <a href="./">galeria</a></div>
-</header>
-<div id="wrap">
-  <model-viewer id="mv" src="reindeer_hunyuan.glb"
-                alt="Renifer 3D"
-                camera-controls auto-rotate auto-rotate-delay="600" rotation-per-second="16deg"
-                interaction-prompt="none"
-                shadow-intensity="0.6" shadow-softness="0.85"
-                exposure="1.02" environment-image="neutral"
-                min-camera-orbit="auto auto 0.5m" max-camera-orbit="auto auto 9m"
-                camera-orbit="25deg 80deg auto" field-of-view="26deg"
-                touch-action="pan-y">
-  </model-viewer>
+<div id="app">
+  <header>
+    <div class="row">
+      <h1>Julren — model obrotowy</h1>
+      <div class="meta"><a href="./">galeria</a></div>
+    </div>
+    <div class="controls">
+      <button id="btn-deer" class="on">Renifer (Hunyuan)</button>
+      <button id="btn-skelf">Szkielet do druku</button>
+    </div>
+  </header>
+  <main>
+    <model-viewer id="mv" src="reindeer_hunyuan.glb"
+                  alt="Renifer 3D"
+                  camera-controls auto-rotate auto-rotate-delay="900" rotation-per-second="14deg"
+                  interaction-prompt="none"
+                  shadow-intensity="0.6" shadow-softness="0.85"
+                  exposure="1.02" environment-image="neutral"
+                  min-camera-orbit="auto auto 0.5m" max-camera-orbit="auto auto 9m"
+                  camera-orbit="25deg 80deg auto" field-of-view="26deg"
+                  touch-action="pan-y">
+    </model-viewer>
+    <div class="hint" id="hint">obróć palcem · pinch = zoom</div>
+  </main>
 </div>
-<div class="hint" id="hint">obróć model myszką / palcem</div>
 <script>
   const mv = document.getElementById('mv');
   const b1 = document.getElementById('btn-deer');
@@ -55,12 +70,12 @@
       mv.setAttribute('src', 'reindeer_hunyuan.glb');
       mv.setAttribute('alt', 'Renifer 3D wygenerowany Hunyuan3D');
       b1.classList.add('on'); b2.classList.remove('on');
-      hint.textContent = 'Hunyuan3D 2 mini-turbo · obraz → siatka 3D · 222k trójkątów · 1,6 m';
+      hint.textContent = 'Hunyuan3D mini-turbo · obraz → siatka 3D · 222k tri · 1,6 m';
     } else {
       mv.setAttribute('src', 'skeleton.glb');
       mv.setAttribute('alt', 'Szkielet renifera 1600 mm do druku');
       b2.classList.add('on'); b1.classList.remove('on');
-      hint.textContent = 'szkielet do druku: 278 prętów PETG + 171 tulei · Ø8 / Ø6';
+      hint.textContent = 'szkielet: 278 prętów PETG + 171 tulei · Ø8 / Ø6';
     }
   }
   b1.onclick = () => set('deer');

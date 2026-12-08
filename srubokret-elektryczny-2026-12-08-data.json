@@ -1,0 +1,697 @@
+{
+  "products": [
+    {
+      "pid": "1005012594188683",
+      "name": "HT422 — deklarowane 5 N·m, 3–4 poziomy; najlepszy zakup",
+      "url": "https://www.aliexpress.com/item/1005012594188683.html",
+      "price": 354.33,
+      "image": "img/srubokret-1208/1005012594188683.webp",
+      "label": "#1 NAJLEPSZA CENA/PEWNOŚĆ",
+      "tone": "good",
+      "verdict": "REKOMENDOWANY — do ~390 SEK z dostawą",
+      "reason": "Najtańszy listing z wystarczająco mocnymi dowodami: 1000+ sprzedaży, 52 pobrane recenzje, zero ocen 1–2★ i powtarzalne opinie o sile oraz poziomach mocy. To klon, nie oryginalna Makita; 5 N·m jest deklaracją, nie pomiarem. Jeśli suma przekroczy ~390 SEK, porównaj z rankingiem #2.",
+      "category": "recommended",
+      "variant": "Cena karty; zestaw/wariant do sprawdzenia · darmowa wysyłka >100 SEK wg tagu",
+      "tags": [
+        "5 N·m — deklaracja",
+        "3–4 poziomy mocy — opinie",
+        "1300 mAh",
+        "USB-C",
+        "1/4″"
+      ],
+      "rating": 4.9,
+      "reviews": "52 pobrane · 229 ocen w histogramie",
+      "sold": "1000+ sprzedanych",
+      "soldNum": 1000,
+      "shipping": "Tag karty: darmowa wysyłka powyżej 100 SEK; termin n/p",
+      "torque": "5 N·m — deklaracja sprzedawcy; brak pomiaru",
+      "clutch": "3–4 poziomy mocy według opinii; mechaniczne sprzęgło momentu niepotwierdzone",
+      "evidence": [
+        "US: „four settings for power, type C cable, sturdy”; inna opinia UA mówi o 3 pozycjach.",
+        "AU: „very well made and very powerful”; BR: „muito torque”.",
+        "Histogram: 207×5★, 18×4★, 4×3★, zero 1–2★.",
+        "HT422 występuje jako Makita/DEWALT/generic — logo nie dowodzi producenta; używaj niskiego poziomu i dokończ ręcznie."
+      ],
+      "evidenceLevel": "Średnio-wysoki: dobra próbka + powtarzalne opinie o sile i regulacji",
+      "recommended": true,
+      "budget": true,
+      "brand": false,
+      "risk": false,
+      "reject": false,
+      "rank": 1
+    },
+    {
+      "pid": "1005012262922822",
+      "name": "HT422 — 5 N·m (deklaracja), 3–4 poziomy; 7K+ sprzedaży",
+      "url": "https://www.aliexpress.com/item/1005012262922822.html",
+      "price": 392.38,
+      "image": "img/srubokret-1208/1005012262922822.webp",
+      "label": "#2 NAJWIĘCEJ DOWODÓW",
+      "tone": "good",
+      "verdict": "FALLBACK — większa baza dowodów",
+      "reason": "Ten sam typ HT422 co ranking #1, ale z 7K+ sprzedaży, 920 ocenami w histogramie i 120 recenzjami przeczytanymi w R2. Wybierz, jeśli tańszy listing po wysyłce zbliży się do ~390 SEK albo ten wypadnie korzystniej przy kasie.",
+      "category": "recommended",
+      "variant": "392,38 SEK z karty; najtańszy SKU i wysyłka do SE niepotwierdzone",
+      "tags": [
+        "5 N·m — deklaracja",
+        "3–4 poziomy mocy — opinie",
+        "1300 mAh",
+        "1/4″",
+        "7K+ sprzedaży"
+      ],
+      "rating": 4.9,
+      "reviews": "120 przeczytanych · totalNum 222 / 920 ocen",
+      "sold": "7K+ sprzedanych",
+      "soldNum": 7000,
+      "shipping": "Cena karty SEK; koszt i termin do SE niepotwierdzone",
+      "torque": "5 N·m — deklaracja; użytkownicy potwierdzają „duży moment”, bez N·m z pomiaru",
+      "clutch": "3–4 poziomy mocy według opinii; mechaniczne sprzęgło momentu niepotwierdzone",
+      "evidence": [
+        "US/GB/DE/BR/JP/FR: dobre lub mocne dokręcanie i regulacja poziomów mocy.",
+        "Histogram: 812×5★, 90×4★, 18×3★, zero 1–2★.",
+        "Opinie różnią się co do liczby poziomów; nie jest to skalibrowane sprzęgło.",
+        "Negatywy: brak wskaźnika baterii i łatwy do przypadkowego wciśnięcia przycisk; logo DEWALT nie potwierdza producenta."
+      ],
+      "evidenceLevel": "Średnio-wysoki: największa baza opinii wśród tanich modeli",
+      "recommended": true,
+      "budget": false,
+      "brand": false,
+      "risk": false,
+      "reject": false,
+      "rank": 2
+    },
+    {
+      "pid": "3256812248020507",
+      "name": "Deli — deklarowane 5 N·m; najtańszy obiecujący",
+      "url": "https://www.aliexpress.com/item/3256812248020507.html",
+      "price": 245,
+      "image": "img/srubokret-1208/3256812248020507.webp",
+      "label": "#3 NAJTAŃSZY OBIECUJĄCY",
+      "tone": "warn",
+      "verdict": "WARUNKOWO — mniejsza pewność",
+      "reason": "Najniższa cena wśród wiarygodnych kandydatów i marka Deli, ale tylko 20 pobranych recenzji / 80 ocen w histogramie. „5 N·m” i 3 poziomy są obiecujące, lecz nie dają takiej pewności jak większa baza HT422. Wybierz dla oszczędności, nie jako najpewniejszy zakup.",
+      "category": "recommended",
+      "variant": "≈245 SEK z US$23.74 · zestawy 30/40 pcs; dokładny wariant niepotwierdzony",
+      "tags": [
+        "5 N·m — deklaracja",
+        "3 poziomy obrotów — opinia",
+        "4 V",
+        "USB",
+        "Deli"
+      ],
+      "rating": 4.9,
+      "reviews": "20 pobranych · 80 ocen w histogramie",
+      "sold": "463 sprzedane",
+      "soldNum": 463,
+      "shipping": "Karta USD; koszt i termin dostawy do SE niepotwierdzone",
+      "torque": "5 N·m max — tytuł oferty; brak pomiaru",
+      "clutch": "3 poziomy prędkości obrotowej; regulacja momentu/sprzęgło niepotwierdzone",
+      "evidence": [
+        "CH: „torque is quite good”, regulacja silnika w 3 poziomach.",
+        "US: „Great tool, has good power”; zero ocen 1–2★ w histogramie.",
+        "Warianty 30/40 pcs SUHE/LIHE wyglądają na zestawy akcesoriów, nie różne silniki.",
+        "Dokładny model Deli i oficjalna specyfikacja 5 N·m niepotwierdzeni."
+      ],
+      "evidenceLevel": "Średni: marka + spójne opinie; mała próbka i nieznany model/wariant",
+      "recommended": false,
+      "budget": true,
+      "brand": true,
+      "risk": false,
+      "reject": false,
+      "rank": 3,
+      "approxPrice": true,
+      "priceSource": "Przeliczenie z karty US$23.74; to NIE jest potwierdzona cena sklepu w SEK"
+    },
+    {
+      "pid": "1005009193781794",
+      "name": "HT422 — listing z recenzją od użytkownika wydruków 3D",
+      "url": "https://www.aliexpress.com/item/1005009193781794.html",
+      "price": null,
+      "image": "img/srubokret-1208/1005009193781794.webp",
+      "label": "WARUNKOWO: JEŚLI ≤360 SEK",
+      "tone": "warn",
+      "verdict": "BARDZO DOBRE DOWODY; CENA NIEAKTUALNA",
+      "reason": "Najmocniejszy trop praktyczny: kupujący opisuje składanie wydruków 3D i ręczne dokręcanie na końcu. Nie udało się dziś pobrać ceny karty, więc stare ~320 SEK nie jest ceną aktualną.",
+      "category": "recommended",
+      "variant": "Cena dzisiejsza niedostępna; nie używaj październikowych ~320 SEK jako aktualnej",
+      "tags": [
+        "3–4 poziomy mocy — opinie",
+        "1300 mAh",
+        "USB-C",
+        "recenzja 3D-print"
+      ],
+      "rating": 4.9,
+      "reviews": "120 przeczytanych · totalNum 493 / 2282 oceny",
+      "sold": "Sprzedaż n/p w dzisiejszej karcie",
+      "soldNum": 0,
+      "shipping": "Są recenzje kupujących ze Szwecji; aktualna cena/termin n/p",
+      "torque": "Brak wiarygodnego N·m w tytule; bardzo mocne opinie o momencie",
+      "clutch": "3–4 poziomy mocy według opinii; mechaniczne sprzęgło niepotwierdzone",
+      "evidence": [
+        "AU: łatwiejsze rozkładanie i składanie wydruków 3D; końcówka ręcznie.",
+        "SK/NL: nawet najniższe ustawienie jest mocne; ryzyko zerwania małych śrub.",
+        "HR: „serious torque”; AU: wykręca każdą śrubę z łatwością.",
+        "Kup tylko po sprawdzeniu aktualnej ceny; przy >360 wybierz ranking #2."
+      ],
+      "evidenceLevel": "Wysoki jakościowo dla workflow 3D; cena i dostępność niepotwierdzone",
+      "recommended": false,
+      "budget": true,
+      "brand": false,
+      "risk": false,
+      "reject": false,
+      "rank": 4
+    },
+    {
+      "pid": "3256805839257960",
+      "name": "Worx WX240 / WX241 / WX242 — tylko wariant WX242",
+      "url": "https://www.aliexpress.com/item/3256805839257960.html",
+      "price": 423.22,
+      "image": "img/srubokret-1208/3256805839257960.webp",
+      "label": "MARKOWY, ALE PUŁAPKA WARIANTÓW",
+      "tone": "warn",
+      "verdict": "DOBRY WX242; CENA „OD” MOŻE BYĆ ZA WX240",
+      "reason": "WX242 ma z producenta 0,15–5 N·m i 7 stopni — najlepszą kontrolę w zestawieniu. Ale listing miesza modele, a cena „od” nie została potwierdzona dla WX242. Są też opinie o awariach ładowania.",
+      "category": "recommended",
+      "variant": "≈423 SEK z US$41.01 = cena „od”; NIE wiadomo, czy WX242",
+      "tags": [
+        "WX242: 5 N·m",
+        "7 stopni",
+        "2 Ah",
+        "USB-C",
+        "320 obr./min"
+      ],
+      "rating": 4.9,
+      "reviews": "120 pobranych · 1282 total / 1296 ocen",
+      "sold": "9K+ sprzedanych",
+      "soldNum": 9000,
+      "shipping": "Karta USD; koszt/termin SE i cena WX242 niepotwierdzone",
+      "torque": "WX242: 0,15–5 N·m — producent; WX240 jest innym, słabiej regulowanym wariantem",
+      "clutch": "WX242: 7 stopni; WX240: 3 poziomy",
+      "evidence": [
+        "WX242: opinie o 7 stopniach, dobrym momencie i zatrzymywaniu się przy oporze.",
+        "12×1★: głównie bateria/ładowanie, przegrzewanie i braki w dostawie.",
+        "2★ o braku hamulca i mieleniu bitu dotyczy WX240, nie WX242.",
+        "Oficjalna strona Worx potwierdza PH2 i pozostałe bity w zestawie WX242."
+      ],
+      "evidenceLevel": "Specyfikacja wysoka dla WX242; cena właściwego SKU i QC pozostają ryzykiem",
+      "recommended": false,
+      "budget": false,
+      "brand": true,
+      "risk": true,
+      "reject": false,
+      "rank": 5,
+      "approxPrice": true,
+      "priceSource": "Przeliczenie z karty US$41.01; to NIE jest potwierdzona cena sklepu w SEK"
+    },
+    {
+      "pid": "1005012262978805",
+      "name": "Worx WX242 — jednowariantowy listing, markowy fallback",
+      "url": "https://www.aliexpress.com/item/1005012262978805.html",
+      "price": 501.58,
+      "image": "img/srubokret-1208/1005012262978805.webp",
+      "label": "MARKOWY, SŁABA OSZCZĘDNOŚĆ",
+      "tone": "warn",
+      "verdict": "PEWNA SPECYFIKACJA; MAŁA OSZCZĘDNOŚĆ",
+      "reason": "Tytuł dotyczy konkretnie WX242 i karta pokazuje darmową wysyłkę. To bezpieczniejszy wybór specyfikacyjnie niż mieszany listing, ale ~97 SEK różnicy do HOTO nie rekompensuje oczekiwania i serwisu Ali.",
+      "category": "recommended",
+      "variant": "Tytuł WX242; cena karty; dokładny zestaw niepotwierdzony",
+      "tags": [
+        "5 N·m",
+        "7 stopni",
+        "2 Ah",
+        "USB-C",
+        "30 bitów"
+      ],
+      "rating": 5.0,
+      "reviews": "16 pobranych · 93 oceny w histogramie",
+      "sold": "553 sprzedane",
+      "soldNum": 553,
+      "shipping": "Tag karty: darmowa wysyłka; termin n/p",
+      "torque": "0,15–5 N·m — producent Worx",
+      "clutch": "7-stopniowa regulacja momentu",
+      "evidence": [
+        "Producent: 320 obr./min, C6.35, wskaźnik baterii, PH2 w zestawie.",
+        "Kupujący chwalą jakość; baza recenzji znacznie mniejsza niż mieszanego listingu.",
+        "501,58 SEK vs HOTO 599 SEK = tylko ~97 SEK oszczędności.",
+        "Wybierz, jeśli 7-stopniowa regulacja jest warta dopłaty ~110–150 SEK do HT422."
+      ],
+      "evidenceLevel": "Specyfikacja producenta wysoka; czy warto = nie przy każdej cenie",
+      "recommended": false,
+      "budget": false,
+      "brand": true,
+      "risk": false,
+      "reject": false,
+      "rank": 6
+    },
+    {
+      "pid": "kjell-hoto",
+      "name": "HOTO HTE0028IE 3,6 V — Kjell, punkt odniesienia",
+      "url": "https://www.kjell.com/se/produkter/el-verktyg/verktyg/batteridrivna-elverktyg/hoto-elektrisk-skruvmejsel-36-v-med-25-bitar-p47276",
+      "price": 599,
+      "image": "img/srubokret-1208/kjell-hoto.webp",
+      "label": "LOKALNY FALLBACK",
+      "tone": "good",
+      "verdict": "DZIAŁA W ZAŁOŻONEJ KLASIE; DROŻEJ",
+      "reason": "Jeśli cena Ali po wysyłce zbliży się do 450–500 SEK albo wariant okaże się niedostępny, HOTO z Kjell wraca do gry: 50+ szt. online, 56 sklepów, 25 bitów i prostszy serwis.",
+      "category": "recommended",
+      "variant": "599 SEK · darmowa wysyłka · 50+ szt.; dostawa 9–10.12 wg strony",
+      "tags": [
+        "4 N·m",
+        "3 ustawienia",
+        "1500 mAh",
+        "USB-C",
+        "25 bitów"
+      ],
+      "rating": null,
+      "reviews": "Parametry i dostępność z live Kjell 08.12",
+      "sold": "50+ online · 56 sklepów",
+      "soldNum": 50,
+      "shipping": "Darmowa; pokazana dostawa 9–10.12",
+      "torque": "4 N·m max — Kjell/HOTO",
+      "clutch": "3 ustawienia momentu",
+      "evidence": [
+        "Model HTE0028IE, 220 obr./min, C6.3, pierścieniowa LED.",
+        "Poprzednia promocja 399 SEK wygasła; dziś 599 SEK.",
+        "Nie jest to najtańsza opcja, tylko pewny lokalny benchmark.",
+        "Przy cenie Ali powyżej ~450 SEK rozważ kompromis cena vs serwis."
+      ],
+      "evidenceLevel": "Wysoki dla ceny/specyfikacji/dostępności; brak testu M3 w PETG",
+      "recommended": true,
+      "budget": false,
+      "brand": true,
+      "risk": false,
+      "reject": false,
+      "rank": 7
+    },
+    {
+      "pid": "3256807746977129",
+      "name": "Greenworks 4V 1–5 N·m — dobry zakres, słabe dowody",
+      "url": "https://www.aliexpress.com/item/3256807746977129.html",
+      "price": 291.54,
+      "image": "img/srubokret-1208/3256807746977129.webp",
+      "label": "NIE POTWIERDZONY",
+      "tone": "warn",
+      "verdict": "SPECYFIKACJA PASUJE; JAKOŚĆ NIEPEWNA",
+      "reason": "Zakres 1–5 N·m byłby idealny do świeżego gwintu, ale brakuje opinii o pracy pod obciążeniem. Jedna recenzja 1★ zgłasza niedziałającą regulację i uszkodzone pudełko.",
+      "category": "recommended",
+      "variant": "≈292 SEK z US$28.25 · 26 bitów; wariant/wysyłka n/p",
+      "tags": [
+        "1–5 N·m — deklaracja",
+        "2000 mAh",
+        "4 V",
+        "26 bitów"
+      ],
+      "rating": 5.0,
+      "reviews": "17 pobranych · 15×5★, 1×2★, 1×1★",
+      "sold": "46 sprzedanych",
+      "soldNum": 46,
+      "shipping": "Karta USD; koszt i termin SE niepotwierdzone",
+      "torque": "1–5 N·m — deklaracja; brak potwierdzenia pod obciążeniem",
+      "clutch": "Deklarowany zakres 1–5 N·m; 1★ zgłasza niedziałającą regulację obrotów, nie pomiar sprzęgła",
+      "evidence": [
+        "1★ KR: uszkodzone pudełko i niedziałająca regulacja prędkości.",
+        "Brak szczegółowych pozytywnych opinii o sile/momencie.",
+        "Amazon SD4B200 potwierdza istnienie 4V modelu, nie parametr 1–5 N·m tej oferty.",
+        "Nie wybieraj przed HT422 tylko dla ładnego zakresu w tytule."
+      ],
+      "evidenceLevel": "Nisko-średni: mało sprzedaży i opinii, negatywny sygnał regulacji",
+      "recommended": false,
+      "budget": true,
+      "brand": true,
+      "risk": true,
+      "reject": false,
+      "rank": 8,
+      "approxPrice": true,
+      "priceSource": "Przeliczenie z karty US$28.25; to NIE jest potwierdzona cena sklepu w SEK"
+    },
+    {
+      "pid": "3256808061754792",
+      "name": "Deli DL-DP04-2B2 3-speed — za mało danych o momencie",
+      "url": "https://www.aliexpress.com/item/3256808061754792.html",
+      "price": 297.11,
+      "image": "img/srubokret-1208/3256808061754792.webp",
+      "label": "MODEL ZNANY, MOMENT NIEZNANY",
+      "tone": "warn",
+      "verdict": "NIE REKOMENDUJĘ PRZED DELI 5 N·m",
+      "reason": "Kod modelu i 3 tryby są potwierdzone w opiniach, ale tytuł mówi tylko „large torque”. Nie ma N·m ani recenzji o realnej sile, więc nie ma podstaw stawiać go przed tańszym Deli 5 N·m.",
+      "category": "recommended",
+      "variant": "≈297 SEK z US$28.79 · DL-DP04-2B2; wysyłka n/p",
+      "tags": [
+        "3 tryby",
+        "2000 mAh",
+        "4 V",
+        "moment n/p"
+      ],
+      "rating": 4.9,
+      "reviews": "36 pobranych · 132 oceny w histogramie",
+      "sold": "452 sprzedane",
+      "soldNum": 452,
+      "shipping": "Karta USD; koszt i termin SE niepotwierdzone",
+      "torque": "Nie podano N·m w zebranych danych",
+      "clutch": "3 tryby; czy regulują moment czy obroty = niepotwierdzone",
+      "evidence": [
+        "SKU DL-DP04-2B2 powtarza się w recenzjach.",
+        "Pozytywy są ogólne; brak konkretnej opinii o sile pod obciążeniem.",
+        "Zero 1–2★ nie zastępuje braku danych o momencie.",
+        "Inne oficjalne Deli DP04 bywają 3 N·m — nie wolno przenosić specyfikacji między modelami."
+      ],
+      "evidenceLevel": "Nisko-średni: znany model, ale brak kluczowego parametru",
+      "recommended": false,
+      "budget": true,
+      "brand": true,
+      "risk": true,
+      "reject": false,
+      "rank": 9,
+      "approxPrice": true,
+      "priceSource": "Przeliczenie z karty US$28.79; to NIE jest potwierdzona cena sklepu w SEK"
+    },
+    {
+      "pid": "1005013592525153",
+      "name": "MIJIA Straight 4 N·m / 2000 mAh — blisko HOTO, cienkie opinie",
+      "url": "https://www.aliexpress.com/item/1005013592525153.html",
+      "price": 455.32,
+      "image": "img/srubokret-1208/1005013592525153.webp",
+      "label": "BLISKO HOTO; MAŁO DOWODÓW",
+      "tone": "warn",
+      "verdict": "PARAMETR OK; WARTOŚĆ WĄTPLIWA",
+      "reason": "Na papierze to najbliższy zamiennik HOTO i ma większą baterię. Jednak tylko 5 recenzji zostało pobranych, a ~144 SEK oszczędności nie wystarcza, by ignorować niepewność.",
+      "category": "recommended",
+      "variant": "Cena karty; Dark Grey/Screwdriver; darmowa wysyłka >100 SEK wg tagu",
+      "tags": [
+        "4 N·m — deklaracja",
+        "2000 mAh",
+        "USB-C",
+        "LED"
+      ],
+      "rating": 4.9,
+      "reviews": "5 pobranych · 27 ocen w histogramie",
+      "sold": "249 sprzedanych",
+      "soldNum": 249,
+      "shipping": "Tag: darmowa wysyłka >100 SEK; termin n/p",
+      "torque": "4 N·m — deklaracja listingu; brak potwierdzenia pod obciążeniem",
+      "clutch": "Niepotwierdzona",
+      "evidence": [
+        "Pozytywne opinie dotyczą głównie jakości wykonania i wygody.",
+        "Brak użytecznych opinii o momencie lub sprzęgle.",
+        "Tylko ~144 SEK taniej niż HOTO z Kjell.",
+        "Nie kupuj przed HT422/Deli na podstawie samego logo MIJIA."
+      ],
+      "evidenceLevel": "Nisko-średni: dobry opis, zbyt mało opinii o kluczowej funkcji",
+      "recommended": false,
+      "budget": false,
+      "brand": true,
+      "risk": true,
+      "reject": false,
+      "rank": 10
+    },
+    {
+      "pid": "1005007091448550",
+      "name": "Generic 4,2V „6 N·m” — najtańszy wysoki moment na papierze",
+      "url": "https://www.aliexpress.com/item/1005007091448550.html",
+      "price": 149.96,
+      "image": "img/srubokret-1208/1005007091448550.webp",
+      "label": "NAJTAŃSZY, ALE NIE REKOMENDOWANY",
+      "tone": "bad",
+      "verdict": "RYZYKO: NIE KUPUJ JAKO GŁÓWNEGO NARZĘDZIA",
+      "reason": "Cena jest kusząca, ale 6 N·m nie ma potwierdzenia pod obciążeniem. Są zgłoszenia uszkodzenia, braku bitów i lekkiego plastiku; kupujący piszący o 6 N·m przyznaje, że jeszcze nie sprawdził siły.",
+      "category": "recommended",
+      "variant": "Cena karty; darmowa wysyłka >100 SEK wg tagu",
+      "tags": [
+        "„6 N·m” — niepotwierdzone",
+        "1300 mAh",
+        "250 obr./min",
+        "uchwyt składany"
+      ],
+      "rating": 4.2,
+      "reviews": "25 opinii · 3×1★ + 1×3★",
+      "sold": "93 sprzedane",
+      "soldNum": 93,
+      "shipping": "Tag: darmowa wysyłka >100 SEK; termin n/p",
+      "torque": "6 N·m — niepotwierdzona deklaracja; brak opinii o pracy pod obciążeniem",
+      "clutch": "Brak potwierdzonej regulacji momentu",
+      "evidence": [
+        "CL 1★: dotarł uszkodzony; US: brak bitów w zestawie.",
+        "IT: lekki plastik, do lekkich prac.",
+        "PL: „wygląda, że ma 6 N·m”, ale siła jeszcze nie sprawdzona.",
+        "16% ocen poniżej 4★ — słaby wynik w tej grupie."
+      ],
+      "evidenceLevel": "Niski: atrakcyjny tytuł, ale dowody przeczą spokojnemu zakupowi",
+      "recommended": false,
+      "budget": true,
+      "brand": false,
+      "risk": true,
+      "reject": false,
+      "rank": 11
+    },
+    {
+      "pid": "1005007861650690",
+      "name": "Mini USB-C 3 N·m za ~112 SEK — odradzam do M3/PETG",
+      "url": "https://www.aliexpress.com/item/1005007861650690.html",
+      "price": 111.86,
+      "image": "img/srubokret-1208/1005007861650690.webp",
+      "label": "ODRADZAM DO PIERWSZEGO GWINTU",
+      "tone": "bad",
+      "verdict": "NIE NA TWOJE ZASTOSOWANIE",
+      "reason": "3 N·m jest na granicy, a opinie zgłaszają brak momentu przy dokręcaniu, wadliwe kołysanie i problem z ładowaniem C–C. To nie jest bezpieczna oszczędność.",
+      "category": "recommended",
+      "variant": "Cena karty; wariant i wysyłka niepotwierdzone",
+      "tags": [
+        "3 N·m — deklaracja",
+        "USB-C",
+        "bez regulacji",
+        "mini"
+      ],
+      "rating": 4.5,
+      "reviews": "109 pobranych",
+      "sold": "823 sprzedane",
+      "soldNum": 823,
+      "shipping": "Recenzja kupującego ze Szwecji; aktualny koszt/termin n/p",
+      "torque": "3 N·m — deklaracja; opinie „no torque” i „won’t tighten”",
+      "clutch": "Brak",
+      "evidence": [
+        "KR 2★: odkręca, ale nie dokręca; JP 3★: brak momentu.",
+        "MX 3★: kołysanie/wada fabryczna utrudnia pracę.",
+        "JP: ładowarka C–C nie działa; tylko A–C.",
+        "Niska cena nie rekompensuje ryzyka zatrzymania przy pierwszym gwincie."
+      ],
+      "evidenceLevel": "Średni: sporo opinii, w tym negatywne dotyczące dokładnie kluczowej funkcji",
+      "recommended": false,
+      "budget": true,
+      "brand": false,
+      "risk": true,
+      "reject": true,
+      "rank": 12
+    },
+    {
+      "pid": "1005005799847927",
+      "name": "62/68-w-1 precision 0,35 N·m — elektronika, nie M3 w PETG",
+      "url": "https://www.aliexpress.com/item/1005005799847927.html",
+      "price": 236.45,
+      "image": "img/srubokret-1208/1005005799847927.webp",
+      "label": "ZŁA KLASA NARZĘDZIA",
+      "tone": "bad",
+      "verdict": "ODRZUCONY DO NACINANIA M3",
+      "reason": "Wysoka sprzedaż i dużo bitów nie zmieniają fizyki: około 0,35 N·m to narzędzie do telefonów i konsol. Nie kupuj go do formowania pierwszego gwintu M3 w PETG.",
+      "category": "recommended",
+      "variant": "Cena karty; zestaw precyzyjny; nie rekomendowany do tego zadania",
+      "tags": [
+        "0,35 N·m",
+        "precision pen",
+        "62-w-1",
+        "USB-C"
+      ],
+      "rating": 4.7,
+      "reviews": "120 przeczytanych · 1611 total",
+      "sold": "9K+ sprzedanych",
+      "soldNum": 9000,
+      "shipping": "Karta SEK; dostawa SE niepotwierdzona",
+      "torque": "0,35 N·m — rząd wielkości za mało do tego zadania",
+      "clutch": "Nie istotne przy tej klasie momentu",
+      "evidence": [
+        "US: za słaby do większych śrub.",
+        "Pozytywy dotyczą telefonów, konsol i elektroniki — innego zadania.",
+        "9K+ sprzedaży pokazuje popularność, nie zdolność nacinania gwintu.",
+        "Zostaw do drobnej elektroniki, nie jako zamiennik HOTO 4 N·m."
+      ],
+      "evidenceLevel": "Wysoki dla odrzucenia: jasna klasa momentu i zgodne opinie",
+      "recommended": false,
+      "budget": false,
+      "brand": false,
+      "risk": false,
+      "reject": true,
+      "rank": 13
+    }
+  ],
+  "meta": {
+    "tldr": [
+      "<b>Mój wybór:</b> HT422 (PID 1005012594188683) za <b>354,33 SEK</b> z dzisiejszej karty. 1000+ sprzedaży, zero ocen 1–2★ i powtarzalne opinie o sile oraz 3–4 poziomach mocy. To najlepszy kompromis cena/pewność; nadal jest to klon, nie Makita.",
+      "<b>Fallback z większą bazą dowodów:</b> HT422 (PID 1005012262922822) za <b>392,38 SEK</b> — 7K+ sprzedaży i 920 ocen w histogramie. Wybierz go, jeśli tańszy listing po dostawie zbliży się do ~390 SEK.",
+      "<b>Najtańszy obiecujący:</b> Deli 5 N·m (PID 3256812248020507) za około <b>245 SEK</b>, ale z mniejszą bazą dowodów. To kompromis na pewności, nie równorzędny zwycięzca.",
+      "<b>Zasada zakupu:</b> sprawdź, że w cenie jest wkrętak HT422 + właściwy zestaw/bit, i porównaj sumę z wysyłką. Ranking #1: maksymalnie około <b>390 SEK z dostawą</b>; ranking #2: do ~420 SEK. Powyżej ~450 SEK za klona rozważ HOTO za 599 SEK z lokalnym serwisem.",
+      "<b>Czego nie kupować:</b> generic „6 N·m” za 150 SEK, mini 3 N·m za 112 SEK ani precyzyjnych zestawów 62/68-w-1. Duża liczba bitów nie zastępuje momentu pod obciążeniem."
+    ],
+    "stats": [
+      [
+        "833",
+        "unikalne oferty po deduplikacji"
+      ],
+      [
+        "13",
+        "wyszukiwań EN / SV / PL"
+      ],
+      [
+        "1172+",
+        "recenzji w surowych danych, 24 listingi"
+      ],
+      [
+        "13",
+        "produktów w raporcie końcowym"
+      ]
+    ]
+  },
+  "coverage": [
+    [
+      "AliExpress — szerokie R1",
+      "✅ COVERED",
+      "skrypty/API → Bright Data country=se",
+      "7 zapytań × relevance/orders; 623 wyniki / 444 PID",
+      "Część zapytań WAF; snapshot, nie pełny katalog"
+    ],
+    [
+      "AliExpress — marki i alternatywy",
+      "✅ COVERED",
+      "skrypty/API → Bright Data country=se",
+      "6 zapytań × relevance/orders; 504 wyniki / 473 PID",
+      "833 unikalne PID po połączeniu z R1"
+    ],
+    [
+      "AliExpress — ceny finalistów",
+      "⚠️ CZĘŚCIOWO",
+      "karty wyszukiwania + PDP HTTP + Bright Data",
+      "13 aktualnych cen kart lub przybliżeń USD→SEK",
+      "Nie potwierdzono wybranego SKU ani sumy z wysyłką; nie używam starych cen"
+    ],
+    [
+      "AliExpress — recenzje R1/R2",
+      "✅ COVERED",
+      "API wielostronicowe + wymuszone filtry 1–4★",
+      "1172+ recenzji z 24 listingów",
+      "totalNum i histogram bywają niespójne; pokazuję oba"
+    ],
+    [
+      "AliExpress — warianty/dostawa SE w PDP",
+      "⚠️ BLOCKED, NIE UŻYTE W WERDYKCIE",
+      "Chrome → Lightpanda → Bright Data country=se",
+      "2 kolejki finalistów + 3 dodatkowe PDP przez BD",
+      "x5sec/reCAPTCHA; BD zwrócił 0 B dla 3 finalistów; brak danych zamiast zgadywania"
+    ],
+    [
+      "Vision pass top 12",
+      "✅ COVERED",
+      "lokalne zdjęcia + arkusz kontaktowy",
+      "12 listingów; klasa narzędzia i spójność zdjęć",
+      "Z wyglądu nie wnioskuję momentu ani jakości"
+    ],
+    [
+      "Kjell / HOTO / Worx / Deli",
+      "✅ COVERED",
+      "live sklep/producent + mirror gdy potrzeba",
+      "Cena Kjell, specyfikacje HOTO/Worx, rozróżnienie modeli Deli",
+      "Nie przenoszę parametrów między modelami"
+    ],
+    [
+      "Mechanika / społeczność M3–PETG",
+      "✅ COVERED",
+      "EN/DE/SV + PDF + fora",
+      "Kolver, PENCOM, Bossard, 3D Bäckerei, Hackaday, fora",
+      "Szacunek momentu, nie test na konkretnym wydruku"
+    ]
+  ],
+  "sources": [
+    {
+      "name": "Kjell — HOTO HTE0028IE",
+      "url": "https://www.kjell.com/se/produkter/el-verktyg/verktyg/batteridrivna-elverktyg/hoto-elektrisk-skruvmejsel-36-v-med-25-bitar-p47276",
+      "note": "599 SEK, 4 N·m, 3 ustawienia, stan i dostawa — live 08.12."
+    },
+    {
+      "name": "HOTO — oficjalny 3.6V kit",
+      "url": "https://hototools.com/products/3-6v-electric-screwdriver-kit",
+      "note": "4 N·m, 220 rpm, 1500 mAh, USB-C i opinie użytkowników."
+    },
+    {
+      "name": "Worx UK — WX242",
+      "url": "https://uk.worx.com/cordless-usb-mini-electric-screwdriver-4v-5nm-2-0ah-with-28pc-bit-set-case-wx242/",
+      "note": "Producent: 0,15–5 N·m, 7 stopni, 320 rpm, PH2."
+    },
+    {
+      "name": "Deli 5 N·m — finalist",
+      "url": "https://www.aliexpress.com/item/3256812248020507.html",
+      "note": "Cena karty USD i recenzje; dokładny model/wariant nieweryfikowany."
+    },
+    {
+      "name": "HT422 1000+ — finalist",
+      "url": "https://www.aliexpress.com/item/1005012594188683.html",
+      "note": "354,33 SEK, 4 ustawienia i recenzje; klon."
+    },
+    {
+      "name": "HT422 7K+ — finalist",
+      "url": "https://www.aliexpress.com/item/1005012262922822.html",
+      "note": "392,38 SEK, największa baza dowodów poniżej 400 SEK."
+    },
+    {
+      "name": "HT422 — recenzja wydruków 3D",
+      "url": "https://www.aliexpress.com/item/1005009193781794.html",
+      "note": "Workflow 3D-print i ręczne dokręcenie; cena dzisiejsza niedostępna."
+    },
+    {
+      "name": "Worx WX240/241/242 — mieszany listing",
+      "url": "https://www.aliexpress.com/item/3256805839257960.html",
+      "note": "Recenzje rozróżniają WX242/WX240; cena „od” nie jest przypisana do WX242."
+    },
+    {
+      "name": "Deli global — inny model DP04 (mirror oficjalnej strony)",
+      "url": "https://r.jina.ai/https://www.delitoolsglobal.com/products/edl-dp04-e2b1-lithium-ion-cordless-screwdriver.html",
+      "note": "Przestroga: inny DP04 ma 3 N·m; nie przenoś parametrów. Mirror, bo certyfikat strony bezpośredniej wygasł przy kontroli 08.12."
+    },
+    {
+      "name": "Poprzedni raport 18.10 / aktualizacja 28.11",
+      "url": "https://andrzej-bot-dev.github.io/andrzej-reports/srubokret-elektryczny-2026-10-18.html",
+      "note": "Kontekst historyczny; stare ceny nie są używane jako dzisiejsze."
+    },
+    {
+      "name": "Kolver — Fastening into Plastics",
+      "url": "https://kolver.com/us/blog/fastening-into-plastics/",
+      "note": "Pomiar dla #4 w nylonie: ok. 0,30 N·m przy osadzeniu i 2,30 N·m przy zerwaniu; tylko punkt odniesienia, nie test M3/PETG."
+    },
+    {
+      "name": "PENCOM — Thread Forming Screws for Plastics (PDF)",
+      "url": "https://www.pencomsf.com/site/assets/files/2312/thread_forming_screws_plastic.pdf",
+      "note": "Dobór momentu wymaga testu na materiale; zbyt wysokie obroty mogą przegrzać tworzywo."
+    },
+    {
+      "name": "3D Bäckerei — Gewinde im 3D-Druck",
+      "url": "https://3dbaeckerei.de/gewinde-3d-druck/",
+      "note": "Otwory pod gwinty w wydrukach i ostrzeżenie przed przegrzaniem PETG wysokimi obrotami."
+    },
+    {
+      "name": "Hackaday — printed screw holes",
+      "url": "https://hackaday.com/2026/05/07/how-to-avoid-failed-screw-holes-in-3d-printed-parts/",
+      "note": "Doświadczenia ze śrubami formującymi gwint i ryzykiem zerwania przy dokręcaniu."
+    },
+    {
+      "name": "HOTO — test redakcyjny The Gadgeteer",
+      "url": "https://the-gadgeteer.com/2025/03/13/hoto-tools-3-6v-cordless-screwdriver-set-review/",
+      "note": "4 N·m elektrycznie / 8 N·m ręcznie; praktyczne próby, nie test Twojego M3/PETG."
+    },
+    {
+      "name": "Bosch GO — karta katalogowa (PDF)",
+      "url": "https://docs.rs-online.com/b031/A700000013064623.pdf",
+      "note": "Przykład markowej klasy 5 N·m i 7-stopniowego sprzęgła; punkt odniesienia dla kontroli momentu."
+    },
+    {
+      "name": "Xiaomi Precision — oficjalna specyfikacja",
+      "url": "https://www.mi.com/global/product/xiaomi-electric-precision-screwdriver/specs/",
+      "note": "0,05/0,2 N·m elektrycznie i bity C4 — przykład złej klasy do tego zadania."
+    }
+  ]
+}

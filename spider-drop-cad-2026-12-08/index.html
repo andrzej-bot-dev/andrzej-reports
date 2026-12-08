@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>spider-drop — podglądy CAD (2026-12-08)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0f1117;color:#d7dce5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.6;padding:28px 18px 80px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:1.7em;font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#22d3ee,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.sub{color:#8b93a7;font-size:.95em;margin-bottom:26px}
+h2{font-size:1.15em;margin:38px 0 12px;color:#e8ecf3;border-bottom:1px solid #232838;padding-bottom:6px}
+p{margin-bottom:12px;color:#c3cad7}
+ul{margin:0 0 14px 22px;color:#c3cad7}
+li{margin-bottom:6px}
+figure{margin:18px 0 26px;background:#161a24;border:1px solid #232838;border-radius:12px;padding:12px;overflow:hidden}
+figure img{width:100%;height:auto;display:block;border-radius:6px;background:#fff}
+figcaption{font-size:.82em;color:#8b93a7;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.88em;margin:14px 0 22px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #232838}
+th{color:#9aa3b8;font-weight:600;background:#141822}
+td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+.badge{display:inline-block;background:#1a2233;border:1px solid #2c60c9;color:#7cc4ff;border-radius:999px;padding:2px 10px;font-size:.75em;margin-right:6px}
+.warn{background:#2a2013;border:1px solid #7a5c1e;color:#e8c97a;border-radius:10px;padding:12px 14px;margin:16px 0;font-size:.92em}
+code{background:#1c2230;padding:1px 6px;border-radius:5px;font-size:.88em;color:#8ce0ff}
+a{color:#6cc4ff}
+.foot{margin-top:44px;font-size:.8em;color:#6d768a}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>spider-drop — podglądy CAD</h1>
+<div class="sub">build123d 0.14 (OCCT/BRep) · Claude Code Opus 5.5 · commit <code>f88f77a</code> · 2026-12-08</div>
+
+<p><span class="badge">dwie płyty na prętach M4</span><span class="badge">klapka na wałkach SG90</span><span class="badge">PETG, bez podpór</span><span class="badge">≤ 206 mm</span></p>
+
+<p>Wszystko poniżej pochodzi z realnej geometrii (STL z modelu BRep), nie z rysunków poglądowych. Rzut boczny = przekrój w osi X, czyli dokładnie w kierunku otwierania klapki.</p>
+
+<h2>Rzut boczny — ZAMKNIĘTA vs OTWARTA (90°)</h2>
+<figure>
+<img src="img/side_view_open.png" alt="Rzut boczny zamknięta vs otwarta">
+<figcaption>Poziomo Y (0 = krawędź otworu od strony zawiasu), pionowo Z. Kolory: szary = dolna rama, niebieski = klapka, żółty = górna płyta, pomarańcz = SG90, czerwony = orczyk, zielony = szpula Ø83, fiolet = pająk (gabaryt), ciemnozielony = perfboard.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Zamknięta:</strong> klapka leży tuż pod płytą, pająk stoi na niej, szpula Ø83 wisi nad pająkiem (~10 mm luzu), komora 130 mm regulowana nakrętkami na prętach.</li>
+<li><strong>Otwarta 90°:</strong> klapka wisi pionowo <strong>148 mm w dół</strong>, całkowicie poza światłem otworu (Y &lt; 0) — nic nie zasłania, pająk wypada czysto.</li>
+<li><strong>Oś zawiasu:</strong> 8 mm za krawędzią otworu, 4 mm pod spodem klapki → przy otwieraniu klapka idzie wyłącznie w dół, nie zahacza o płytę.</li>
+</ul>
+
+<h2>Izometria + oba rzuty</h2>
+<figure>
+<img src="img/side_view.png" alt="Izometria i rzuty boczne">
+<figcaption>Panel 1: widok 3/4. Panele 2–3: rzut boczny z opisanymi wymiarami (komora, szpula, oś zawiasu).</figcaption>
+</figure>
+
+<h2>Montaż — 3/4</h2>
+<div class="grid">
+<figure><img src="img/assembly.png" alt="Montaż zamknięty, 3 rzuty"><figcaption>Montaż, klapka zamknięta: izometria / top / bok.</figcaption></figure>
+<figure><img src="img/assembly_open.png" alt="Montaż otwarty"><figcaption>Montaż, klapka otwarta 90°.</figcaption></figure>
+</div>
+
+<h2>Detal zawiasu (0° / 45° / 90°)</h2>
+<figure>
+<img src="img/detail_hinge.png" alt="Detal zawiasu">
+<figcaption>Zbliżenie prawego SG90: okno w fartuchu, orczyk, ucho klapki. Tak wygląda sprzężenie wałek → piasta orczyka → ucho.</figcaption>
+</figure>
+
+<h2>Części do druku</h2>
+<table>
+<tr><th>część</th><th>wymiary w orientacji druku [mm]</th><th>PETG</th><th>uwagi</th></tr>
+<tr><td class="mono">bottom_frame</td><td class="mono">197,0 × 182,2 × 21,0</td><td>~83 g (25%)</td><td>płyta 4 mm + fartuch 17 mm, 2 okna SG90, otwór 166 × 124,2</td></tr>
+<tr><td class="mono">flap</td><td class="mono">179,8 × 148,0 × 12,3</td><td>~51 g (100%)</td><td>3 mm skóra + żebra, 2 uszy na orczyki, kieszeń magnesu Ø6</td></tr>
+<tr><td class="mono">top_plate</td><td class="mono">197,0 × 206,2 × 9,0</td><td>~101 g (25%)</td><td>perfboard 70×50, PIR AM312 na języku, buzzer, przepust</td></tr>
+<tr><td class="mono">coupon_sg90</td><td class="mono">26 × 38 × 21</td><td>~5 g (25%)</td><td><strong>drukuj pierwsze</strong> — okno serwa + gniazdo magnesu</td></tr>
+<tr><td class="mono">rod_cap ×4</td><td class="mono">Ø11,5 × 10</td><td>~1 g (25%)</td><td>nakładki na końce prętów M4</td></tr>
+</table>
+
+<div class="grid">
+<figure><img src="img/bottom_frame.png" alt="Dolna rama"><figcaption>bottom_frame</figcaption></figure>
+<figure><img src="img/flap.png" alt="Klapka"><figcaption>flap</figcaption></figure>
+<figure><img src="img/top_plate.png" alt="Górna płyta"><figcaption>top_plate</figcaption></figure>
+<figure><img src="img/coupon_sg90.png" alt="Próbnik SG90"><figcaption>coupon_sg90</figcaption></figure>
+</div>
+
+<h2>Co weryfikuje kod (nie „na oko”)</h2>
+<ul>
+<li>Klapka obracana co 10° od 0 do 90° i sprawdzana bryłowo przeciw ramie, serwom i orczykom — zero kolizji.</li>
+<li>Przy 90° klapka wisi całkowicie poza światłem otworu (max Y ≤ 0).</li>
+<li>Uszy obejmują orczyki w obu skrajnych pozycjach; wałek serwa wchodzi w piastę na 2,7 mm.</li>
+<li>Szpula: 16,5 mm luzu do góry, 10 mm do pająka, 33,9 mm do prętów; pręty nie wchodzą w otwór ani okna.</li>
+<li>Test negatywny: klapka w górę / przesunięte serwo → kolizja wykryta, więc asercje nie są puste.</li>
+<li>Każdy STL watertight (trimesh), bbox ≤ 240 mm, PrusaSlicer tnie ramę/klapkę/próbnik bez błędów.</li>
+</ul>
+
+<div class="warn">
+<strong>Otwarte do potwierdzenia:</strong> firmware (<code>code/03_*</code>) traktuje drugie SG90 jako bolec zatrzasku — a tutaj oba serwa obracają klapkę (zamek magnetyczny); brak uchwytu szpuli/silnika (nieznany model); wymiary SG90/orczyka spoza briefu są założone — dlatego najpierw drukujemy <code>coupon_sg90</code>; realne magnesy, sposób zawieszenia i sztywność nóg pająka.
+</div>
+
+<div class="foot">Źródło: <code>~/projekty/spider-drop/cad</code> — <code>python/side_view.py</code> generuje rzuty, <code>python/build_all.py</code> pełny build. Raport wygenerowany 2026-12-08.</div>
+</div>
+</body>
+</html>

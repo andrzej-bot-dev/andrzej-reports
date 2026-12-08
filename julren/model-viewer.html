@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julren 3D — podgląd obrotowy</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #0e0f13; color: #e8e8ef;
+    font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 14px 18px 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; }
+  h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
+  .meta { color: #98a0ae; font-size: 12.5px; }
+  .meta a { color: #7fb6ff; text-decoration: none; }
+  #wrap { position: fixed; inset: 58px 0 0 0; }
+  model-viewer { width: 100%; height: 100%; background: radial-gradient(120% 90% at 50% 15%, #1b1e27 0%, #0d0e12 70%); }
+  .hint { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); color: #778094; font-size: 12px;
+    background: #12141a99; border: 1px solid #232633; padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(6px); }
+</style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Julren 1600 mm — model obrotowy</h1>
+  <div class="meta">przeciągnij = obrót · scroll = zoom · <a href="./">galeria podglądów</a></div>
+</header>
+<div id="wrap">
+  <model-viewer src="skeleton.glb"
+                alt="Szkielet renifera 1600 mm"
+                camera-controls auto-rotate auto-rotate-delay="600" rotation-per-second="18deg"
+                interaction-prompt="none"
+                shadow-intensity="0.55" shadow-softness="0.8"
+                exposure="1.05" environment-image="neutral"
+                min-camera-orbit="auto auto 0.6m" max-camera-orbit="auto auto 8m"
+                camera-orbit="35deg 78deg 3.1m" field-of-view="30deg"
+                touch-action="pan-y" disable-zoom="false">
+  </model-viewer>
+</div>
+<div class="hint">obróć model myszką / palcem</div>
+</body>
+</html>

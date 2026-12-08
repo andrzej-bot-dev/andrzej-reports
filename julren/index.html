@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julren 1600 mm — podglądy</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101014; color: #e8e8ef; font: 16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 28px 20px 8px; max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 26px; font-weight: 650; letter-spacing: -.02em; }
+  .sub { color: #9aa0ad; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 20px; max-width: 1200px; margin: 0 auto; }
+  .chips a { color: #cdd3e0; text-decoration: none; border: 1px solid #2a2d36; background: #171922; border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+  .chips a:hover { border-color: #4b5567; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding: 8px 20px 40px; max-width: 1200px; margin: 0 auto; }
+  figure { margin: 0; background: #15161c; border: 1px solid #242732; border-radius: 14px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 10px 14px 12px; font-size: 13px; color: #a8aebd; display: flex; justify-content: space-between; gap: 8px; }
+  figcaption a { color: #7fb6ff; text-decoration: none; }
+  .stats { max-width: 1200px; margin: 0 auto; padding: 0 20px 24px; color: #9aa0ad; font-size: 14px; }
+  .stats b { color: #e8e8ef; }
+  footer { max-width: 1200px; margin: 0 auto; padding: 0 20px 40px; color: #6b7180; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Julren 1600 mm — szkielet pod światełka</h1>
+  <div class="sub">Model v2 · PETG · modułowy kit do druku (Kobra S1)</div>
+</header>
+<div class="stats">
+  <b>279 prętów</b> STL · max 204 mm · <b>~2,9 kg PETG</b> · <b>~171 tulei</b> łączących · Ø8 rama / Ø6 poroże ·
+  LED 100–150 m · druk ~60–90 h · budżet ~1200–1500 SEK
+</div>
+<div class="chips">
+  <a href="#a000">0° bok</a><a href="#a045">45°</a><a href="#a090">90° przód</a><a href="#a135">135°</a>
+  <a href="#a180">180° tył</a><a href="#a225">225°</a><a href="#a270">270° drugi bok</a><a href="#a315">315°</a><a href="#aiso">izo</a>
+</div>
+<div class="grid">
+  <figure id="a000"><a href="julren_000.png"><img src="julren_000.png" loading="lazy" alt="widok z boku"></a><figcaption><span>0° — bok</span><a href="julren_000.png"> pełny rozmiar</a></figcaption></figure>
+  <figure id="a045"><a href="julren_045.png"><img src="julren_045.png" loading="lazy" alt="45 stopni"></a><figcaption><span>45°</span><a href="julren_045.png"> pełny rozmiar</a></figcaption></figure>
+  <figure id="a090"><a href="julren_090.png"><img src="julren_090.png" loading="lazy" alt="przód"></a><figcaption><span>90° — przód</span><a href="julren_090.png"> pełny rozmiar</a></figcaption></figure>
+  <figure id="a135"><a href="julren_135.png"><img src="julren_135.png" loading="lazy" alt="135 stopni"></a><figcaption><span>135°</span><a href="julren_135.png"> pełny rozmiar</a></figcaption></figure>
+  <figure id="a180"><a href="julren_180.png"><img src="julren_180.png" loading="lazy" alt="tył"></a><figcaption><span>180° — tył</span><a href="julren_180.png"> pełny rozmiar</a></figcaption></figure>
+  <figure id="a225"><a href="julren_225.png"><img src="julren_225.png" loading="lazy" alt="225 stopni"></a><figcaption><span>225°</span><a href="julren_225.png"> pełny rozmiar</a></figcaption></figure>
+  <figure id="a270"><a href="julren_270.png"><img src="julren_270.png" loading="lazy" alt="drugi bok"></a><figcaption><span>270° — drugi bok</span><a href="julren_270.png"> pełny rozmiar</a></figcaption></figure>
+  <figure id="a315"><a href="julren_315.png"><img src="julren_315.png" loading="lazy" alt="315 stopni"></a><figcaption><span>315°</span><a href="julren_315.png"> pełny rozmiar</a></figcaption></figure>
+  <figure id="aiso"><a href="iso.png"><img src="iso.png" loading="lazy" alt="izonometria"></a><figcaption><span>izometria</span><a href="iso.png"> pełny rozmiar</a></figcaption></figure>
+</div>
+<footer>Wygenerowane 2026-12-08 · geometria: ~/projekty/julren/design/v1_model.py</footer>
+</body>
+</html>

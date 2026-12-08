@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>spider-drop — model 3D (obracaj)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0f1117;color:#d7dce5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0}
+canvas{display:block}
+.panel{position:fixed;background:rgba(22,26,36,.88);border:1px solid #232838;border-radius:12px;backdrop-filter:blur(8px)}
+#title{top:14px;left:14px;padding:10px 14px;font-size:12px;color:#8b93a7;line-height:1.5}
+#title b{display:block;font-size:15px;color:#e8ecf3;letter-spacing:-.01em}
+#title span{background:linear-gradient(90deg,#22d3ee,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+#ctl{bottom:14px;left:50%;transform:translateX(-50%);padding:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 28px)}
+button{background:#1a2233;border:1px solid #2a3347;color:#c8d2e2;font-size:12px;padding:8px 12px;border-radius:8px;cursor:pointer;font-family:inherit;transition:.15s}
+button:hover{border-color:#3b6fd4;color:#fff}
+button.on{background:#1d3a6b;border-color:#2c60c9;color:#cfe4ff}
+#legend{top:14px;right:14px;padding:10px 12px;font-size:11px;line-height:1.9;color:#9aa3b8;max-width:170px}
+#legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:middle}
+#hint{bottom:70px;left:50%;transform:translateX(-50%);font-size:11px;color:#5d6678;white-space:nowrap}
+@media(max-width:700px){#legend{display:none}#hint{font-size:10px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="panel" id="title"><b>spider-drop</b><span>kliknij i przeciągnij, żeby obrócić</span><br>build123d / OCCT · widok z prawdziwej geometrii</div>
+<div class="panel" id="legend">
+<i style="background:#b8bcc2"></i>dolna rama<br>
+<i style="background:#7fc8f8"></i>klapka<br>
+<i style="background:#d9c27a"></i>górna płyta<br>
+<i style="background:#ff9f43"></i>SG90<br>
+<i style="background:#ff4d4d"></i>orczyk<br>
+<i style="background:#9ee493"></i>szpula Ø83<br>
+<i style="background:#c9a0dc"></i>pająk (gabaryt)<br>
+<i style="background:#2e8b57"></i>perfboard 70×50
+</div>
+<div class="panel" id="ctl">
+<button id="bOpen" class="on">Zamknięta</button>
+<button id="bOpen2">Otwarta 90°</button>
+<button id="bSpin" class="on">Auto-obrót</button>
+<button id="bGhost">Rama przezroczysta</button>
+<button id="bWire">Siatka</button>
+<button id="bReset">Reset</button>
+</div>
+<div class="panel" id="hint">przeciągnij = obrót · kółko / dwa palce = zoom · prawy przycisk / shift = przesuń</div>
+
+<script type="importmap">
+{"imports":{
+ "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const app=document.getElementById('app');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+app.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0f1117);
+scene.fog=new THREE.Fog(0x0f1117,700,1600);
+
+const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,1,5000);
+camera.position.set(300,220,380);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.07;
+controls.target.set(0,0,40);
+controls.minDistance=120;controls.maxDistance=1600;
+
+// światło
+scene.add(new THREE.HemisphereLight(0xdfe9ff,0x22262f,1.15));
+const d1=new THREE.DirectionalLight(0xffffff,1.5);d1.position.set(300,500,400);scene.add(d1);
+const d2=new THREE.DirectionalLight(0x99bbff,.7);d2.position.set(-400,200,-300);scene.add(d2);
+
+// podłoga-siatka
+const grid=new THREE.GridHelper(900,36,0x2a3347,0x1c2230);
+grid.position.y=-165;scene.add(grid);
+const axesMark=null;
+
+const groups={closed:null,open:null};
+let current='closed';
+const ghostable=new Set(['dolna rama','gorna plyta']);
+let ghost=false, wire=false;
+
+function prep(root){
+  root.traverse(o=>{
+    if(!o.isMesh)return;
+    o.geometry.computeVertexNormals();
+    const m=o.material;
+    m.side=THREE.DoubleSide;
+    m.metalness=0.05;m.roughness=0.62;
+    if(m.color) m.color.convertSRGBToLinear();
+    o.userData.baseOpacity=1;
+  });
+  return root;
+}
+
+const loader=new GLTFLoader();
+function load(url){return new Promise((res,rej)=>loader.load(url,res,undefined,rej));}
+
+(async()=>{
+  // wyśrodkuj w X/Y, Z zostaw (Z = góra)
+  const [g1,g2]=await Promise.all([load('closed.glb'),load('open.glb')]);
+  for(const [k,g] of [['closed',g1.scene],['open',g2.scene]]){
+    g.rotation.x=-Math.PI/2;            // Z-up (CAD) -> Y-up (three)
+    g.updateMatrixWorld(true);
+    const box=new THREE.Box3().setFromObject(g);
+    const c=box.getCenter(new THREE.Vector3());
+    g.position.set(-c.x,-c.y,-c.z);
+    if(k==='closed'){ window.__minY=box.min.y-c.y; window.__bb={x:box.max.x-box.min.x,y:box.max.y-box.min.y,z:box.max.z-box.min.z}; }
+    prep(g);
+    groups[k]=g;
+    scene.add(g);
+    g.visible=(k===current);
+  }
+  grid.position.y=(window.__minY??-165)-2;
+  // dopasuj kamerę do obu stanów (otwarta klapka schodzi niżej)
+  const union=new THREE.Box3();
+  for(const g of [groups.closed,groups.open]){ if(g) union.expandByObject(g); }
+  const ctr=union.getCenter(new THREE.Vector3());
+  const size=union.getSize(new THREE.Vector3());
+  controls.target.copy(ctr);
+  const sph=union.getBoundingSphere(new THREE.Sphere());
+  const dist=sph.radius/Math.sin((camera.fov*Math.PI/180)/2)*1.12;
+  const dir=new THREE.Vector3(0.62,0.42,0.86).normalize();
+  camera.position.copy(ctr).addScaledVector(dir,dist);
+  camera.near=Math.max(1,sph.radius/100); camera.far=dist*8; camera.updateProjectionMatrix();
+  controls.minDistance=sph.radius*0.6; controls.maxDistance=dist*3.5;
+  grid.position.y=union.min.y-4;
+  document.body.dataset.ready='1';
+})().catch(e=>{
+  document.getElementById('title').innerHTML='<b>Błąd ładowania modelu</b><br>'+e;
+});
+
+// ---------- UI
+const $=id=>document.getElementById(id);
+function syncButtons(){
+  $('bOpen').classList.toggle('on',current==='closed');
+  $('bOpen2').classList.toggle('on',current==='open');
+  $('bSpin').classList.toggle('on',autoSpin);
+  $('bGhost').classList.toggle('on',ghost);
+  $('bWire').classList.toggle('on',wire);
+}
+let autoSpin=true;
+$('bOpen').onclick=()=>{current='closed';swap();};
+$('bOpen2').onclick=()=>{current='open';swap();};
+function swap(){
+  if(!groups.closed)return;
+  groups.closed.visible=current==='closed';
+  groups.open.visible=current==='open';
+  applyGhost();syncButtons();
+}
+$('bSpin').onclick=()=>{autoSpin=!autoSpin;syncButtons();};
+$('bGhost').onclick=()=>{ghost=!ghost;applyGhost();syncButtons();};
+$('bWire').onclick=()=>{wire=!wire;applyWire();syncButtons();};
+$('bReset').onclick=()=>{
+  camera.position.set(300,220,380);controls.target.set(0,0,40);controls.update();
+};
+
+function applyGhost(){
+  for(const g of [groups.closed,groups.open]){
+    if(!g)continue;
+    g.traverse(o=>{
+      if(!o.isMesh)return;
+      const nm=(o.name||'').toLowerCase();
+      const isGhost=ghost&&(nm.includes('rama')||nm.includes('plyta')||nm.includes('płyta'));
+      o.material.transparent=isGhost||o.material.opacity<1;
+      o.material.opacity=isGhost?0.22:1;
+      o.material.depthWrite=!isGhost;
+      o.material.needsUpdate=true;
+    });
+  }
+}
+function applyWire(){
+  for(const g of [groups.closed,groups.open]){
+    if(!g)continue;
+    g.traverse(o=>{ if(o.isMesh){o.material.wireframe=wire;o.material.needsUpdate=true;} });
+  }
+}
+
+// screenshot przez ?shot=1 (do raportu)
+if(new URLSearchParams(location.search).has('shot')){
+  $('ctl').style.display='none';$('hint').style.display='none';$('legend').style.display='none';
+  autoSpin=false;
+}
+
+let t0=performance.now();
+function tick(t){
+  const dt=(t-t0)/1000;t0=t;
+  if(autoSpin&&groups[current]) groups[current].rotation.y+=dt*0.35;
+  controls.update();
+  renderer.render(scene,camera);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>

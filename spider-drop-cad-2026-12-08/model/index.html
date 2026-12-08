@@ -111,10 +111,12 @@ function load(url){return new Promise((res,rej)=>loader.load(url,res,undefined,r
   // wyśrodkuj w X/Y, Z zostaw (Z = góra)
   const [g1,g2]=await Promise.all([load('closed.glb'),load('open.glb')]);
   for(const [k,g] of [['closed',g1.scene],['open',g2.scene]]){
+    g.rotation.x=-Math.PI/2;            // Z-up (CAD) -> Y-up (three)
+    g.updateMatrixWorld(true);
     const box=new THREE.Box3().setFromObject(g);
     const c=box.getCenter(new THREE.Vector3());
     g.position.set(-c.x,-c.y,-c.z);
-    if(k==='closed') window.__minY=box.min.y-c.y;
+    if(k==='closed'){ window.__minY=box.min.y-c.y; window.__bb={x:box.max.x-box.min.x,y:box.max.y-box.min.y,z:box.max.z-box.min.z}; }
     prep(g);
     groups[k]=g;
     scene.add(g);

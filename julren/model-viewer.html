@@ -80,7 +80,11 @@
   }
   b1.onclick = () => set('deer');
   b2.onclick = () => set('skelf');
-  if (!mv.loaded) mv.setAttribute('src', 'reindeer_hunyuan.glb');
+  customElements.whenDefined('model-viewer').then(() => {
+    setTimeout(() => {
+      if (!mv.loaded) mv.src = 'reindeer_hunyuan.glb?r=' + Date.now();
+    }, 300);
+  });
 </script>
 </body>
 </html>

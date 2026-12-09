@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI + code-CAD: edytor + dowolny LLM + live 3D — deep research (2026-12-09)</title>
+<style>
+:root{--bg:#131020;--card:#1d1832;--card2:#241d3d;--ink:#ece8f7;--mut:#b9b0d4;--acc:#ff8a3d;--acc2:#b07cff;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--line:#3a3158}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#9fd0ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px 80px}
+header{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 10px}
+h2{font-size:clamp(21px,2.6vw,28px);margin:44px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{margin:26px 0 10px;font-size:19px}
+p,li{color:#ded8f2}
+.badge{display:inline-block;background:linear-gradient(135deg,#7b3fe4,#ff7a2f);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.meta{color:var(--mut);font-size:14px;margin-top:10px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(19,16,32,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);max-height:60px;overflow-x:auto;white-space:nowrap;padding:8px 12px}
+.nav a{display:inline-block;margin-right:12px;padding:4px 8px;border-radius:8px;font-size:13px;color:var(--mut)}
+.nav a:hover{background:var(--card2);color:var(--ink)}
+.tldr{background:linear-gradient(160deg,#2b1e4d,#1f1738);border:1px solid #4b3a7a;border-radius:16px;padding:20px 22px;margin:22px 0 8px}
+.tldr h2{border:0;margin:0 0 10px;padding:0;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:10px;background:#0d0b16;border:1px solid #2c2547}
+.card h3{margin:10px 0 4px;font-size:17px}
+.card .sub{color:var(--mut);font-size:12.5px;margin-bottom:8px}
+.card p{font-size:14px;margin:6px 0}
+.card .links{margin-top:auto;font-size:13px}
+.tag{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:6px;margin:2px 4px 2px 0;border:1px solid #4b3a7a;color:#d9ccff}
+.tag.g{background:#123522;border-color:#2f6b46;color:#a7f3c9}.tag.r{background:#3a1717;border-color:#7a3333;color:#fecaca}.tag.y{background:#3a2f12;border-color:#7a5e33;color:#fde68a}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{padding:9px 10px;border:1px solid var(--line);vertical-align:top;text-align:left}
+th{background:var(--card2);font-size:13px;color:#d9ccff}
+tr:nth-child(even) td{background:#191430}
+.small{font-size:13px;color:var(--mut)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.callout{border-left:4px solid var(--acc);background:#241a2c;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.blue{border-color:#6aa7ff;background:#17223a}
+.callout.green{border-color:var(--ok);background:#132a1e}
+pre{background:#0d0b16;border:1px solid #2c2547;padding:14px;border-radius:10px;overflow:auto;font-size:13px}
+code{background:#0d0b16;padding:1px 5px;border-radius:4px;font-size:.92em}
+footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+.totop{position:fixed;right:18px;bottom:18px;background:var(--acc);color:#1a0d00;padding:10px 14px;border-radius:999px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+@media(max-width:700px){.card img{height:200px}}
+</style>
+</head>
+<body>
+<div class="nav">
+<a href="#tldr">TL;DR</a><a href="#gotowiec">Czy jest gotowiec</a><a href="#matryca">Matryca</a><a href="#profile">Profile</a><a href="#komercyjne">Komercyjne</a><a href="#tech">Feasibility</a><a href="#arch">Architektura</a><a href="#plan">Plan</a><a href="#coverage">Coverage</a><a href="#zrodla">Źródła</a>
+</div>
+<div class="wrap">
+<header>
+<span class="badge">📚 Knowledge · technical</span>
+<h1>AI + code-CAD: edytor kodu + dowolny LLM + live 3D</h1>
+<div class="meta">
+Deep research · <b>2026-12-09</b> · zakres: open-source / source-available, self-host, build123d / CadQuery / OpenSCAD / FreeCAD, web + mobile · <b>26 zapytań GitHub API → 558 unikalnych repo</b>, 58 istotnych, 30 deep-dive · <b>120+ źródeł</b> w destylatach · wcześniejsze researche (build123d-vs-onshape 09.12, text-to-cad 09.09, cad-llm 10) wykorzystane jako baza
+</div>
+</header>
+
+<section id="tldr" class="tldr">
+<h2>TL;DR — co z tego wynika</h2>
+<p><b>1. Gotowiec „kod + dowolny model + live 3D" istnieje — i jest nim Amagine3D.</b> Apache-2.0, Python, web workbench na localhost, <b>build123d jako źródło prawdy</b>, edytowalny kod Python, agent loop (Codex SDK) z BYOK przez <code>LLM_BASE_URL</code>/<code>LLM_MODEL</code> (czyli można wskazać OpenRouter lub nasz gateway), STEP/STL/3MF. Ale: 5958★, 235 commitów, <b>zero releasów, 4 issues</b> — to wciąż early. Test przed forkiem, nie bet.</p>
+<p><b>2. Najbardziej dojrzałe klony funkcji:</b> BREPcode (MIT, web+desktop, in-app auto-retry po błędzie builda, BYOK Claude/Gemini/OpenRouter, ale własny DSL), Pulsai 3D (AGPL, build123d, chat + tool-calls, BYOK, alpha), chili3d (5072★, AGPL, browser-direct BYOK, ale feature-tree bez kodu), FluidCAD (MIT, kod = plik JS, agent przez MCP na Twoim Claude Code).</p>
+<p><b>3. Feasibility na Pi 5 mówi: nie code-server.</b> OCP.wasm wheel ~24.5 MB, Pyodide <b>4–8× wolniejszy</b> od natywnego OCP, ale build liczy się na telefonie/laptopie. code-server chce <b>1 GB RAM + 2 rdzenie</b> i nie ma MS Marketplace (Remote-SSH, Copilot poza zasięgiem). Wniosek: <b>WASM-first w przeglądarce + mały natywny runner jako fallback</b>, nie VS Code w chmurze na Pi.</p>
+<p><b>4. Rekomendacja:</b> osobna apka <code>cad.andrzej.party</code> (nie w chat PWA), ale nie pisać od zera — <b>3 PoC w tej kolejności</b>: BREPcode hosted (15 min) → Amagine3D localhost (1–2 h) → Pulsai self-host (2–3 h). Dopiero potem decyzja: fork Amagine3D (najbliższy ideałowi) vs YACV+nasz agent (MIT, Monaco+WASM) vs Pulsai+Monaco.</p>
+</section>
+
+<h2 id="gotowiec">1. Czy istnieje „OpenClaw dla build123d"?</h2>
+<p>Kryteria: (a) edytor kodu, (b) dowolny LLM / własny klucz, (c) live podgląd 3D, (d) self-host, (e) build123d, (f) STEP. Wynik: <b>dokładnie jeden projekt spełnia wszystkie six</b> — reszta to kombinacje 4–5 z 6.</p>
+<table>
+<tr><th>Projekt</th><th>Kod</th><th>LLM/BYOK</th><th>Live 3D</th><th>build123d</th><th>STEP</th><th>Self-host</th><th>Werdykt</th></tr>
+<tr><td><b>Amagine3D</b> (Apache-2.0)</td><td class="ok">✅ Python edytowalny</td><td class="ok">✅ BYOK base URL</td><td class="ok">✅ Three.js</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅ localhost</td><td><b>6/6 — ideał, ale early</b></td></tr>
+<tr><td><b>BREPcode</b> (MIT)</td><td class="ok">✅ (własny DSL)</td><td class="ok">✅ Claude/Gemini/OpenRouter</td><td class="ok">✅</td><td class="bad">❌ (transpile import)</td><td class="ok">✅ import/eksport</td><td class="ok">✅</td><td>5/6 — najlepszy loop UX</td></tr>
+<tr><td><b>Pulsai 3D</b> (AGPL)</td><td class="warn">⚠️ source edytowalny, brak IDE</td><td class="ok">✅ BYOK Anthropic/OpenAI/Gemini</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td><td>5/6 — build123d + chat</td></tr>
+<tr><td><b>YACV playground</b> (MIT)</td><td class="ok">✅ Monaco</td><td class="bad">❌ brak LLM</td><td class="ok">✅</td><td class="ok">✅ (WASM)</td><td class="warn">⚠️</td><td class="ok">✅ static</td><td>4/6 — silnik bez mózgu</td></tr>
+<tr><td><b>FluidCAD</b> (MIT)</td><td class="ok">✅ JS = plik</td><td class="warn">⚠️ BYOA (Claude Code/Codex)</td><td class="ok">✅</td><td class="bad">❌ OCCT-wasm</td><td class="ok">✅</td><td class="ok">✅</td><td>5/6 — kod-first, bez pickera</td></tr>
+<tr><td><b>partmode</b> (AGPL)</td><td class="bad">❌ feature-tree</td><td class="warn">⚠️ typed agents/MCP</td><td class="ok">✅</td><td class="bad">❌ replicad</td><td class="ok">✅</td><td class="ok">✅</td><td>4/6 — human+agent CAD</td></tr>
+<tr><td><b>chili3d</b> (AGPL)</td><td class="bad">❌ feature-tree</td><td class="ok">✅ browser BYOK</td><td class="ok">✅</td><td class="bad">❌ OCCT-wasm</td><td class="ok">✅</td><td class="ok">✅</td><td>4/6 — najdojrzalszy web</td></tr>
+<tr><td><b>SOMA</b> (GPL)</td><td class="ok">✅</td><td class="ok">✅ OpenAI/Anthropic + CLI agenci</td><td class="ok">✅</td><td class="bad">❌ CadQuery</td><td class="ok">✅</td><td class="warn">⚠️ desktop</td><td>5/6 — wzorzec UX</td></tr>
+</table>
+
+<div class="callout">
+<b>Wniosek:</b> nie ma <i>dojrzałego</i> 6/6. Jest jedno 6/6 wczesne (Amagine3D), jedno 5/6 z najlepszym UX pętli (BREPcode), jedno 5/6 z build123d (Pulsai). To znaczy: <b>nie budujesz od zera, wybierasz bazę do forka</b>.
+</div>
+
+<h2 id="matryca">2. Matryca — 24 projekty warte uwagi</h2>
+<table>
+<tr><th>Projekt</th><th>★</th><th>Licencja</th><th>Forma</th><th>Kod</th><th>AI</th><th>build123d</th><th>STEP</th><th>Ocena</th></tr>
+<tr><td><a href="https://github.com/amagine-ai/Amagine3D">Amagine3D</a></td><td>5958</td><td>Apache-2.0</td><td>web (localhost)</td><td class="ok">✅</td><td class="ok">✅ BYOK</td><td class="ok">✅</td><td class="ok">✅</td><td><b>top kandydat</b></td></tr>
+<tr><td><a href="https://github.com/RandoTechNerd/BREPcode">BREPcode</a></td><td>12</td><td>MIT</td><td>web + desktop</td><td class="ok">✅ DSL</td><td class="ok">✅ auto-retry</td><td class="bad">❌</td><td class="ok">✅</td><td>najlepsza pętla</td></tr>
+<tr><td><a href="https://github.com/gizmuf/voice-to-3d-print">Pulsai 3D</a></td><td>12</td><td>AGPL-3.0</td><td>web</td><td class="warn">⚠️</td><td class="ok">✅ tool-calls</td><td class="ok">✅</td><td class="ok">✅</td><td>alpha, build123d</td></tr>
+<tr><td><a href="https://github.com/yeicor-3d/yet-another-cad-viewer">YACV</a></td><td>152</td><td>MIT</td><td>web (static)</td><td class="ok">✅ Monaco</td><td class="bad">❌</td><td class="ok">✅ WASM</td><td class="warn">⚠️</td><td>silnik+edytor</td></tr>
+<tr><td><a href="https://github.com/Yeicor/OCP.wasm">OCP.wasm</a></td><td>55</td><td>MIT</td><td>WASM lib</td><td>—</td><td>—</td><td class="ok">✅</td><td class="warn">⚠️</td><td>fundament WASM</td></tr>
+<tr><td><a href="https://github.com/Fluid-CAD/FluidCAD">FluidCAD</a></td><td>812</td><td>MIT</td><td>desktop+web+Docker</td><td class="ok">✅ JS</td><td class="warn">⚠️ MCP</td><td class="bad">❌</td><td class="ok">✅</td><td>kod-first</td></tr>
+<tr><td><a href="https://github.com/Adam-CAD/CADAM">CADAM</a></td><td>5488</td><td>GPL-3.0</td><td>web</td><td class="ok">✅</td><td class="ok">✅ OpenAI/Anthropic</td><td class="bad">❌ OpenSCAD</td><td class="bad">❌</td><td>web AI, mesh/CSG</td></tr>
+<tr><td><a href="https://github.com/BOMWiki/partmode">partmode</a></td><td>437</td><td>AGPL-3.0</td><td>web</td><td class="bad">❌</td><td class="warn">⚠️ typed</td><td class="bad">❌</td><td class="ok">✅</td><td>human+agent</td></tr>
+<tr><td><a href="https://github.com/xiangechen/chili3d">chili3d</a></td><td>5072</td><td>AGPL-3.0</td><td>web</td><td class="bad">❌</td><td class="ok">✅ BYOK direct</td><td class="bad">❌</td><td class="ok">✅</td><td>najdojrzalszy web CAD</td></tr>
+<tr><td><a href="https://github.com/tangency-labs/solidcraft">SolidCraft</a></td><td>20704</td><td>MIT/Apache</td><td>desktop+web+MCP</td><td class="warn">⚠️ GUI</td><td class="warn">⚠️ MCP</td><td class="bad">❌</td><td class="ok">✅ AP242</td><td>mocny, ale nie kod</td></tr>
+<tr><td><a href="https://github.com/wrong-nebula/sculta">sculta</a></td><td>15098</td><td>GPL-3.0</td><td>headless CLI/MCP</td><td class="ok">✅ DSL</td><td class="ok">✅ agenci</td><td class="bad">❌</td><td class="ok">✅</td><td>silnik pod agenta</td></tr>
+<tr><td><a href="https://github.com/Kai-Jungsthoefel/SOMA">SOMA</a></td><td>614</td><td>GPL-3.0</td><td>desktop</td><td class="ok">✅</td><td class="ok">✅</td><td class="bad">❌ CadQuery</td><td class="ok">✅</td><td>UX do skopiowania</td></tr>
+<tr><td><a href="https://github.com/Shpigford/nurb">nurb</a></td><td>703</td><td>FSL-1.1-MIT</td><td>desktop+iOS</td><td class="warn">⚠️</td><td class="ok">✅ BYO agent</td><td class="ok">✅</td><td class="ok">✅</td><td>druk 3D, nie OSI</td></tr>
+<tr><td><a href="https://github.com/bernhard-42/build123d-studio">build123d Studio</a></td><td>26</td><td>Apache-2.0</td><td>desktop</td><td class="ok">✅ Monaco</td><td class="bad">❌</td><td class="ok">✅</td><td class="ok">✅</td><td>IDE bez AI</td></tr>
+<tr><td><a href="https://github.com/bernhard-42/vscode-ocp-cad-viewer">ocp_vscode</a></td><td>426</td><td>Apache-2.0</td><td>VS Code</td><td class="ok">✅</td><td class="bad">❌</td><td class="ok">✅</td><td class="ok">✅</td><td>pro mode</td></tr>
+<tr><td><a href="https://github.com/jdilla1277/agentcad">agentcad</a></td><td>241</td><td>Apache-2.0</td><td>CLI+MCP</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td><td>runner pod agenta</td></tr>
+<tr><td><a href="https://github.com/earthtojake/text-to-cad">text-to-cad</a></td><td>28367</td><td>MIT</td><td>lib+viewer</td><td class="ok">✅</td><td class="ok">⚠️ skill, nie loop</td><td class="ok">✅</td><td class="ok">✅</td><td><b>już masz</b></td></tr>
+<tr><td><a href="https://github.com/kaizensx/form-studio">Form Studio</a></td><td>49</td><td>AGPL-3.0</td><td>desktop</td><td class="ok">✅</td><td class="ok">✅ 183 MCP tools</td><td class="warn">⚠️</td><td class="ok">✅</td><td>agent-first desktop</td></tr>
+<tr><td><a href="https://github.com/timschmidt/synaps-cad">synaps-cad</a></td><td>385</td><td>brak SPDX</td><td>desktop+web</td><td class="ok">✅ OpenSCAD</td><td class="ok">✅</td><td class="bad">❌</td><td class="bad">❌</td><td>prototyp</td></tr>
+<tr><td><a href="https://github.com/pzfreo/build123d-mcp">build123d-mcp</a></td><td>192</td><td>brak SPDX</td><td>MCP</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td><td>walidacja+benchmark</td></tr>
+<tr><td><a href="https://github.com/Pan-Chera/Multi-Agent-CAD">Multi-Agent-CAD</a></td><td>1109</td><td>MIT</td><td>CLI/web</td><td class="ok">✅</td><td class="ok">✅ multi-agent</td><td class="ok">✅</td><td class="ok">✅</td><td>research-grade</td></tr>
+<tr><td><a href="https://github.com/jupytercad/JupyterCAD">JupyterCAD</a></td><td>234</td><td>MIT</td><td>JupyterLab</td><td class="ok">✅</td><td class="bad">❌</td><td class="bad">❌</td><td class="warn">⚠️</td><td>collab, bez AI</td></tr>
+<tr><td><a href="https://github.com/vvzvlad/hammerola">hammerola</a></td><td>?</td><td>?</td><td>hub+web</td><td class="ok">✅</td><td class="ok">✅ komentarze 3D</td><td class="bad">❌ CadQuery</td><td class="ok">✅</td><td>wzorzec review</td></tr>
+<tr><td><a href="https://github.com/KittyCAD/modeling-app">Zoo modeling-app</a></td><td>1400</td><td>MIT (klient)</td><td>desktop</td><td class="ok">✅ KCL</td><td class="bad">❌ silnik+agent w chmurze</td><td class="bad">❌</td><td class="ok">✅</td><td>nie self-host</td></tr>
+</table>
+<p class="small">★ i licencje: GitHub API / gh_results.tsv, 2026-12-09. „?" = brak potwierdzenia w README/API — nie zgadywano.</p>
+
+<h2 id="profile">3. Profile najważniejszych kandydatów</h2>
+<div class="grid">
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/amagine3d.jpg" alt="Amagine3D repo preview" loading="lazy">
+<h3>1. Amagine3D — jedyny 6/6</h3>
+<div class="sub">5958★ · Apache-2.0 · Python · web localhost:6160 · 235 commitów · 0 releasów</div>
+<p><b>Dlaczego to jest to:</b> build123d + OCP jako runtime, generowany <b>kod Python pozostaje edytowalny</b>, agent (Codex SDK) w pętli z „evidence-gated" workflow, BYOK przez <code>LLM_API_KEY</code> + <code>LLM_BASE_URL</code> + <code>LLM_MODEL</code> — czyli można podpiąć OpenRouter albo nasz gateway. Eksport STEP/STL/3MF, preview 5-view.</p>
+<p><b>Ryzyka:</b> zero releasów, 4 issues, „no automatic repair loop" (agent sam decyduje, kompilator tylko waliduje), wymaga modelu z vision do review. To bardziej framework niż produkt — ale Apache-2.0 daje forkowanie.</p>
+<div class="links"><a href="https://github.com/amagine-ai/Amagine3D">repo ↗</a> · <a href="https://amagine3d.com">amagine3d.com ↗</a></div>
+<span class="tag g">build123d</span><span class="tag g">BYOK</span><span class="tag g">STEP</span><span class="tag y">early</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/brepcode.jpg" alt="BREPcode repo preview" loading="lazy">
+<h3>2. BREPcode — najlepsza pętla AI</h3>
+<div class="sub">12★ (ale MIT, aktywny) · web + portable .exe · BrepScript DSL</div>
+<p>Edytor z rebuildem w trakcie pisania, chat <b>sam karmi model błędem builda i retryuje</b> („if the code does not build — feeds the error back and retries automatically"), BYOK Claude/Gemini/OpenRouter, darmowy WebLLM, MCP server (Claude Code/Cursor/Copilot sterują tym samym `rebuild()`), STEP importowany <b>jako kod</b>.</p>
+<p><b>Haczyk:</b> natywny język to ich JS DSL, nie build123d — build123d/CadQuery tylko transpilacja przy imporcie. Świetne do szybkiego „mam część", złe do nauki build123d.</p>
+<div class="links"><a href="https://brepcode.com">brepcode.com ↗</a> · <a href="https://github.com/RandoTechNerd/BREPcode">repo ↗</a></div>
+<span class="tag g">auto-retry</span><span class="tag g">MCP</span><span class="tag y">DSL</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/pulsai.jpg" alt="Pulsai repo preview" loading="lazy">
+<h3>3. Pulsai 3D — build123d + chat</h3>
+<div class="sub">12★ · AGPL-3.0 · Next + FastAPI · alpha · Google login (hosted)</div>
+<p>build123d/OpenCascade jako źródło prawdy; parametry, named features, rewizje, chat z <b>tool-calls</b> (bounded CAD tools), audyt kodu przed runem, BYOK przez nagłówki <code>x-pulsai-*-key</code> (Anthropic/OpenAI/Gemini), eksport STEP/STL/GLB/DXF. Self-host: uvicorn + Next.</p>
+<p><b>Brakuje:</b> edytora typu Monaco — źródło jest edytowalne, ale UI jest parametryczno-czatowe. Dodanie panelu kodu to mały kawałek.</p>
+<div class="links"><a href="https://3d.pulsai.app">demo ↗</a> · <a href="https://github.com/gizmuf/voice-to-3d-print">repo ↗</a></div>
+<span class="tag g">build123d</span><span class="tag g">tool-calls</span><span class="tag r">alpha</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/yacv.jpg" alt="YACV repo preview" loading="lazy">
+<h3>4. YACV + OCP.wasm — silnik bez mózgu</h3>
+<div class="sub">152★ + 55★ · MIT · Vue3+Vuetify · Monaco + Pyodide · static deploy</div>
+<p>Playground: <b>Monaco</b>, Pyodide worker, build123d stable/dev, live 3D, pomiary, <b>share link z kodem w URL</b>, save/load, hot reload przez <code>yacv-server</code>. Zero LLM (potwierdzone grepem po repo).</p>
+<p><b>Liczby:</b> wheel OCP ~24.5 MB, cp313, Pyodide start ~kilkanaście s, build <b>4–8× wolniejszy</b> niż natywny; testy tylko Chrome. Fork = dopisujesz panel czatu i zapis projektów.</p>
+<div class="links"><a href="https://yeicor-3d.github.io/yet-another-cad-viewer/">demo ↗</a> · <a href="https://github.com/yeicor-3d/yet-another-cad-viewer">repo ↗</a></div>
+<span class="tag g">Monaco</span><span class="tag g">WASM</span><span class="tag r">brak AI</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/fluidcad.jpg" alt="FluidCAD repo preview" loading="lazy">
+<h3>5. FluidCAD — kod = plik</h3>
+<div class="sub">812★ · MIT · desktop + web (npx) + Docker · v0.1.0 (04.12)</div>
+<p>„Change the code and the part rebuilds; change the part and the code follows." Każdy sketch/extrude z myszy zapisany jako linia JS w <code>.part.js</code>. Agent = <b>Twoje Claude Code/Codex przez MCP</b>, każda edycja jako diff do approval. STEP z part tree, assemblies, hub pakietów.</p>
+<p><b>Brakuje:</b> pickera modeli (BYOA — używa Twojego konta agenta), build123d (OCCT-wasm), PR-y nieprzyjmowane.</p>
+<div class="links"><a href="https://fluidcad.io">fluidcad.io ↗</a> · <a href="https://github.com/Fluid-CAD/FluidCAD">repo ↗</a></div>
+<span class="tag g">kod-first</span><span class="tag g">MCP</span><span class="tag y">v0.1.0</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/chili3d.jpg" alt="chili3d repo preview" loading="lazy">
+<h3>6. chili3d — najdojrzalszy web CAD z AI</h3>
+<div class="sub">5072★ · AGPL-3.0 · OCCT-wasm + Three.js · od 2022 · v0.8.0</div>
+<p>AI, parametryka i direct modeling na jednym dokumencie/undo stacku; asystent <b>woła LLM bezpośrednio z przeglądarki Twoim kluczem</b> (Anthropic/OpenAI, base URL). Eksport STEP/IGES/BREP/STL. Docker compose.</p>
+<p><b>Haczyk:</b> model to feature-tree, nie kod — dla build123d-code-first nie pasuje, ale jako „CAD z agentem" jest najbardziej dojrzały.</p>
+<div class="links"><a href="https://chili3d.com">chili3d.com ↗</a> · <a href="https://github.com/xiangechen/chili3d">repo ↗</a></div>
+<span class="tag g">BYOK</span><span class="tag g">v0.8.0</span><span class="tag r">bez kodu</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/cadam.jpg" alt="CADAM repo preview" loading="lazy">
+<h3>7. CADAM — web text-to-CAD, ale OpenSCAD</h3>
+<div class="sub">5488★ · GPL-3.0 · web · OpenAI/Anthropic po kluczu</div>
+<p>Open-source text-to-CAD web app (HN 179/215 pkt). Edytor + live preview + parametry + eksport STL/SCAD. Otwarty, znany — ale CSG, nie B-Rep: <b>brak STEP</b>, a sami zapowiadają przejście na build123d/CadQuery.</p>
+<div class="links"><a href="https://adam.new/cadam">demo ↗</a> · <a href="https://github.com/Adam-CAD/CADAM">repo ↗</a></div>
+<span class="tag y">OpenSCAD</span><span class="tag r">brak STEP</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/solidcraft.jpg" alt="SolidCraft repo preview" loading="lazy">
+<h3>8. SolidCraft — param CAD w Rust z MCP</h3>
+<div class="sub">20704★ · MIT OR Apache-2.0 · desktop + web + CLI + MCP · STEP AP242</div>
+<p>Prawdziwy parametryczny CAD (sketch, constraints, feature timeline, rebuild), działa desktop i w przeglądarce (WASM), a <b>agenci modelują przez wbudowany MCP</b>. Najlepszy „kompletny CAD dla agenta", ale nie kod-first i bez wbudowanego LLM.</p>
+<div class="links"><a href="https://solidcraft.io/app">web app ↗</a> · <a href="https://github.com/tangency-labs/solidcraft">repo ↗</a></div>
+<span class="tag g">STEP</span><span class="tag g">MCP</span><span class="tag r">GUI</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/nurb.jpg" alt="nurb preview" loading="lazy">
+<h3>9. nurb — najlepszy UX do druku (desktop)</h3>
+<div class="sub">703★ · FSL-1.1-MIT (nie OSI) · macOS/Win/Linux + iOS pilot</div>
+<p>„Tell your AI what you need printed. Watch the part take shape live." Live viewer bez skoku kamery, slidery każdego wymiaru, pomiary pod fizykę druku, 3MF, punktowanie w modelu. <b>BYO agent</b>: Claude Code/Codex/Cursor/Grok na Twojej subskrypcji. Build123d w środku.</p>
+<p><b>Haczyk:</b> desktop + telefon, licencja source-available (2 lata do MIT), nie web.</p>
+<div class="links"><a href="https://nurb.app">nurb.app ↗</a> · <a href="https://github.com/Shpigford/nurb">repo ↗</a></div>
+<span class="tag y">FSL</span><span class="tag g">druk 3D</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/soma.jpg" alt="SOMA repo preview" loading="lazy">
+<h3>10. SOMA — wzorzec UX dla naszej apki</h3>
+<div class="sub">614★ · GPL-3.0 · desktop · CadQuery · agent + CLI agenci + MCP</div>
+<p>Chat/terminal agenta, edytor, <b>git per wersja</b>, viewer przebudowujący model, klik/measurę/szkic na modelu wysyłane do agenta, parametry, sekcje, eksplodowanie, eksport STL/3MF. Godne skopiowania elementy: „Point at the part", nazwy cech, feedback z widoku.</p>
+<div class="links"><a href="https://somacad.app">somacad.app ↗</a> · <a href="https://github.com/Kai-Jungsthoefel/SOMA">repo ↗</a></div>
+<span class="tag g">git per wersja</span><span class="tag r">CadQuery</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/texttocad.jpg" alt="text-to-cad repo preview" loading="lazy">
+<h3>11. earthtojake/text-to-cad — już to masz</h3>
+<div class="sub">28367★ · MIT · cadgen CLI + viewer + skills</div>
+<p>Zestaw umiejętności CAD/CAE/CAM dla agenta + <code>cadgen</code> (build123d w środku) + viewer React/three.js — u Ciebie live na text2cad.codingwithdawid.com. <b>Brak własnego agent-loop w UI</b> — pętla żyje w agencie (OpenClaw wspierany). Idealna kopalnia części, nie produkt.</p>
+<div class="links"><a href="https://github.com/earthtojake/text-to-cad">repo ↗</a> · <a href="https://text2cad.codingwithdawid.com">twoja instancja ↗</a></div>
+<span class="tag g">build123d</span><span class="tag y">brak UI agenta</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/partmode.jpg" alt="partmode repo preview" loading="lazy">
+<h3>12. partmode — human + typed agent</h3>
+<div class="sub">437★ · AGPL-3.0 · web · OCCT-wasm + replicad + three.js</div>
+<p>Local-first param CAD w przeglądarce: constrained sketches, feature history, assemblies, drawings, exact B-rep. <b>Ludzie i agenci operują na tym samym dokumencie</b> przez typed, permissioned ops. Brak edytora kodu — to CAD-feature UI.</p>
+<div class="links"><a href="https://partmode.com/">partmode.com ↗</a> · <a href="https://github.com/BOMWiki/partmode">repo ↗</a></div>
+<span class="tag y">typed agents</span><span class="tag r">bez kodu</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/agentcad.jpg" alt="agentcad repo preview" loading="lazy">
+<h3>13. agentcad — runner pod agenta</h3>
+<div class="sub">241★ · Apache-2.0 · CLI + MCP · build123d domyślnie</div>
+<p>Agent pisze build123d, agentcad robi execute/STEP/PNG/STL/GLB, metryki, walidację, diff i preview w przeglądarce; JSON na stdout. Świetny jako warstwa wykonawcza pod nasz gateway — bez UI.</p>
+<div class="links"><a href="https://agentcad.dev">agentcad.dev ↗</a> · <a href="https://github.com/jdilla1277/agentcad">repo ↗</a></div>
+<span class="tag g">build123d</span><span class="tag g">MCP</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/sculta.jpg" alt="sculta repo preview" loading="lazy">
+<h3>14. sculta — silnik B-rep dla agentów</h3>
+<div class="sub">15098★ · GPL-3.0 · Rust · 1.2 MB · CLI/WASM/MCP · STEP AP214</div>
+<p>Headless engine (alternatywa dla headless Blendera): deklaratywny DSL, manifold CSG, zero-GPU renderer, MCP. Do pętli agentowej na serwerze — bez live UI. Copyleft.</p>
+<div class="links"><a href="https://github.com/wrong-nebula/sculta">repo ↗</a></div>
+<span class="tag g">headless</span><span class="tag r">bez UI</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/b123dstudio.jpg" alt="build123d Studio screenshot" loading="lazy">
+<h3>15. build123d Studio — IDE bez AI</h3>
+<div class="sub">26★ · Apache-2.0 · desktop (AppImage/dmg/exe)</div>
+<p>Monaco + three-cad-viewer + konsola Jupyter + variable explorer, własny pinned Python. Dokładnie „IDE dla build123d" — ale desktop i <b>zero AI</b>. Dowód, że Monaco + viewer to sprawdzony duet.</p>
+<div class="links"><a href="https://github.com/bernhard-42/build123d-studio">repo ↗</a></div>
+<span class="tag g">Monaco</span><span class="tag r">brak AI</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/vscodeocp.jpg" alt="ocp_vscode repo preview" loading="lazy">
+<h3>16. ocp_vscode — pro mode dziś</h3>
+<div class="sub">426★ · Apache-2.0 · VS Code ≥1.85 · build123d/CadQuery</div>
+<p><code>from ocp_vscode import show</code> → live viewport w VS Code. Działa z Claude Code/Continue. Wymaga MS VS Code (dla VSCodium/code-server tylko ręczny VSIX). To opcja „zero kodu" na desktopie.</p>
+<div class="links"><a href="https://github.com/bernhard-42/vscode-ocp-cad-viewer">repo ↗</a></div>
+<span class="tag g">pro mode</span><span class="tag r">desktop</span>
+</div>
+
+<div class="card">
+<img src="img/cad-workbench-2026-12/formstudio.jpg" alt="Form Studio repo preview" loading="lazy">
+<h3>17. Form Studio — agent-first desktop</h3>
+<div class="sub">49★ · AGPL-3.0 · macOS/Win/Linux · 183 MCP tools · 28 skills</div>
+<p>„Describe a part. An AI agent writes it as parametric CAD, and Form Studio builds and checks it." Najbliższe „OpenClaw for CAD" po stronie funkcji — ale desktop i AGPL, bez build123d (własny kernel/format).</p>
+<div class="links"><a href="https://kaizensx.github.io/form-studio/">tour ↗</a> · <a href="https://github.com/kaizensx/form-studio">repo ↗</a></div>
+<span class="tag g">183 MCP tools</span><span class="tag r">desktop</span>
+</div>
+
+</div>
+
+<h2 id="komercyjne">4. Krajobraz komercyjny — czego nie kupować</h2>
+<table>
+<tr><th>Produkt</th><th>Co robi</th><th>Otwarte?</th><th>Model</th><th>Output</th><th>Cena</th></tr>
+<tr><td>Zoo Design Studio</td><td>desktop CAD, wszystko jako kod KCL, agent Zookeeper</td><td class="warn">⚠️ klient MIT, <b>silnik+agent w chmurze</b></td><td>własny, nie BYOK</td><td>KCL/STEP</td><td>app free; reasoning/API metered (~$99/mo wg 3rd party)</td></tr>
+<tr><td>Adam (adam.new)</td><td>agent „AI mechanical engineer" w Twoim CAD/PLM/Slack</td><td class="bad">❌</td><td>własny</td><td>natywna geometria w CAD</td><td>Free / paid (cennik nieujawniony)</td></tr>
+<tr><td>Backflip AI</td><td>foundation model: drawing/scan/photo → parametryczny feature tree</td><td class="bad">❌</td><td>własny</td><td>parametryczny model</td><td>$20 / $50 / $380 / enterprise</td></tr>
+<tr><td>AiCADGen</td><td>text → solid + rysunek techniczny</td><td class="bad">❌</td><td>własny</td><td>STEP/STL/DXF/OBJ/PDF</td><td>$5 / $12 / $29</td></tr>
+<tr><td>Sloyd</td><td>proceduralne obiekty (gamedev/AR)</td><td class="bad">❌</td><td>własny routing</td><td>GLB/OBJ (mesh)</td><td>$15 / $50</td></tr>
+<tr><td>Meshy / Tripo / Rodin</td><td>mesh z tekstu/obrazu — figurki, nie części</td><td class="bad">❌</td><td>własny</td><td>mesh (STL/GLB)</td><td>$12–20/mo</td></tr>
+</table>
+<div class="callout blue">
+<b>Co z tego wynika:</b> komercyjne „text-to-CAD" dzieli się na (1) mesh-generatory (nie nadają się do wymiarów), (2) zamknięte silniki z własnym modelem (Zoo/Backflip/AiCADGen — brak BYOK i self-host), (3) agentów siedzących w Twoim CAD (Adam). Żaden nie daje „mój klucz OpenRouter + kod + self-host" — dlatego open source ma tu realną przewagę.
+</div>
+
+<h2 id="tech">5. Feasibility — twarde liczby</h2>
+<table>
+<tr><th>Fakt</th><th>Wartość</th><th>Źródło</th></tr>
+<tr><td>OCP.wasm wheel (wasm32) / natywny aarch64</td><td>~24.5 MB / ~61 MB</td><td>OCP.wasm releases, PyPI (09.12)</td></tr>
+<tr><td>Wersja Pythona w WASM</td><td>cp313 (Pyodide 0.28+)</td><td>OCP.wasm issue #20</td></tr>
+<tr><td>Wydajność build vs natywny</td><td><b>4–8× wolniej</b> (build123d #946)</td><td>build123d issues</td></tr>
+<tr><td>YACV frontend.zip (z Pyodide+OCP)</td><td>~600 MB (v0.12.2); small build bez Pyodide</td><td>GitHub releases</td></tr>
+<tr><td>Pyodide memory snapshot</td><td>wyłączony („breaks loading packages")</td><td>PlaygroundDialogContent.vue</td></tr>
+<tr><td>Testy OCP.wasm</td><td>„chrome-only for now"</td><td>README OCP.wasm</td></tr>
+<tr><td>code-server wymagania</td><td><b>1 GB RAM, 2 vCPU</b> (rekomendacja); realnie 2 GB</td><td>docs/requirements.md</td></tr>
+<tr><td>code-server marketplace</td><td>brak MS; Open-VSX; Remote-SSH niedostępny; VSIX ręcznie</td><td>docs/FAQ.md</td></tr>
+<tr><td>Amagine3D runtime</td><td>Node 22.19+, lokalny venv z build123d+OCP+Manifold+trimesh+lib3mf</td><td>README/package.json</td></tr>
+<tr><td>Amagine agent</td><td>Codex SDK, workspace-write, approvalPolicy never, idle 30 min</td><td>docs/cad-workflow.md</td></tr>
+</table>
+<div class="callout">
+<b>Interpretacja dla Pi 5 (8 GB, ~1.8 GB free):</b> code-server + OCP natywny = ryzyko OOM i brak kluczowych rozszerzeń → odpada jako domyślny tryb. WASM w przeglądarce <b>przenosi koszt na klienta</b> (24.5 MB download, 4–8× wolniej, ale bracket w sekundach) → to jest właściwy default. Dla dużych modeli/STEP importu — mały natywny runner z kolejką=1 i cgroup limits.
+</div>
+
+<h2 id="arch">6. Architektura — co bym zbudował</h2>
+<p>Trzy warianty z briefu, po researchu:</p>
+<table>
+<tr><th>Wariant</th><th>Plusy</th><th>Minusy</th><th>Werdykt</th></tr>
+<tr><td><b>A. Tryb 3D w chat PWA</b></td><td>jedno UI, auth/projekty/notyfikacje za darmo</td><td>puchnie bundle daily-drivera; deploy CAD zależy od chatu; mobile-first vs desktop IDE</td><td class="warn">nie jako fundament</td></tr>
+<tr><td><b>B. Osobna apka <code>cad.andrzej.party</code></b></td><td>izolacja ryzyka, duży canvas, własny deploy, ewolucja istniejącego text-to-cad</td><td>trzeba dodać auth i most do chatu</td><td class="ok"><b>TAK</b></td></tr>
+<tr><td><b>C. Gotowy tool</b></td><td>zero kodu</td><td>brak 6/6 dojrzałego; desktop lub własny DSL</td><td class="warn">jako PoC, nie produkt</td></tr>
+</table>
+<p><b>Most A↔B jest tani:</b> chat PWA dostaje „Otwórz w CAD" (deep link z konwersacji) + opcjonalny iframe; agent z czatu może sterować buildem przez narzędzie gatewaya <code>cad_build</code>. Nie duplikujesz auth — token ten sam schemat co chat.</p>
+<h3>Rekomendowany stack</h3>
+<pre>cad.andrzej.party (systemd user unit + Cloudflare tunnel)
+├─ frontend: fork YACV (Vue+Monaco) ALBO fork Amagine3D UI (React) ALBO Pulsai+Monaco
+│   ├─ WASM-first: Pyodide + OCP.wasm (24.5 MB, cache) → live 3D (three.js)
+│   └─ Monaco (YACV i build123d Studio dowodzą, że działa) — nie CodeMirror
+├─ backend: cienki Node/Express (auth token, projekty, historia, SSE)
+│   └─ runner natywny (fallback): venv build123d 0.11.1/0.14
+│       kolejka=1, systemd-run --scope MemoryMax≈1.2G, AllowedCPUs=2,3, Nice=19, timeout 90 s
+├─ LLM: TYLKO gateway OpenClaw (model picker, koszty, streaming)
+│   └─ base URL + key → Amagine (LLM_BASE_URL) / Pulsai (BYOK headers) / własny agent
+└─ artefakty: git per projekt (kod) + GLB/STEP/STL + measurements.json; retencja N=10 buildów</pre>
+<p><b>Pętla agenta:</b> intent → kod → walidacja (syntax + whitelist importów) → build → przy błędzie ostatnia ramka tracebacku wraca do modelu → max 3–5 iteracji, każda widoczna w UI; koniec na podglądzie+pomiarach, nie automatyczne „done".</p>
+
+<h2 id="plan">7. Plan — 3 PoC zamiast 3 tygodni kodu</h2>
+<table>
+<tr><th>Krok</th><th>Czas</th><th>Co sprawdzamy</th><th>Decyzja po</th></tr>
+<tr><td><b>0. BREPcode hosted</b> + Twój klucz OpenRouter</td><td>15 min</td><td>czy pętla „opis→kod→błąd→retry" i live rebuild wystarcza; czy DSL przeszkadza</td><td>jeśli tak → gotowiec, temat zamknięty</td></tr>
+<tr><td><b>1. Amagine3D localhost</b> (npm start, LLM_BASE_URL→gateway)</td><td>1–2 h</td><td>czy build123d + edytowalny Python + agent + STEP działa na realnej części (wspornik ESP32)</td><td>jeśli tak → fork Amagine3D jako cad.andrzej.party</td></tr>
+<tr><td><b>2. Pulsai self-host</b> (uvicorn+Next, BYOK)</td><td>2–3 h</td><td>jakość chat/tool-calls + rewizje; ile brakuje do IDE</td><td>jeśli lepszy niż Amagine → fork Pulsai + Monaco</td></tr>
+<tr><td><b>3. Fallback: YACV + agent</b></td><td>3–5 dni</td><td>Monaco+WASM gotowe; dopisujemy czat/projekty</td><td>gdy 0–2 nie spełnią</td></tr>
+</table>
+<div class="callout green">
+<b>Testowa część na PoC:</b> „obudowa na ESP32-S3 z otworami na USB-C, anteną i 4× M3 standoff, PETG" — sprawdza build123d, tolerancje, STEP, pomiary i czy agent sam poprawia błędy. Ta sama część w każdym PoC = porównywalność.
+</div>
+
+<h2 id="coverage">8. Coverage &amp; methodology</h2>
+<table>
+<tr><th>Źródło</th><th>Status</th><th>Szczeble / powód</th></tr>
+<tr><td>GitHub Search API (26 zapytań, 558 repo)</td><td class="ok">COVERED</td><td>API + README raw (39), gh_results.tsv</td></tr>
+<tr><td>Hacker News (Algolia API, 17 wątków)</td><td class="ok">COVERED</td><td>API + items/comments</td></tr>
+<tr><td>GitHub issues (BREPcode/Pulsai/CADAM/YACV/SOMA/nurb)</td><td class="ok">COVERED</td><td>API (rate-limit → lokalny TSV fallback)</td></tr>
+<tr><td>Strony vendorów (Zoo, Adam, Backflip, AiCADGen, Sloyd, nurb, Pulsai)</td><td class="ok">COVERED</td><td>web_fetch/curl + r.jina.ai dla CF 403</td></tr>
+<tr><td>PyPI / npm / GitHub Releases (wersje, rozmiary)</td><td class="ok">COVERED</td><td>registry APIs</td></tr>
+<tr><td>code-server docs (marketplace, RAM)</td><td class="ok">COVERED</td><td>raw docs</td></tr>
+<tr><td>Pulsai demo hosted (3d.pulsai.app)</td><td class="warn">PARTIAL</td><td>Google login — nie logowano; self-host nie odpalony w R1</td></tr>
+<tr><td>Zoo pricing</td><td class="warn">PARTIAL</td><td>tabela JS „Loading…"; kwota $99/mo tylko z 3rd party (RapidDirect)</td></tr>
+<tr><td>YouTube / blogi recenzje</td><td class="warn">PARTIAL</td><td>pośrednio przez HN/blogi; brak pełnych transkryptów</td></tr>
+<tr><td>Reddit (r/3Dprinting, r/cad, r/openscad)</td><td class="bad">FAILED</td><td>HTTP 429/403 z Pi (2 próby, RSS też throttled) — luka do domknięcia z innego IP</td></tr>
+<tr><td>Gitee / HuggingFace Spaces</td><td class="bad">FAILED</td><td>DDG HTML zwrócił puste; nie zweryfikowano chińskich/space’owych odpowiedników</td></tr>
+</table>
+<p class="small">Metoda: 6 scraperów R1 (GitHub sweep, web apps, desktop/IDE, komercja+papiery, feasibility, community) + 2 R2 deep-dive + weryfikacja własna (README/tree/registry). Każdy fakt w destylatach ma URL; destylaty w <code>memory/research/cad-workbench-2026-12/raw/</code>.</p>
+
+<h2 id="zrodla">9. Najważniejsze źródła</h2>
+<ul class="small">
+<li>Amagine3D — <a href="https://github.com/amagine-ai/Amagine3D">repo</a>, <a href="https://raw.githubusercontent.com/amagine-ai/Amagine3D/main/docs/cad-workflow.md">docs/cad-workflow</a>, <a href="https://amagine3d.com">site</a></li>
+<li>BREPcode — <a href="https://brepcode.com">site</a>, <a href="https://github.com/RandoTechNerd/BREPcode">repo</a>, <a href="https://raw.githubusercontent.com/RandoTechNerd/BREPcode/main/LLM_PROMPT.md">LLM_PROMPT</a>, <a href="https://raw.githubusercontent.com/RandoTechNerd/BREPcode/main/docs/AGENT.md">docs/AGENT</a></li>
+<li>Pulsai — <a href="https://github.com/gizmuf/voice-to-3d-print">repo</a>, <a href="https://3d.pulsai.app">demo</a></li>
+<li>YACV / OCP.wasm — <a href="https://github.com/yeicor-3d/yet-another-cad-viewer">repo</a>, <a href="https://github.com/Yeicor/OCP.wasm">repo</a>, <a href="https://yeicor-3d.github.io/yet-another-cad-viewer/">demo</a></li>
+<li>FluidCAD — <a href="https://github.com/Fluid-CAD/FluidCAD">repo</a>, <a href="https://fluidcad.io">site</a></li>
+<li>chili3d — <a href="https://github.com/xiangechen/chili3d">repo</a>, <a href="https://chili3d.com">demo</a></li>
+<li>SolidCraft — <a href="https://github.com/tangency-labs/solidcraft">repo</a>, <a href="https://solidcraft.io/app">web app</a></li>
+<li>SOMA — <a href="https://github.com/Kai-Jungsthoefel/SOMA">repo</a>, <a href="https://somacad.app">site</a></li>
+<li>nurb — <a href="https://github.com/Shpigford/nurb">repo</a>, <a href="https://nurb.app">site</a></li>
+<li>text-to-cad — <a href="https://github.com/earthtojake/text-to-cad">repo</a> (twoja instancja: <a href="https://text2cad.codingwithdawid.com">text2cad.codingwithdawid.com</a>)</li>
+<li>Zoo — <a href="https://github.com/KittyCAD/modeling-app">modeling-app (MIT klient)</a>, <a href="https://zoo.dev/design-studio">Design Studio</a>; silnik i Zookeeper w chmurze</li>
+<li>code-server — <a href="https://github.com/coder/code-server/blob/main/docs/FAQ.md">FAQ (marketplace)</a>, <a href="https://github.com/coder/code-server/blob/main/docs/requirements.md">requirements</a></li>
+<li>HN — <a href="https://news.ycombinator.com/item?id=47970497">text-to-CAD</a>, <a href="https://news.ycombinator.com/item?id=47567242">build123d</a>, <a href="https://news.ycombinator.com/item?id=48572553">Adam</a>, <a href="https://news.ycombinator.com/item?id=46826634">Vcad</a></li>
+<li>Papiery: <a href="https://arxiv.org/abs/2604.19773">Unified Controllable Text-to-CAD</a>, <a href="https://github.com/SadilKhan/Text2CAD">Text2CAD</a>, CAD Bench V3 (cadbench.ai), CADGenBench</li>
+</ul>
+
+<footer>
+<p>Raport wygenerowany 2026-12-09 (Europe/Stockholm). Metodologia: research-protocol v2 — multi-round subagents, destylaty z URL, coverage table, dark mode + miniatury. Miniatury: GitHub OpenGraph / og:image / screenshots z repo, lokalne ≤640px.</p>
+<p>Wcześniejsze researche: <code>memory/research/build123d-vs-onshape-2026-12</code>, <code>memory/research/text-to-cad-2026-09</code>, <code>memory/research/cad-llm-2026-10</code>.</p>
+<p>Ograniczenia: Reddit zablokowany (429) z Pi; Gitee/HF Spaces niezweryfikowane; Zoo pricing tylko z third-party; żadnego self-hostu Pulsai/Amagine jeszcze nie odpalono.</p>
+</footer>
+</div>
+<a class="totop" href="#">↑ top</a>
+</body>
+</html>

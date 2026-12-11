@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liggunderlag: max R-value za najniższą cenę — raport 2026-12-11</title>
+<style>
+:root{
+  --bg:#131020; --card:#1d1832; --card2:#241d3d; --ink:#ece8f7; --muted:#a49cc4;
+  --acc:#ff9d4d; --acc2:#a06bff; --ok:#4bd18a; --warn:#ffcc5c; --bad:#ff6b6b;
+  --line:#332a52;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#ffb87a}
+.wrap{width:100%;max-width:1500px;margin:0 auto;padding:0 18px 80px}
+header{padding:34px 0 10px}
+h1{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15;margin:0 0 10px}
+h2{margin:44px 0 14px;font-size:1.35rem;border-left:4px solid var(--acc);padding-left:12px}
+h3{margin:26px 0 8px;font-size:1.08rem}
+.badge{display:inline-block;background:var(--acc);color:#241505;font-weight:700;padding:3px 10px;border-radius:999px;font-size:.78rem;letter-spacing:.3px}
+.meta{color:var(--muted);font-size:.9rem;margin-top:8px}
+nav{position:sticky;top:0;z-index:50;background:rgba(19,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:18px -18px 0;padding:8px 18px;display:flex;gap:8px;overflow-x:auto;height:auto;max-height:56px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-size:.82rem;background:var(--card2);padding:6px 11px;border-radius:999px;white-space:nowrap;border:1px solid var(--line)}
+nav a:hover{border-color:var(--acc)}
+.tldr{background:linear-gradient(135deg,#2a1f4a,#3a2350);border:1px solid #4b3a78;border-radius:16px;padding:18px 20px;margin:22px 0}
+.tldr ol{margin:8px 0 0 20px;padding:0}
+.tldr li{margin:7px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:.9rem;margin:12px 0 6px}
+th,td{padding:10px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:#2a2249;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#c9c1e8}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#221b3b}
+.thumb{width:86px;height:64px;object-fit:contain;background:#0f0d19;border-radius:8px;display:block}
+.name{font-weight:600}
+.sub{color:var(--muted);font-size:.8rem}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700}
+.p-ok{background:rgba(75,209,138,.16);color:var(--ok)}
+.p-warn{background:rgba(255,204,92,.16);color:var(--warn)}
+.p-bad{background:rgba(255,107,107,.16);color:var(--bad)}
+.p-neu{background:rgba(160,107,255,.18);color:#c9b3ff}
+.rv{font-weight:800;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card img{width:100%;height:170px;object-fit:contain;background:#0f0d19;border-radius:12px}
+.card h4{margin:2px 0 0;font-size:1rem}
+.card .price{font-size:1.25rem;font-weight:800;color:var(--acc)}
+.kv{font-size:.84rem;color:var(--muted)}
+.note{background:var(--card2);border-left:3px solid var(--acc2);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.9rem}
+.warnbox{border-left-color:var(--warn)}
+.badbox{border-left-color:var(--bad)}
+.tag{font-size:.72rem;border:1px solid var(--line);padding:1px 7px;border-radius:6px;color:var(--muted);margin-right:4px;display:inline-block}
+#top{position:fixed;right:18px;bottom:18px;background:var(--acc);color:#241505;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:99}
+footer{margin-top:50px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:700px){ .thumb{width:60px;height:48px} table{font-size:.8rem} th,td{padding:8px 6px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">🛒 PRODUCT RESEARCH</span>
+  <h1>Liggunderlag: maximum R-value za najniższą cenę</h1>
+  <div class="meta">2026-12-11 · dostawa do Szwecji (Upplands Väsby) · ceny w SEK · 10 źródeł równolegle, ~3 000 przejrzanych pozycji, 45 źródeł testowych</div>
+</header>
+
+<nav>
+  <a href="#tldr">TL;DR</a>
+  <a href="#table">Ranking R/SEK</a>
+  <a href="#picks">Wybory redakcji</a>
+  <a href="#trap">Pułapka R-value</a>
+  <a href="#coverage">Coverage</a>
+  <a href="#costs">Koszty ukryte</a>
+  <a href="#method">Metodyka</a>
+</nav>
+
+<div class="tldr" id="tldr">
+<h2 style="border:none;padding:0;margin:0 0 6px">TL;DR — co kupić</h2>
+<ol>
+  <li><b>Najlepszy stosunek ciepła do ceny (nowy, z dostawą SE):</b> <b>Grand Canyon Hattan 5.0</b> — R4.5, <b>341–370 kr</b> na amazon.se, samopompujący z rdzeniem piankowym, 1,4 kg. Najbezpieczniejszy zakup w tym zestawieniu → <a href="#picks">szczegóły</a></li>
+  <li><b>Najwięcej R za najmniej pieniędzy (deklaracja producenta):</b> <b>Alpinus Aarhus 188×66×9</b> — R4.7 za <b>299 kr</b> (CDON). 9 cm, 4-sezonowy, ale tylko 1 sprzedawca i zero recenzji.</li>
+  <li><b>Jeśli ma być naprawdę ciepło i lekko:</b> <b>Stormberg Jokkmokk R6.6</b> — 1499 kr (XXL), 775 g, 4.9★. Jedyny sensowny „jeden materac na wszystko”.</li>
+  <li><b>Najlepsza okazja na rynku wtórnym:</b> <b>Rab Stratosphere 5.5, 353 kr</b> (Tradera, „oanvänt”) — o ile licytacja jeszcze żyje.</li>
+  <li><b>Budżetowy hack:</b> <b>Revolution Sleepingmat 14 mm, 99,90 kr</b> (Stadium) jako warstwa pod Twój obecny materac LT-04 → R rośnie o ~1.5–2 pkt, razem z Twoim ~R1 daje R≈3.</li>
+</ol>
+<p style="margin:12px 0 0;color:var(--muted);font-size:.88rem">⚠️ Zasada nadrzędna: 79% mat o grubości ≥10 cm i 73% mat z R≥7 <b>śpi zimniej, niż deklaruje producent</b>. Dlatego w rankingu liczy się nie tylko cyferka, ale i to, kto ją potwierdził (ASTM/SGS vs. tytuł aukcji).</p>
+</div>
+
+<h2 id="table">Ranking — R-value na 1000 kr</h2>
+<p class="sub">Nowe, z dostawą do SE (używane oznaczone). R/1000 kr = deklarowane R ÷ cena × 1000. Klik w zdjęcie/nazwę → źródło.</p>
+
+<table>
+<thead><tr>
+<th>Zdjęcie</th><th>Produkt</th><th>R (deklar.)</th><th>Cena</th><th>R / 1000 kr</th><th>Typ / waga</th><th>Gdzie</th><th>Realność R</th>
+</tr></thead>
+<tbody>
+<tr>
+  <td><a href="https://www.stadium.se/product/909763101" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/revolution.jpg" alt="Revolution Sleepingmat" loading="lazy"></a></td>
+  <td><a class="name" href="https://www.stadium.se/product/909763101" target="_blank">Revolution Sleepingmat 14 mm</a><div class="sub">pianka CCF, 99,90 kr przecena</div></td>
+  <td class="rv">~2.1</td><td>99,90 kr</td><td><b>21,0</b></td>
+  <td>pianka / ~200 g</td><td>Stadium</td>
+  <td><span class="pill p-warn">szacunek</span></td>
+</tr>
+<tr>
+  <td><a href="https://www.amazon.de/dp/B0GGRPLNBZ" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/warmtuyo.jpg" alt="WARMTUYO R8.5" loading="lazy"></a></td>
+  <td><a class="name" href="https://www.amazon.de/dp/B0GGRPLNBZ" target="_blank">WARMTUYO R8.5 6 cm</a><div class="sub">amazon.de, +wysyłka do SE</div></td>
+  <td class="rv">8.5</td><td>535 kr</td><td><b>15,9</b></td>
+  <td>pianka-IXPE / 1.6 kg</td><td>Amazon.de</td>
+  <td><span class="pill p-bad">brak certyfikatu</span></td>
+</tr>
+<tr>
+  <td><a href="https://www.tradera.com/item/340243/765643344/rab-stratosphere-5-5-long-wide-oanvant-liggunderlag" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/rab.jpg" alt="Rab Stratosphere 5.5" loading="lazy"></a></td>
+  <td><a class="name" href="https://www.tradera.com/item/340243/765643344/rab-stratosphere-5-5-long-wide-oanvant-liggunderlag" target="_blank">Rab Stratosphere 5.5 LW <span class="tag">używany</span></a><div class="sub">Tradera, „oanvänt”</div></td>
+  <td class="rv">5.5</td><td>353 kr</td><td><b>15,6</b></td>
+  <td>dmuchany / 570 g</td><td>Tradera</td>
+  <td><span class="pill p-ok">producent, znany model</span></td>
+</tr>
+<tr>
+  <td><a href="https://cdon.se/produkt/alpinus-aarhus-madrass-gron-zj11830-f09b0557cac35a1b/" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/alpinus.jpg" alt="Alpinus Aarhus" loading="lazy"></a></td>
+  <td><a class="name" href="https://cdon.se/produkt/alpinus-aarhus-madrass-gron-zj11830-f09b0557cac35a1b/" target="_blank">Alpinus Aarhus 188×66×9</a><div class="sub">4-sezonowy, CDON</div></td>
+  <td class="rv">4.7</td><td>299 kr</td><td><b>15,7</b></td>
+  <td>dmuchany / ~1.3 kg</td><td>CDON</td>
+  <td><span class="pill p-warn">deklaracja producenta</span></td>
+</tr>
+<tr>
+  <td><a href="https://www.amazon.se/-/en/Grand-Canyon-Hattan-5-0L-Self-inflating/dp/B084RDWNM5/" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/hattan.jpg" alt="Grand Canyon Hattan 5.0" loading="lazy"></a></td>
+  <td><a class="name" href="https://www.amazon.se/-/en/Grand-Canyon-Hattan-5-0L-Self-inflating/dp/B084RDWNM5/" target="_blank">Grand Canyon Hattan 5.0 M (185 cm)</a><div class="sub">samopompujący, 5 cm</div></td>
+  <td class="rv">4.5</td><td>341–370 kr</td><td><b>13,2</b></td>
+  <td>samopomp. / 1.35 kg</td><td>Amazon.se</td>
+  <td><span class="pill p-ok">rdzeń piankowy</span></td>
+</tr>
+<tr>
+  <td><a href="https://www.aliexpress.com/item/1005009635582802.html" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/widesea.jpg" alt="Widesea R8" loading="lazy"></a></td>
+  <td><a class="name" href="https://www.aliexpress.com/item/1005009635582802.html" target="_blank">Widesea R8 samopompujący</a><div class="sub">166 sprzedanych, 4.8★</div></td>
+  <td class="rv">8.0</td><td>691 kr</td><td><b>11,6</b></td>
+  <td>samopomp. / 722 g</td><td>AliExpress (IOSS)</td>
+  <td><span class="pill p-bad">brak certyfikatu</span></td>
+</tr>
+<tr>
+  <td><a href="https://www.outnorth.com/se/varumarken/arctic-tern/arctic-tern-airmat-foam-incl-pillow-r4-single-amber-glow-P528-0621" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/arctictern.jpg" alt="Arctic Tern R4" loading="lazy"></a></td>
+  <td><a class="name" href="https://www.outnorth.com/se/varumarken/arctic-tern/arctic-tern-airmat-foam-incl-pillow-r4-single-amber-glow-P528-0621" target="_blank">Arctic Tern Airmat Foam R4</a><div class="sub">z poduszką, in stock</div></td>
+  <td class="rv">4.0</td><td>454 kr</td><td><b>8,8</b></td>
+  <td>hybryda pianka+pow. / ~1.9 kg</td><td>Outnorth</td>
+  <td><span class="pill p-ok">producent</span></td>
+</tr>
+<tr>
+  <td><a href="https://www.outnorth.com/se/varumarken/sydvang/sydvang-skaring-insulated-airmat-r8-haute-red-P636-0780" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/skaring.jpg" alt="Sydvang Skäring R8" loading="lazy"></a></td>
+  <td><a class="name" href="https://www.outnorth.com/se/varumarken/sydvang/sydvang-skaring-insulated-airmat-r8-haute-red-P636-0780" target="_blank">Sydvang Skäring Insulated R8</a><div class="sub">marka własna Outnorth</div></td>
+  <td class="rv">8.0</td><td>1019 kr</td><td><b>7,9</b></td>
+  <td>dmuchany / ~700 g</td><td>Outnorth</td>
+  <td><span class="pill p-warn">deklaracja</span></td>
+</tr>
+<tr>
+  <td><a href="https://www.aliexpress.com/item/1005007369882010.html" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/naturehike.jpg" alt="Naturehike R5.8" loading="lazy"></a></td>
+  <td><a class="name" href="https://www.aliexpress.com/item/1005007369882010.html" target="_blank">Naturehike R5.8 (wariant)</a><div class="sub">testowany w terenie: do −1.7 °C</div></td>
+  <td class="rv">5.8</td><td>~790–850 kr</td><td><b>7,3</b></td>
+  <td>dmuchany / 594 g</td><td>AliExpress / Amazon.se</td>
+  <td><span class="pill p-warn">realnie ~R4–5</span></td>
+</tr>
+<tr>
+  <td><a href="https://www.amazon.de/dp/B0CQRVSPFV" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/basecamp.jpg" alt="Therm-a-Rest BaseCamp" loading="lazy"></a></td>
+  <td><a class="name" href="https://www.amazon.de/dp/B0CQRVSPFV" target="_blank">Therm-a-Rest BaseCamp L <span class="tag">używany</span></a><div class="sub">Blocket/Tradera ~750 kr</div></td>
+  <td class="rv">5–6</td><td>~750 kr</td><td><b>~7,3</b></td>
+  <td>samopomp. / 1.8 kg</td><td>Rynek wtórny</td>
+  <td><span class="pill p-ok">marka z ASTM</span></td>
+</tr>
+<tr>
+  <td><a href="https://www.xxl.se/stormberg-jokkmokk-inflatable-sleeping-mat-lw-r6-6-uppblasbart-liggunderlag-bla/p/1262084_1_Style" target="_blank"><img class="thumb" src="img/sleeping-pad-2026-12/jokkmokk.jpg" alt="Stormberg Jokkmokk R6.6" loading="lazy"></a></td>
+  <td><a class="name" href="https://www.xxl.se/stormberg-jokkmokk-inflatable-sleeping-mat-lw-r6-6-uppblasbart-liggunderlag-bla/p/1262084_1_Style" target="_blank">Stormberg Jokkmokk LW R6.6</a><div class="sub">10 cm, 4.9★, in stock</div></td>
+  <td class="rv">6.6</td><td>1499 kr</td><td><b>4,4</b></td>
+  <td>dmuchany / 775 g</td><td>XXL.se</td>
+  <td><span class="pill p-warn">deklaracja</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="note warnbox"><b>Dlaczego „R deklarowane” a nie jedno R:</b> producenci chińscy i marki własne podają R bez testu (ASTM F3340-18/F3340-22). Niezależne testy (GearPriority: 29 mat, SectionHiker: ~110 modeli) pokazują, że <b>73% mat z R≥7 śpi zimniej niż deklaruje</b>. Kolumna „Realność R” to nie ozdoba — to najważniejsza kolumna w tabeli.</div>
+
+<h2 id="picks">Wybory redakcji wg zastosowania</h2>
+
+<div class="grid">
+  <div class="card">
+    <img src="img/sleeping-pad-2026-12/hattan.jpg" alt="Hattan" loading="lazy">
+    <h4>🏆 Najbezpieczniejszy zakup</h4>
+    <div class="price">341–370 kr</div>
+    <div class="kv">Grand Canyon Hattan 5.0 · R4.5 · 1,4 kg · samopompujący</div>
+    <div class="kv">Amazon.se, zwroty 30 dni, dostawa Prime. R4.5 dla 5 cm samopompy z pianką to wartość realna, nie marketing. Do 3 sezonów w SE.</div>
+    <a href="https://www.amazon.se/-/en/Grand-Canyon-Hattan-5-0L-Self-inflating/dp/B084RDWNM5/" target="_blank">Amazon.se →</a>
+  </div>
+  <div class="card">
+    <img src="img/sleeping-pad-2026-12/jokkmokk.jpg" alt="Jokkmokk" loading="lazy">
+    <h4>❄️ Jeden materac na wszystko</h4>
+    <div class="price">1499 kr</div>
+    <div class="kv">Stormberg Jokkmokk R6.6 · 775 g · 10 cm</div>
+    <div class="kv">R6.6 przy 775 g to wynik na poziomie mat 3× droższych. 4.9★. Kompromis: nie do −20 °C, ale wiosna/jesień w Szwecji bez dyskomfortu.</div>
+    <a href="https://www.xxl.se/stormberg-jokkmokk-inflatable-sleeping-mat-lw-r6-6-uppblasbart-liggunderlag-bla/p/1262084_1_Style" target="_blank">XXL.se →</a>
+  </div>
+  <div class="card">
+    <img src="img/sleeping-pad-2026-12/alpinus.jpg" alt="Alpinus" loading="lazy">
+    <h4>💸 Najwięcej R za najmniej</h4>
+    <div class="price">299 kr</div>
+    <div class="kv">Alpinus Aarhus 188×66×9 · R4.7 (deklaracja)</div>
+    <div class="kv">Polska marka, 4-sezonowy, 9 cm grubości. Ryzyko: brak recenzji, jeden sprzedawca, R nietestowane. Ale za 299 kr…</div>
+    <a href="https://cdon.se/produkt/alpinus-aarhus-madrass-gron-zj11830-f09b0557cac35a1b/" target="_blank">CDON →</a>
+  </div>
+  <div class="card">
+    <img src="img/sleeping-pad-2026-12/revolution.jpg" alt="Revolution" loading="lazy">
+    <h4>🧩 Hack pod Twój obecny materac</h4>
+    <div class="price">99,90 kr</div>
+    <div class="kv">Revolution Sleepingmat 14 mm · R≈2.1 (szac.)</div>
+    <div class="kv">Twój LT-04 ma realnie ~R1. Pianka pod spód podnosi to do ~R3 — za stówkę i 200 g. R się sumują przy warstwowaniu.</div>
+    <a href="https://www.stadium.se/product/909763101" target="_blank">Stadium →</a>
+  </div>
+  <div class="card">
+    <img src="img/sleeping-pad-2026-12/warmtuyo.jpg" alt="Warmtuyo" loading="lazy">
+    <h4>🎲 Maksymalne R za ~500 kr</h4>
+    <div class="price">535 kr</div>
+    <div class="kv">WARMTUYO R8.5 · 1,6 kg · amazon.de</div>
+    <div class="kv">Jeśli wierzysz deklaracji — najlepszy R/SEK w nowych. Ryzyko: no-name bez certyfikatu, wysyłka do SE doliczana. Zwroty amazon.de działają.</div>
+    <a href="https://www.amazon.de/dp/B0GGRPLNBZ" target="_blank">Amazon.de →</a>
+  </div>
+  <div class="card">
+    <img src="img/sleeping-pad-2026-12/rab.jpg" alt="Rab" loading="lazy">
+    <h4>⚡ Okazja z drugiej ręki</h4>
+    <div class="price">353 kr</div>
+    <div class="kv">Rab Stratosphere 5.5 LW · 570 g · „oanvänt”</div>
+    <div class="kv">R5.5 od marki, która robi prawdziwe testy, za cenę szajsu z Temu. Minus: aukcja — cena może pójść w górę, brak gwarancji.</div>
+    <a href="https://www.tradera.com/item/340243/765643344/rab-stratosphere-5-5-long-wide-oanvant-liggunderlag" target="_blank">Tradera →</a>
+  </div>
+</div>
+
+<h2 id="trap">Pułapka R-value — dlaczego „R9.5 z Temu” to nie R9.5</h2>
+<p>Niezależne testy terenowe (GearPriority, Justin Outdoors) na 29 matach pokazują:</p>
+<ul>
+  <li><b>79%</b> mat o grubości ≥10 cm spało <b>zimniej</b>, niż sugeruje deklarowany R.</li>
+  <li><b>73%</b> mat z R≥7 spało zimniej niż deklaracja.</li>
+  <li>Rekordziści rozjazdu: <b>Naturehike TuYe R8.8 → realnie ~R3–4</b> (komfort tylko do 0 °C); Hikenture R7.3, OneTigris R7.3, Trekology R7.2, NORTENT R7 → realnie 0…−2 °C.</li>
+</ul>
+<p>Z drugiej strony istnieją tanie maty z <b>prawdziwym certyfikatem</b>:</p>
+<ul>
+  <li><b>Bestway Alpenlite / Insulated Magic Bed — R7.6 potwierdzone raportem ASTM F3340-22 + SGS</b>, ~£40 (~510 kr), 743 g. Niestety <b>niedostępna w Szwecji</b> (UK import, cło+VAT).</li>
+  <li><b>Bestway Ridgelite R4.9</b> za ~$40 — testy potwierdzają zgodność z deklaracją.</li>
+  <li><b>Klymit Static V</b> — R1.3 zgodnie z ASTM (nisko, ale uczciwie).</li>
+</ul>
+<div class="note badbox"><b>Wniosek praktyczny:</b> kupując „R8 za 690 kr” na Ali/Temu, kupujesz <b>R≈4 za 690 kr</b> w najlepszym razie. Legenda o „przełomie cenowym” to marketing. Legenda o „79% zawyżonych” jest mierzalna.</div>
+
+<h2 id="coverage">Coverage — co sprawdzono</h2>
+<table>
+<thead><tr><th>Źródło</th><th>Status</th><th>Zakres</th><th>Uwagi</th></tr></thead>
+<tbody>
+<tr><td>Amazon.se</td><td><span class="pill p-ok">✅</span></td><td>~430 poz., 90 PDP</td><td>Lightpanda CDP, zero captchy</td></tr>
+<tr><td>Amazon.de (→SE)</td><td><span class="pill p-ok">✅</span></td><td>~430 poz., 90 PDP</td><td>ceny EUR→SEK; wysyłka do SE niepoliczona</td></tr>
+<tr><td>AliExpress</td><td><span class="pill p-ok">✅</span></td><td>67 stron, 33 modele</td><td>częściowe challengi, obsłużone</td></tr>
+<tr><td>Decathlon DE/PL/FR</td><td><span class="pill p-ok">✅</span></td><td>57 poz.</td><td>decathlon.se MARTWY (301)</td></tr>
+<tr><td>Outnorth / Addnature</td><td><span class="pill p-ok">✅</span></td><td>167 poz.</td><td>najlepszy wybór R w SE</td></tr>
+<tr><td>Naturkompaniet / XXL / Stadium / Intersport</td><td><span class="pill p-ok">✅</span></td><td>86 poz.</td><td>Stadium przez własny CDP (Vercel checkpoint)</td></tr>
+<tr><td>Prisjakt / PriceRunner / CDON</td><td><span class="pill p-ok">✅</span></td><td>1 700+ poz.</td><td>201+110 z R-value</td></tr>
+<tr><td>Temu</td><td><span class="pill p-warn">⚠️</span></td><td>44 poz.</td><td>PDP blokuje — tylko listingi, bez weryfikacji</td></tr>
+<tr><td>eBay</td><td><span class="pill p-bad">❌</span></td><td>66 tytułów z indeksu</td><td>twarde 403 z tego IP; ceny niedostępne</td></tr>
+<tr><td>Google Shopping</td><td><span class="pill p-bad">❌</span></td><td>—</td><td>consent/bot-check; pokryte przez Prisjakt</td></tr>
+<tr><td>Fyndiq</td><td><span class="pill p-warn">⚠️</span></td><td>46 poz.</td><td>Cloudflare częściowo; pokrywa się z CDON</td></tr>
+<tr><td>Naturehike / Klymit / Exped / S2S / Alpkit</td><td><span class="pill p-ok">✅</span></td><td>46 stron</td><td>R deklarowane przez producentów</td></tr>
+<tr><td>Blocket / Tradera / FB MP</td><td><span class="pill p-ok">✅</span></td><td>152 listingi</td><td>skrypty marketplace</td></tr>
+<tr><td>Reddit / OGL / SectionHiker / YT</td><td><span class="pill p-ok">✅</span></td><td>45 źródeł</td><td>Reddit przez arctic-shift API</td></tr>
+</tbody>
+</table>
+
+<h2 id="costs">Koszty ukryte</h2>
+<ul>
+  <li><b>Amazon.de → SE:</b> 60–150 kr za gabaryt (nie w cenie listingowej). Zwroty nadal po stronie amazon.de.</li>
+  <li><b>AliExpress:</b> IOSS w cenie (VAT zapłacony) — brak dopłat przy odbiorze; cło tylko >1600 kr.</li>
+  <li><b>US/UK (Featherstone, Alpkit, Bestway UK):</b> +25% VAT + opłata kurierska ~75–125 kr; realnie +35–40% do ceny katalogowej.</li>
+  <li><b>Decathlon:</b> decathlon.se nie istnieje — zakup tylko z DE/PL/FR + forwarding (~80–150 kr) albo odbiór osobisty w DE.</li>
+</ul>
+
+<h2 id="method">Metodyka</h2>
+<p class="sub">10 równoległych agentów-scraperów (DeepSeek V4.1 Flash), ~55 minut, ~3 000 przejrzanych pozycji. Lista eskalacji przy blokadach: web_fetch → curl/JSON → Lightpanda CDP → własna Chromium → Bright Data (jeśli domena na allowliście). Każda cena ma URL. R-value tagowane źródłem (producent / sprzedawca / test). Szacunki oznaczone osobno.</p>
+<p class="sub">Dane surowe: <code>memory/research/sleeping-pad-rvalue-2026-12/raw/</code> (16 plików, ~11 000 linii).</p>
+
+<footer>
+Raport wygenerowany 2026-12-11 przez Andrzeja. Ceny i dostępność zmieniają się codziennie — przed zakupem sprawdź aktualną cenę w linku. R-value: deklaracje producentów nie są certyfikowane, chyba że zaznaczono ASTM/SGS.
+</footer>
+</div>
+<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</body>
+</html>

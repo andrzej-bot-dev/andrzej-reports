@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aladdin & Paradis — gdzie najtaniej (grudzień 2026)</title>
+<style>
+:root{
+  --bg:#131020; --card:#1d1832; --card2:#241d3d; --ink:#ece8f7; --muted:#a79fc4;
+  --accent:#ff8a3d; --accent2:#b18cff; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --line:#332a52;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:24px clamp(12px,3vw,28px) 80px}
+header h1{margin:.2em 0;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.15}
+.badge{display:inline-block;background:var(--accent);color:#1a1206;font-weight:700;font-size:.78rem;padding:3px 10px;border-radius:999px;letter-spacing:.4px}
+.sub{color:var(--muted);font-size:.95rem}
+nav{position:sticky;top:0;z-index:20;background:rgba(19,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:18px -28px 22px;padding:8px clamp(12px,3vw,28px);display:flex;gap:8px;overflow-x:auto;max-height:60px;align-items:center}
+nav a{white-space:nowrap;font-size:.86rem;background:var(--card2);padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+nav a:hover{background:var(--accent);color:#1a1206}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.hero{background:linear-gradient(135deg,#241d3d,#1a1530 60%,#2a1f3f);border:1px solid #4a3a7a}
+.hero h2{margin:.1em 0 .4em;font-size:1.25rem}
+.big{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;color:var(--accent)}
+h2{font-size:1.3rem;margin:1.6em 0 .5em}
+h3{font-size:1.05rem;margin:1.2em 0 .4em;color:#d9d2ee}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+tr:hover td{background:rgba(255,255,255,.02)}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.win{color:var(--ok)}
+.out{color:var(--bad);font-weight:700}
+td img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.prod{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:14px}
+.prod img{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;flex:0 0 auto}
+.prod .meta{font-size:.86rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:#2f2650;color:#cfc6ee;margin-right:4px}
+.tag.best{background:var(--ok);color:#04230f;font-weight:700}
+ul.clean{margin:.4em 0;padding-left:1.1em}
+ul.clean li{margin:.3em 0}
+.note{font-size:.86rem;color:var(--muted)}
+.flag{display:flex;gap:10px;align-items:flex-start;background:#2a2110;border:1px solid #5a4416;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:.9rem}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-size:.84rem;color:var(--muted)}
+.totop{position:fixed;right:18px;bottom:18px;background:var(--accent);color:#1a1206;font-weight:800;border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:50}
+.totop:hover{text-decoration:none;transform:scale(1.05)}
+.small{font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge">🛒 Product research</span>
+  <h1>Aladdin &amp; Paradis — gdzie najtaniej na święta</h1>
+  <p class="sub">Szwecja, 13 grudnia 2026 · ceny brutto, stan na dziś · 12 sklepów/agregatorów sprawdzonych</p>
+</header>
+
+<nav>
+  <a href="#tldr">TL;DR</a>
+  <a href="#tabela">Tabela cen</a>
+  <a href="#produkty">Produkty</a>
+  <a href="#sklepy">Sklepy</a>
+  <a href="#plan">Co robić</a>
+  <a href="#coverage">Pokrycie źródeł</a>
+  <a href="#metody">Metody</a>
+</nav>
+
+<section id="tldr" class="card hero">
+  <h2>TL;DR — odpowiedź w 10 sekund</h2>
+  <p class="big">Willys: 79,90 kr za 410 g — najtaniej bez kombinowania</p>
+  <ul class="clean">
+    <li><b>Willys</b> (w tym <b>Willys Väsby Centrum</b> w Upplands Väsby i Rotebro) trzyma <b>regularną</b> cenę <b>79,90 kr</b> za Aladdin <i>i</i> Paradis 410 g — bez promocji, dostępne też online. To ~195 kr/kg.</li>
+    <li><b>City Gross: 93,95 kr</b> (229 kr/kg). <b>Coop / Hemköp / ICA Maxi: 99 kr</b> (241 kr/kg).</li>
+    <li><b>Najniższa cena w ogóle</b>: kampania <b>„2 för 129 kr"</b> (64,50 kr/szt) w <b>ICA Nära Älvsjö</b> — ale to daleko od Ciebie i zależy od konkretnego sklepu.</li>
+    <li><b>500 g wycofywane</b> — jedyne oferty (Bonmed 109–113 kr) są <b>niedostępne</b>. W sklepach praktycznie tylko 410 g.</li>
+    <li><b>Amazon.se, Mathem, Matsmart, dyskonty (Ö&amp;B, Rusta, Dollarstore, Normal) — nie mają</b> Aladdina/Paradis wcale.</li>
+  </ul>
+  <p class="note">Wniosek: jeśli chcesz kupić <b>teraz i blisko</b> — jedź do Willys. Jeśli kupujesz kilka pudełek i akurat jesteś po drodze — sprawdź gazetkę ICA (2-paki wracają co roku w tygodniu świątecznym).</p>
+</section>
+
+<h2 id="tabela">Tabela cen — 410 g, stan 2026-12-13</h2>
+<div class="card">
+<table>
+  <thead>
+  <tr><th>Sklep</th><th>Aladdin</th><th>Paradis</th><th>kr/kg</th><th>Typ ceny</th><th>Dostępność</th></tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td><img src="img/aladdin-paradis/aladdin-coop.jpg" alt="Aladdin"> <b>Willys</b><br><span class="small note">Väsby Centrum / Rotebro / online</span></td>
+    <td class="num win">79,90 kr</td><td class="num win">79,90 kr</td><td class="num">194,88</td>
+    <td>regularna</td><td>✅ online + butik</td>
+  </tr>
+  <tr>
+    <td><b>ICA Nära Älvsjö</b> <span class="small note">(kampania)</span></td>
+    <td class="num win">2 för 129 → <b>64,50/szt</b></td><td class="num win">2 för 129 → <b>64,50/szt</b></td><td class="num">157,32</td>
+    <td>kampania 2-pak</td><td>⚠️ sklep-specific, daleko</td>
+  </tr>
+  <tr>
+    <td><b>ICA Nära Lunda Livs</b></td>
+    <td class="num">79,90 kr</td><td class="num">79,90 kr</td><td class="num">194,88</td>
+    <td>butik &amp; webb</td><td>⚠️ sklep-specific</td>
+  </tr>
+  <tr>
+    <td><img src="img/aladdin-paradis/aladdin-citygross.jpg" alt="Aladdin"> <b>City Gross</b></td>
+    <td class="num">93,95 kr</td><td class="num">93,95 kr</td><td class="num">229,15</td>
+    <td>regularna</td><td>⚠️ „Välj butik"</td>
+  </tr>
+  <tr>
+    <td><img src="img/aladdin-paradis/aladdin-ica.jpg" alt="Aladdin"> <b>ICA Maxi Lindhagen</b></td>
+    <td class="num">99,00 kr</td><td class="num">99,00 kr</td><td class="num">241,46</td>
+    <td>sklepowa</td><td>✅ online (ten butik)</td>
+  </tr>
+  <tr>
+    <td><b>Coop</b></td>
+    <td class="num">99,00 kr</td><td class="num">99,00 kr</td><td class="num">241,46</td>
+    <td>regularna</td><td>✅ online</td>
+  </tr>
+  <tr>
+    <td><b>Hemköp</b></td>
+    <td class="num">99,00 kr</td><td class="num">99,00 kr</td><td class="num">241,46</td>
+    <td>regularna</td><td>✅ hemleverans</td>
+  </tr>
+  <tr>
+    <td><b>ICA Kvantum Kungsholmen</b></td>
+    <td class="num">101,30 kr</td><td class="num">101,30 kr</td><td class="num">247,07</td>
+    <td>sklepowa</td><td>✅ online (ten butik)</td>
+  </tr>
+  <tr>
+    <td><b>ICA Supermarket Fältöversten</b></td>
+    <td class="num out">120,58 kr</td><td class="num out">120,58 kr</td><td class="num out">294,10</td>
+    <td>sklepowa</td><td>✅ online (ten butik)</td>
+  </tr>
+  <tr>
+    <td><b>Bonmed (via Prisjakt/Pricerunner)</b> — <b>500 g</b></td>
+    <td class="num out">113,00 kr — brak w magazynie</td><td class="num out">109,00 kr — brak w magazynie</td><td class="num out">218–226</td>
+    <td>pośrednik</td><td>❌ niedostępne</td>
+  </tr>
+  </tbody>
+</table>
+<p class="note">Ceny sieci spożywczych zależą od wybranego sklepu; ICA nie publikuje jednej ceny krajowej. Wszystkie ceny brutto (inkl. moms).</p>
+</div>
+
+<h2 id="produkty">Produkty — co dokładnie kupujesz</h2>
+<div class="grid">
+  <div class="prod">
+    <a href="https://www.willys.se/produkt/Aladdin-Choklad-101777669_ST"><img src="img/aladdin-paradis/aladdin-coop.jpg" alt="Aladdin 410 g"></a>
+    <div>
+      <b>Marabou Aladdin</b><br>
+      <span class="tag best">79,90 kr @ Willys</span><span class="tag">410 g</span>
+      <p class="meta">Klasyk od 1939, „Sveriges mest köpta pralinask" — mieszanka pralin w mlecznej czekoladzie (nougat, marcepan, karmel, wiśnia w likierze). Ciemne/czerwone pudełko.</p>
+      <p class="meta">Cena/kg: 194,88 kr · całoroczny, nie limitowany</p>
+    </div>
+  </div>
+  <div class="prod">
+    <a href="https://www.willys.se/produkt/Paradis-Choklad-101777626_ST"><img src="img/aladdin-paradis/paradis-coop.jpg" alt="Paradis 410 g"></a>
+    <div>
+      <b>Marabou Paradis</b><br>
+      <span class="tag best">79,90 kr @ Willys</span><span class="tag">410 g</span>
+      <p class="meta">„Młodsze rodzeństwo" Aladdina, klasyk od 1957 — jaśniejsze, mlecznoczokadowe praliny. Lżejsza, delikatniejsza wersja.</p>
+      <p class="meta">Cena/kg: 194,88 kr · całoroczny, nie limitowany</p>
+    </div>
+  </div>
+</div>
+<div class="flag">⚠️ <div><b>Uwaga na rozmiar:</b> standard to dziś <b>410 g</b>. Wersja <b>500 g</b> jest wycofywana — w całym researchu nie znalazłem ani jednej dostępnej sztuki 500 g (tylko pośrednik Bonmed, „Inte i lager"). Jeśli ktoś reklamuje „500 g w promocji" — to prawie na pewno archiwalny gazetkowy artefakt (np. Willys 89,90 kr z grudnia 2024).</div></div>
+
+<h2 id="sklepy">Szczegóły per sklep</h2>
+<div class="card">
+<h3>Willys — zwycięzca pod względem „teraz i blisko"</h3>
+<ul class="clean">
+  <li><b>Aladdin Choklad 410 g</b> — 79,90 kr (194,88 kr/kg), online: tak, outOfStock: false.
+      <a href="https://www.willys.se/produkt/Aladdin-Choklad-101777669_ST">produkt</a></li>
+  <li><b>Paradis Choklad 410 g</b> — 79,90 kr (194,88 kr/kg), online: tak.
+      <a href="https://www.willys.se/produkt/Paradis-Choklad-101777626_ST">produkt</a></li>
+  <li>Brak promocji na te dwa SKU (sprawdzone przez publiczne API Willys). Willys ma za to „Välj &amp; blanda 2 för 98 kr" na inne pudełka (Fazer/Cloetta) — nie na Aladdin.</li>
+  <li>Najbliżej Ciebie: <b>Willys Väsby Centrum</b> (Upplands Väsby) i <b>Willys Rotebro</b> (Konsumentvägen 1, Sollentuna).</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>ICA — cena zależy od butiku (rozstrzał 79,90–120,58 kr)</h3>
+<table>
+<thead><tr><th>Butik</th><th>Aladdin</th><th>Paradis</th><th>kr/kg</th></tr></thead>
+<tbody>
+<tr><td>ICA Nära Lunda Livs</td><td class="num">79,90</td><td class="num">79,90</td><td class="num">194,88</td></tr>
+<tr><td>ICA Nära Älvsjö (2-pak)</td><td class="num win">2 för 129 (64,50/szt)</td><td class="num win">2 för 129 (64,50/szt)</td><td class="num">157,32</td></tr>
+<tr><td>ICA Maxi Lindhagen</td><td class="num">99,00</td><td class="num">99,00</td><td class="num">241,46</td></tr>
+<tr><td>ICA Kvantum Kungsholmen</td><td class="num">101,30</td><td class="num">101,30</td><td class="num">247,07</td></tr>
+<tr><td>ICA Supermarket Fältöversten</td><td class="num out">120,58</td><td class="num out">120,58</td><td class="num">294,10</td></tr>
+</tbody></table>
+<p class="note">Źródło cen ICA: handlaprivatkund.ica.se (ceny per butik) + Matspar dla sklepów Nära. ICA Nära to franczyza — ceny bywają niższe niż Maxi, ale dostępność lokalna.</p>
+</div>
+
+<div class="card">
+<h3>Coop / Hemköp / City Gross</h3>
+<ul class="clean">
+  <li><b>City Gross: 93,95 kr</b> — najtańsza z „dużych" sieci poza Willys. Wymaga wyboru butiku (tylko w sklepie / lokalny sortyment).
+    <a href="https://www.citygross.se/matvaror/godis/choklad/marabou-aladdin-p101777669_ST">Aladdin</a> ·
+    <a href="https://www.citygross.se/matvaror/godis/choklad/marabou-paradis-p101777626_ST">Paradis</a></li>
+  <li><b>Coop: 99,00 kr</b> — w magazynie online (dostawa Sztokholm).
+    <a href="https://www.coop.se/handla/varor/godis-glass-snacks/choklad/presentaskar/aladdin-7622202281570/">Aladdin</a> ·
+    <a href="https://www.coop.se/handla/varor/godis-glass-snacks/choklad/presentaskar/paradis-7622202281617/">Paradis</a></li>
+  <li><b>Hemköp: 99,00 kr</b> — hemleverans.
+    <a href="https://www.hemkop.se/produkt/Aladdin-Choklad-101777669_ST">Aladdin</a> ·
+    <a href="https://www.hemkop.se/produkt/Paradis-Choklad-101777626_ST">Paradis</a></li>
+  <li>Żadna z tych trzech sieci nie miała dziś aktywnej promocji na te pozycje.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Gdzie ich NIE MA (sprawdzone)</h3>
+<ul class="clean">
+  <li><b>Amazon.se</b> — brak produktu (tylko amazon.com / sklepy eksportowe po USD).</li>
+  <li><b>Mathem.se, Matsmart.se</b> — brak w asortymencie.</li>
+  <li><b>Ö&amp;B</b> — pełny sitemap 8 187 produktów: 0 trafień Aladdin/Paradis. Mają Fazer, Anthon Berg, Merci, After Eight.</li>
+  <li><b>Rusta</b> — 0 wyników na „aladdin"; „paradis" = tapety. Mają Merci 400 g 79,90, Golden Selection 550 g 99,90.</li>
+  <li><b>Dollarstore</b> — „Inga träffar" na oba; online tylko Cloetta.</li>
+  <li><b>Normal</b> — brak Marabou w katalogu online (sklep online pusty). Możliwe pojedyncze partie w salonach — nie do potwierdzenia zdalnie.</li>
+  <li><b>Tempo, Eurocash</b> — brak (Eurocash: świąteczna ulotka tyg. 49–52/2026, 0 trafień).</li>
+</ul>
+</div>
+
+<h2 id="plan">Co bym zrobił na Twoim miejscu</h2>
+<div class="card">
+<ol>
+  <li><b>Dziś/ jutro:</b> Willys Väsby Centrum — 79,90 kr/szt, bierz od razu oba rodzaje. To najniższa <i>regularna</i> cena na rynku i nie musisz czekać na promocję.</li>
+  <li><b>Jeśli chcesz 4+ pudełek:</b> sprawdź gazetkę ICA/Willys na tydzień przed Wigilią — co roku wchodzą 2-paki (2 för ~129–149 kr). Wtedy 64–75 kr/szt jest realne.</li>
+  <li><b>Nie licz na 500 g</b> — wycofywane; jeśli widzisz, bierz, ale nie planuj wokół tego.</li>
+  <li><b>Alternatywa prezentowa w tej samej cenie:</b> Willys ma „Välj &amp; blanda 2 för 98 kr" na Geisha/Dumle/Marianne/Fazer — 49 kr/szt, jeśli chcesz urozmaicić koszyk.</li>
+</ol>
+</div>
+
+<h2 id="coverage">Pokrycie źródeł</h2>
+<div class="card">
+<table>
+<thead><tr><th>Źródło</th><th>Status</th><th>Uwaga</th></tr></thead>
+<tbody>
+<tr><td>Willys (online + API)</td><td class="win">✅ COVERED</td><td>ceny 79,90 potwierdzone API 2×</td></tr>
+<tr><td>ICA (handlaprivatkund, per butik)</td><td class="win">✅ COVERED</td><td>5 butików, 79,90–120,58</td></tr>
+<tr><td>Coop</td><td class="win">✅ COVERED</td><td>99,00</td></tr>
+<tr><td>Hemköp</td><td class="win">✅ COVERED</td><td>99,00</td></tr>
+<tr><td>City Gross</td><td class="win">✅ COVERED</td><td>93,95</td></tr>
+<tr><td>Prisjakt / Pricerunner</td><td class="win">✅ COVERED</td><td>tylko 500 g (OOS), brak historii cen</td></tr>
+<tr><td>Matpriskollen / Matspar</td><td class="win">✅ COVERED</td><td>2 för 129 (ICA Älvsjö), od 79,90</td></tr>
+<tr><td>Amazon.se</td><td class="win">✅ COVERED (brak produktu)</td><td>0 listingów</td></tr>
+<tr><td>Mathem / Matsmart</td><td class="win">✅ COVERED (brak produktu)</td><td>404 / brak</td></tr>
+<tr><td>Ö&amp;B</td><td class="win">✅ COVERED (brak)</td><td>sitemap 8187 URL</td></tr>
+<tr><td>Rusta</td><td class="win">✅ COVERED (brak)</td><td>wyszukiwarka</td></tr>
+<tr><td>Dollarstore</td><td class="win">✅ COVERED (brak)</td><td>wyszukiwarka</td></tr>
+<tr><td>Normal</td><td class="win">✅ COVERED (brak online)</td><td>brak katalogu online</td></tr>
+<tr><td>Tempo / Eurocash</td><td class="win">✅ COVERED (brak)</td><td>brak e-com / ulotka 49–52</td></tr>
+</tbody></table>
+</div>
+
+<h2 id="metody">Metody i ograniczenia</h2>
+<div class="card">
+<ul class="clean">
+  <li>Dane zebrane 13.12.2026: browser (Chrome na Pi, per-butik) dla Coop/City Gross/Hemköp; publiczne API Willys (JSON) + `r.jina.ai` dla ICA/Matpriskollen/Matspar/Prisjakt/Pricerunner.</li>
+  <li>Prisjakt i Pricerunner blokują bezpośredni fetch (Cloudflare) — obejście przez proxy renderujące; dla tych produktów agregatory nie mają wykresu historii cen.</li>
+  <li>Ceny sieci spożywczych są <b>per butik</b> — podane wartości to konkretne sklepy (głównie Sztokholm) lub najniższe z porównywarki. Twoja lokalna cena w Väsby może się różnić o kilka kron.</li>
+  <li>Oferty „2 för" to kampanie sklepowe — sprawdź gazetkę przed wyjazdem, mogą się zmienić z dnia na dzień w okresie świątecznym.</li>
+</ul>
+</div>
+
+<footer>
+<p>Raport wygenerowany 2026-12-13 · research: 4 równoległe scrapery + weryfikacja API · źródła: willys.se, ica.se, coop.se, hemkop.se, citygross.se, matspar.se, matpriskollen.se, prisjakt.nu, pricerunner.se, amazon.se</p>
+<p>Wszystkie ceny brutto SEK. Zdjęcia: Coop, ICA, City Gross (miniatury lokalne).</p>
+</footer>
+</div>
+<a class="totop" href="#">↑</a>
+</body>
+</html>

@@ -62,6 +62,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-si
 
 <nav>
   <a href="#tldr">TL;DR</a>
+  <a href="#gazetki">Gazetki</a>
   <a href="#tabela">Tabela cen</a>
   <a href="#produkty">Produkty</a>
   <a href="#sklepy">Sklepy</a>
@@ -72,16 +73,35 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-si
 
 <section id="tldr" class="card hero">
   <h2>TL;DR — odpowiedź w 10 sekund</h2>
-  <p class="big">Willys: 79,90 kr za 410 g — najtaniej bez kombinowania</p>
+  <p class="big">Willys Väsby Centrum: 79,90 kr za 410 g — najtaniej i najbliżej</p>
   <ul class="clean">
-    <li><b>Willys</b> (w tym <b>Willys Väsby Centrum</b> w Upplands Väsby i Rotebro) trzyma <b>regularną</b> cenę <b>79,90 kr</b> za Aladdin <i>i</i> Paradis 410 g — bez promocji, dostępne też online. To ~195 kr/kg.</li>
-    <li><b>City Gross: 93,95 kr</b> (229 kr/kg). <b>Coop / Hemköp / ICA Maxi: 99 kr</b> (241 kr/kg).</li>
-    <li><b>Najniższa cena w ogóle</b>: kampania <b>„2 för 129 kr"</b> (64,50 kr/szt) w <b>ICA Nära Älvsjö</b> — ale to daleko od Ciebie i zależy od konkretnego sklepu.</li>
-    <li><b>500 g wycofywane</b> — jedyne oferty (Bonmed 109–113 kr) są <b>niedostępne</b>. W sklepach praktycznie tylko 410 g.</li>
-    <li><b>Amazon.se, Mathem, Matsmart, dyskonty (Ö&amp;B, Rusta, Dollarstore, Normal) — nie mają</b> Aladdina/Paradis wcale.</li>
+    <li><b>Willys Väsby Centrum</b> (Drabantgatan 4, ~3 km od Ciebie) trzyma <b>regularną</b> cenę <b>79,90 kr</b> za Aladdin <i>i</i> Paradis 410 g. Cena krajowa, ta sama online. To ~195 kr/kg.</li>
+    <li><b>GAZETKI SPRAWDZONE</b> (tydzień 50, blady ważne do 25.12): <b>ani Willys, ani ICA nie mają Aladdina/Paradis w żadnej ofercie</b> — Willys API potwierdza pustą listę promocji, ICA Väsby (87 ofert) i Rotebro (54) zero trafień, Coop/Hemköp/City Gross po 48 ofert — zero.</li>
+    <li><b>ICA „2 för 129 kr"</b> (64,50/szt) <b>istnieje</b>, ale tylko w ICA Online i wybranych ICA Nära (Älvsjö, Kallhäll, Banér, Aptiten…) — <b>nie w Väsby</b>. Jeśli jesteś w pobliżu takiego sklepu — to najniższa cena na rynku.</li>
+    <li><b>Alternatywy najbliższe cenowo najbliżej domu:</b> ICA Kvantum Vallentuna 79,90 · Maxi ICA Arninge 86,55 · City Gross Häggvik 93,95 · Maxi Häggvik 93,98 · Hemköp/Coop Väsby 99,00 · ICA Kvantum Väsby 100,35.</li>
+    <li><b>Hurt się nie opłaca</b>: Out of Home Aladdin 4-pack 549,90 (137,47/szt), Paradis 4-pack 469,90 (117,47/szt) — drożej niż Willys za sztukę.</li>
+    <li><b>500 g wycofywane</b> — jedyne oferty (Bonmed 109–113 kr) są <b>niedostępne</b>. W sklepach praktycznie tylko 410 g. Amazon.se nie ma; MatHem ma za 99,95 (89,00 w „FIXED" — wciąż drożej).</li>
   </ul>
-  <p class="note">Wniosek: jeśli chcesz kupić <b>teraz i blisko</b> — jedź do Willys. Jeśli kupujesz kilka pudełek i akurat jesteś po drodze — sprawdź gazetkę ICA (2-paki wracają co roku w tygodniu świątecznym).</p>
+  <p class="note">Wniosek: <b>nie ma na co czekać</b> — w tym tygodniu żadna sieć nie promuje tych pudełek. Bierz w Willys Väsby; jeśli jednak w tygodniu 51 (14–20.12) pojawi się 2-pak, będzie to 64–75 kr/szt.</p>
 </section>
+
+<h2 id="gazetki">Gazetki i kampanie — tydzień 50 (7–13.12), blady do 25.12</h2>
+<div class="card">
+<div class="flag">🔎 <div><b>Wynik: 0 trafień.</b> Aladdin i Paradis 410 g <b>nie są w żadnej bieżącej ani przyszłotygodniowej ofercie</b> — sprawdzone blady i API wszystkich sieci. Świąteczne promocje czekoladowe istnieją, ale na inne produkty.</div></div>
+<table>
+<thead><tr><th>Sieć</th><th>Metoda</th><th>Aladdin / Paradis w ofercie?</th><th>Co zamiast (przykłady z gazetki)</th></tr></thead>
+<tbody>
+<tr><td><b>Willys</b></td><td>API `potentialPromotions` (ważne do 25.12) + blad</td><td class="out">❌ 0 (puste listy promocji)</td><td>Marabou 160 g 2 för 35 · Fazer/After Eight ~59,90 · Marabou Twist</td></tr>
+<tr><td><b>ICA Kvantum Väsby</b></td><td>87 ofert w kodzie strony</td><td class="out">❌ 0</td><td>After Eight 400 g 2 för 100 · Merci 400 g 79 · Marabou Twist 2 för 55</td></tr>
+<tr><td><b>ICA Supermarket Rotebro</b></td><td>54 oferty</td><td class="out">❌ 0</td><td>Chokladask Merci / Toffifee 49 kr/st</td></tr>
+<tr><td><b>ICA Online / wybrane Nära</b></td><td>Matpriskollen + Matspar</td><td class="win">✅ 2 för 129 kr (64,50/szt)</td><td>tylko Älvsjö, Kallhäll, Banér, Aptiten, Trevehallen… — nie Väsby</td></tr>
+<tr><td><b>Coop</b></td><td>48 ofert tyg. 50</td><td class="out">❌ 0</td><td>—</td></tr>
+<tr><td><b>Hemköp</b></td><td>48 ofert tyg. 50</td><td class="out">❌ 0</td><td>—</td></tr>
+<tr><td><b>City Gross</b></td><td>48 ofert tyg. 50</td><td class="out">❌ 0</td><td>—</td></tr>
+<tr><td><b>Ö&amp;B, Rusta, Dollarstore, Eurocash, Normal, Tempo</b></td><td>blady 49–52/2026, sitemapy, wyszukiwarki</td><td class="out">❌ 0 (sieci ich nie mają w asortymencie)</td><td>After Eight 400 g 64,90 (Rusta) / 68,90 (Ö&amp;B) · Merci 400 g 79,90</td></tr>
+</tbody></table>
+<p class="note">Blady gazetkowe w formie PDF/ipaper nie są linkowane publicznie przez Coop/Hemköp/City Gross (wymagają wyboru butiku/logowania) — stąd weryfikacja przez agregator Matpriskollen (48 ofert/sieć) + live podgląd stron ofert.</p>
+</div>
 
 <h2 id="tabela">Tabela cen — 410 g, stan 2026-12-13</h2>
 <div class="card">
@@ -224,13 +244,42 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-si
 </ul>
 </div>
 
+<h2 id="lokalnie">Najbliżej Ciebie — per butik (13.12.2026)</h2>
+<div class="card">
+<table>
+<thead><tr><th>Sklep</th><th>Adres</th><th>Aladdin 410 g</th><th>Paradis 410 g</th><th>Kampania</th></tr></thead>
+<tbody>
+<tr><td><b>Willys Väsby Centrum</b></td><td>Drabantgatan 4, Upplands Väsby</td><td class="num win">79,90</td><td class="num win">79,90</td><td>nie (cena krajowa)</td></tr>
+<tr><td>ICA Kvantum Vallentuna</td><td>Vallentuna C (~15 km)</td><td class="num">79,90</td><td class="num">79,90</td><td>nie (cena butiku)</td></tr>
+<tr><td>Maxi ICA Arninge</td><td>Arninge, Täby (~12 km)</td><td class="num">86,55</td><td class="num">86,55</td><td>nie</td></tr>
+<tr><td>City Gross Häggvik</td><td>Bagarbyvägen 61, Sollentuna</td><td class="num">93,95</td><td class="num">93,95</td><td>nie</td></tr>
+<tr><td>Maxi ICA Häggvik</td><td>Mossvägen 1, Sollentuna</td><td class="num">93,98</td><td class="num">93,98</td><td>nie</td></tr>
+<tr><td>Hemköp Upplands Väsby</td><td>Finvidsvägen 2</td><td class="num">99,00</td><td class="num">99,00</td><td>nie</td></tr>
+<tr><td>Coop Väsby Station</td><td>Industrivägen 22A</td><td class="num">99,00</td><td class="num">99,00</td><td>nie</td></tr>
+<tr><td>ICA Kvantum Väsby</td><td>Dragonvägen 86</td><td class="num out">100,35</td><td class="num out">100,35</td><td>nie</td></tr>
+</tbody></table>
+<p class="note">Aladdin i Paradis mają w każdej sieci identyczną cenę. Ceny „pris i butik" z Matspar (ICA/Coop); Willys/Hemköp mają ceny krajowe. „ICA Maxi Väsby" nie istnieje — najbliższy Maxi to Häggvik/Arninge.</p>
+</div>
+
+<h2 id="hurt">Hurt — sprawdzone, nie opłaca się</h2>
+<div class="card">
+<ul class="clean">
+  <li><b>Out of Home</b> (publiczne ceny): Aladdin 4×410 g = <b>549,90 kr</b> (137,47/szt), Paradis 4×410 g = <b>469,90 kr</b> (117,47/szt) — oba w magazynie, ale drożej niż Willys za sztukę.</li>
+  <li><b>Snabbgross</b> (Axfood cash&amp;carry): ma Aladdin 410 g, ale ceny za kontem B2B; Paradisa brak.</li>
+  <li><b>Martin &amp; Servera</b>: Aladdin 410 g (4-pack) i 500 g — ceny tylko po zalogowaniu B2B; Paradisa brak.</li>
+  <li>Sklepy prezentowe (Cervera, Åhléns, Clas Ohlson, Lagerhaus, IKEA) — <b>nie sprzedają</b> tych produktów.</li>
+</ul>
+</div>
+
 <h2 id="plan">Co bym zrobił na Twoim miejscu</h2>
 <div class="card">
 <ol>
-  <li><b>Dziś/ jutro:</b> Willys Väsby Centrum — 79,90 kr/szt, bierz od razu oba rodzaje. To najniższa <i>regularna</i> cena na rynku i nie musisz czekać na promocję.</li>
-  <li><b>Jeśli chcesz 4+ pudełek:</b> sprawdź gazetkę ICA/Willys na tydzień przed Wigilią — co roku wchodzą 2-paki (2 för ~129–149 kr). Wtedy 64–75 kr/szt jest realne.</li>
+  <li><b>Dziś/ jutro:</b> Willys Väsby Centrum (Drabantgatan 4) — 79,90 kr/szt, bierz od razu oba rodzaje. <b>Gazetki potwierdzają, że żadna sieć nie ma ich teraz w promocji</b> — nie ma na co czekać.</li>
+  <li><b>Jeśli kupujesz 4+ pudełek:</b> jedyna realna szansa na 64–75 kr/szt to ICA Online / wybrane ICA Nära (Älvsjö, Kallhäll, Banér…) — sprawdź, czy któryś jest po drodze. W Väsby tej oferty nie ma.</li>
+  <li><b>Tydzień 51 (14–20.12):</b> warto zerknąć na blad Willys/ICA w poniedziałek — historycznie 2-paki wchodziły dopiero na ostatnią prostą. Ale nie licz na więcej niż ~10–15 kr oszczędności na sztuce.</li>
   <li><b>Nie licz na 500 g</b> — wycofywane; jeśli widzisz, bierz, ale nie planuj wokół tego.</li>
-  <li><b>Alternatywa prezentowa w tej samej cenie:</b> Willys ma „Välj &amp; blanda 2 för 98 kr" na Geisha/Dumle/Marianne/Fazer — 49 kr/szt, jeśli chcesz urozmaicić koszyk.</li>
+  <li><b>Hurt nie ma sensu</b>: Out of Home 4-pack Paradis = 117,47/szt, Aladdin = 137,47/szt. Willys bije to na głowę.</li>
+  <li><b>Alternatywa, jeśli chcesz urozmaicić:</b> Willys „Välj &amp; blanda 2 för 98 kr" na Geisha/Dumle/Marianne/Fazer (49/szt) · Rusta After Eight 400 g 64,90 (162 kr/kg — najlepszy stosunek w gazetkach).</li>
 </ol>
 </div>
 
@@ -267,7 +316,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-si
 </div>
 
 <footer>
-<p>Raport wygenerowany 2026-12-13 · research: 4 równoległe scrapery + weryfikacja API · źródła: willys.se, ica.se, coop.se, hemkop.se, citygross.se, matspar.se, matpriskollen.se, prisjakt.nu, pricerunner.se, amazon.se</p>
+<p><b>v2 (turbo, 12:25)</b> — dodano analizę gazetek (tydzień 50, blady do 25.12), ceny per-butik wokół Väsby, hurtownie (Snabbgross, Martin &amp; Servera, Out of Home) i dyskonty. Raport wygenerowany 2026-12-13 · research: 9 równoległych agentów + weryfikacja API · źródła: willys.se (API), ica.se (Väsby/Rotebro oferty), coop.se, hemkop.se, citygross.se, matspar.se, matpriskollen.se, prisjakt.nu, pricerunner.se, amazon.se, mathem.se, snabbgross.se, martinservera.se, outofhome.se, öob, rusta, dollarstore, normal, eurocash, tempo</p>
 <p>Wszystkie ceny brutto SEK. Zdjęcia: Coop, ICA, City Gross (miniatury lokalne).</p>
 </footer>
 </div>

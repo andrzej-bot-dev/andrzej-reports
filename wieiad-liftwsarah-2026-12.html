@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What I eat in a day — high protein, low calorie · Liftwsarah</title>
+<meta name="description" content="Przepisy z reela Liftwsarah (WHAT I EAT IN A DAY) — 4 posiłki, ~1750 kcal, ~171 g białka. Wagę składników policzono tak, aby makro się zgadzało.">
+<style>
+:root{--bg:#120f1c;--card:#1c1730;--card2:#241d3d;--ink:#efeaf8;--muted:#a9a2c4;--line:#332b52;--acc:#ff8a3d;--acc2:#b98cff;--p:#5ee0a0;--c:#ffd166;--f:#ff7a9c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#2a1f4a 0%,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 70px}
+header.hero{padding:26px 0 10px}
+.eyebrow{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:10px 0 12px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:17px;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+.stat b{display:block;font-size:clamp(20px,4.5vw,28px);font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.note{margin:16px 0 4px;background:var(--card2);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:14px}
+.note b{color:var(--ink)}
+nav.chips{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 0;background:linear-gradient(180deg,var(--bg) 65%,transparent);scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-weight:600;font-size:14px}
+nav.chips a:hover{border-color:var(--acc)}
+.meal-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 6px}
+.mcard{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.mcard:hover{border-color:var(--acc)}
+.mc-emoji{font-size:22px}
+.mc-name{font-weight:700}
+.mc-macro{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+section.meal{margin:38px 0 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;scroll-margin-top:64px}
+.meal-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.meal-head img{width:100%;height:auto;border-radius:16px;display:block;background:#000;aspect-ratio:640/889;object-fit:cover}
+.meal-intro{min-width:0}
+.kicker{color:var(--acc);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+h2{font-size:clamp(21px,4.6vw,29px);margin:6px 0 8px;line-height:1.15;letter-spacing:-.01em}
+.meal-intro p{margin:0 0 12px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pill.kcal{background:rgba(255,138,61,.12);border-color:rgba(255,138,61,.45);color:#ffb37f}
+.pill.p{background:rgba(94,224,160,.1);border-color:rgba(94,224,160,.4);color:#8beebb}
+.pill.c{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.35);color:#ffe09a}
+.pill.f{background:rgba(255,122,156,.1);border-color:rgba(255,122,156,.35);color:#ffa4bb}
+h3{font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+table.ing{width:100%;border-collapse:collapse;font-size:15px}
+table.ing th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:0 8px 8px}
+table.ing td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+table.ing tbody tr:hover{background:rgba(255,255,255,.03)}
+table.ing .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ing td:first-child{overflow-wrap:anywhere}
+table.ing tfoot td{border-top:2px solid var(--line);font-weight:800;padding-top:10px}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:7px 0;padding-left:4px}
+ol.steps li::marker{color:var(--acc);font-weight:700}
+.summary{margin-top:38px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:18px}
+.summary table{width:100%;border-collapse:collapse;margin-top:8px}
+.summary td,.summary th{padding:9px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.summary td:first-child,.summary th:first-child{text-align:left}
+.summary tfoot td{font-weight:800;border-top:2px solid var(--line)}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tip b{display:block;margin-bottom:4px}
+.tip span{color:var(--muted);font-size:14px}
+footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--acc2)}
+@media (max-width:640px){
+  .wrap{padding:12px 12px 56px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .meal-head{grid-template-columns:1fr}
+  .meal-head img{aspect-ratio:4/5;max-height:420px}
+  section.meal{padding:13px;border-radius:18px}
+  .hide-s{display:none}
+  table.ing{font-size:14px}
+  table.ing td{padding:8px 5px}
+  .tips{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  table.ing{font-size:13px}
+  table.ing td,table.ing th{padding-left:3px;padding-right:3px}
+  table.ing td:first-child{font-size:13px}
+  table.ing{table-layout:fixed}
+  table.ing th,table.ing td{white-space:normal;overflow-wrap:anywhere}
+  table.ing th:nth-child(1){width:40%}
+  table.ing th:nth-child(2){width:20%}
+  table.ing th:nth-child(3){width:17%}
+  table.ing th:nth-child(4){width:23%}
+  .summary table th:nth-child(4),.summary table td:nth-child(4),.summary table th:nth-child(5),.summary table td:nth-child(5){display:none}
+  .summary table{font-size:13px}
+}
+@media print{body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">What I eat in a day · Liftwsarah</div>
+  <h1>High protein, low calorie, <span>dużo jedzenia</span> 🐎</h1>
+  <p class="lede">Cztery posiłki z reela „WHAT I EAT IN A DAY" — volume eating, 150 g+ białka i jedzenie, które wygląda jak góra. Przepisy przeliczone na gramy tak, żeby kcal i makro zgadzały się z tym, co pokazała autorka.</p>
+  <div class="stats">
+    <div class="stat"><b>1758</b><small>kcal / dzień</small></div>
+    <div class="stat"><b>171 g</b><small>białka</small></div>
+    <div class="stat"><b>161 g</b><small>węglowodanów</small></div>
+    <div class="stat"><b>56 g</b><small>tłuszczu</small></div>
+  </div>
+  <div class="note"><b>Skąd gramatury?</b> Autorka pokazała tylko 200 g białka jajka i sumy kcal/białka na ekranie (~400 / ~350 / ~400 / >600 kcal; 33 / 31 / 50 / 56 g P). Resztę wag odtworzyłem z kadrów i dopasowałem tak, aby suma makro się zgadzała. Wartości odżywcze: typowe dane USDA / etykiety UK. Twoje produkty mogą się różnić o ±5–10%.</div>
+</header>
+<nav class="chips">
+  <a href="#breakfast">🥣 Śniadanie</a><a href="#lunch">🥗 Lunch</a><a href="#dinner">🍕 Obiad</a><a href="#dessert">🍰 Deser</a><a href="#summary">📊 Podsumowanie</a>
+</nav>
+
+<div class="meal-cards">
+<a class="mcard" href="#breakfast"><span class="mc-emoji">🥣</span><span class="mc-name">Śniadanie</span><span class="mc-macro">384 kcal · 33 g P</span></a><a class="mcard" href="#lunch"><span class="mc-emoji">🥗</span><span class="mc-name">Lunch</span><span class="mc-macro">345 kcal · 32 g P</span></a><a class="mcard" href="#dinner"><span class="mc-emoji">🍕</span><span class="mc-name">Obiad</span><span class="mc-macro">403 kcal · 50 g P</span></a><a class="mcard" href="#dessert"><span class="mc-emoji">🍰</span><span class="mc-name">Deser</span><span class="mc-macro">627 kcal · 56 g P</span></a>
+</div>
+
+<section class="meal" id="breakfast">
+  <div class="meal-head">
+    <img src="img/wieiad-liftwsarah-2026-12/breakfast.jpg" alt="Różowa miseczka owsianki z malinami, borówkami i serem" loading="lazy" width="640" height="889">
+    <div class="meal-intro">
+      <div class="kicker">🥣 8:00 · 319 g</div>
+      <h2>Śniadanie — Overnight egg white oats</h2>
+      <p>Owsianka przegotowana z białkiem jajka, noc w lodówce. Góra owoców i dodatków — pod 400 kcal, 33 g białka.</p>
+      <div class="pills"><span class="pill kcal">384 kcal</span><span class="pill p">33.3 g P</span><span class="pill c">42 g C</span><span class="pill f">9 g F</span></div>
+    </div>
+  </div>
+  <h3>Składniki i gramatura</h3>
+  <table class="ing">
+    <thead><tr><th>Składnik</th><th class="num">Waga</th><th class="num">kcal</th><th class="num">Białko</th><th class="num hide-s">Węgle</th><th class="num hide-s">Tłuszcz</th></tr></thead>
+    <tbody><tr><td>Białko jajka (płynne)</td><td class="num">200 g</td><td class="num">104</td><td class="num">21.8 g</td><td class="num hide-s">1.4</td><td class="num hide-s">0.4</td></tr>
+<tr><td>Płatki owsiane</td><td class="num">35 g</td><td class="num">133</td><td class="num">4.6 g</td><td class="num hide-s">23.7</td><td class="num hide-s">2.3</td></tr>
+<tr><td>Maliny</td><td class="num">40 g</td><td class="num">21</td><td class="num">0.5 g</td><td class="num hide-s">4.8</td><td class="num hide-s">0.3</td></tr>
+<tr><td>Borówki</td><td class="num">20 g</td><td class="num">11</td><td class="num">0.1 g</td><td class="num hide-s">2.9</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Gorzka czekolada 85%</td><td class="num">6 g</td><td class="num">36</td><td class="num">0.5 g</td><td class="num hide-s">1.3</td><td class="num hide-s">3.0</td></tr>
+<tr><td>Masło pistacjowe</td><td class="num">4 g</td><td class="num">24</td><td class="num">0.8 g</td><td class="num hide-s">0.7</td><td class="num hide-s">2.0</td></tr>
+<tr><td>Brązowy cukier</td><td class="num">4 g</td><td class="num">15</td><td class="num">0.0 g</td><td class="num hide-s">3.9</td><td class="num hide-s">0.0</td></tr>
+<tr><td>PBfit (odtłuszczone masło orzechowe w proszku)</td><td class="num">10 g</td><td class="num">40</td><td class="num">5.0 g</td><td class="num hide-s">3.0</td><td class="num hide-s">1.2</td></tr></tbody>
+    <tfoot><tr><td>Razem</td><td class="num">319 g</td><td class="num">384</td><td class="num">33.3 g</td><td class="num hide-s">42</td><td class="num hide-s">9</td></tr></tfoot>
+  </table>
+  <h3>Jak zrobić</h3>
+  <ol class="steps"><li>Wymieszaj 200 g białka jajka, 35 g płatków, 10 g PBfit, wanilię i odrobinę wody/syropu zero w słoiku lub pudełku.</li>
+<li>Wstaw do lodówki na całą noc — płatki wciągną płyn i podwoją objętość.</li>
+<li>Rano dorzuć maliny, borówki, pokruszoną czekoladę, masło pistacjowe, brązowy cukier i odrobinę syropu zero.</li>
+<li>Zamieszaj i jedz prosto z pudełka.</li></ol>
+</section>
+<section class="meal" id="lunch">
+  <div class="meal-head">
+    <img src="img/wieiad-liftwsarah-2026-12/lunch.jpg" alt="Kolorowa miska z batatem, burakami, pomidorami, jarmużem i ogórkiem" loading="lazy" width="640" height="889">
+    <div class="meal-intro">
+      <div class="kicker">🥗 13:00 · 453 g</div>
+      <h2>Lunch — Halloumi harvest bowl</h2>
+      <p>Warzywna miska z pieczonym batatem, kulkami z kurczaka i rumianym halloumi. ~350 kcal, 31 g białka.</p>
+      <div class="pills"><span class="pill kcal">345 kcal</span><span class="pill p">32.1 g P</span><span class="pill c">33 g C</span><span class="pill f">12 g F</span></div>
+    </div>
+  </div>
+  <h3>Składniki i gramatura</h3>
+  <table class="ing">
+    <thead><tr><th>Składnik</th><th class="num">Waga</th><th class="num">kcal</th><th class="num">Białko</th><th class="num hide-s">Węgle</th><th class="num hide-s">Tłuszcz</th></tr></thead>
+    <tbody><tr><td>Mielone piersi kurczaka</td><td class="num">65 g</td><td class="num">78</td><td class="num">14.6 g</td><td class="num hide-s">0.0</td><td class="num hide-s">2.3</td></tr>
+<tr><td>Halloumi</td><td class="num">28 g</td><td class="num">84</td><td class="num">6.2 g</td><td class="num hide-s">0.3</td><td class="num hide-s">6.7</td></tr>
+<tr><td>Twaróg granulowany (cottage cheese, light)</td><td class="num">40 g</td><td class="num">30</td><td class="num">4.4 g</td><td class="num hide-s">1.2</td><td class="num hide-s">1.4</td></tr>
+<tr><td>Twaróg z ananasem</td><td class="num">25 g</td><td class="num">21</td><td class="num">2.6 g</td><td class="num hide-s">1.8</td><td class="num hide-s">0.6</td></tr>
+<tr><td>Batat</td><td class="num">100 g</td><td class="num">86</td><td class="num">1.6 g</td><td class="num hide-s">20.0</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Ogórek</td><td class="num">50 g</td><td class="num">8</td><td class="num">0.3 g</td><td class="num hide-s">1.8</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Sałata</td><td class="num">40 g</td><td class="num">6</td><td class="num">0.6 g</td><td class="num hide-s">1.2</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Jarmuż</td><td class="num">20 g</td><td class="num">10</td><td class="num">0.9 g</td><td class="num hide-s">1.8</td><td class="num hide-s">0.2</td></tr>
+<tr><td>Pomidor</td><td class="num">50 g</td><td class="num">9</td><td class="num">0.5 g</td><td class="num hide-s">1.9</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Buraczki marynowane</td><td class="num">30 g</td><td class="num">12</td><td class="num">0.5 g</td><td class="num hide-s">2.9</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Coconut aminos</td><td class="num">5 g</td><td class="num">2</td><td class="num">0.0 g</td><td class="num hide-s">0.5</td><td class="num hide-s">0.0</td></tr></tbody>
+    <tfoot><tr><td>Razem</td><td class="num">453 g</td><td class="num">345</td><td class="num">32.1 g</td><td class="num hide-s">33</td><td class="num hide-s">12</td></tr></tfoot>
+  </table>
+  <h3>Jak zrobić</h3>
+  <ol class="steps"><li>Kulki z kurczaka: 65 g mielonej piersi + sól, pieprz, czosnek → uformuj kulki, air fryer ~10 min w 190°C.</li>
+<li>Batat 100 g w kostkę, natłuść sprayem, sól/pieprz/czosnek → air fryer ~12–15 min.</li>
+<li>Halloumi 28 g pansiruj na suchej patelni po 1–2 min z każdej strony.</li>
+<li>Ułóż w misce: jarmuż, sałata, ogórek, pomidor, buraczki, twaróg plain i ananasowy, kulki, halloumi.</li>
+<li>Skrop coconut aminos, dorzuć świeżą miętę.</li></ol>
+</section>
+<section class="meal" id="dinner">
+  <div class="meal-head">
+    <img src="img/wieiad-liftwsarah-2026-12/dinner.jpg" alt="Miska pizza bowl z warzywami, kurczakiem, grzankami i bazylią" loading="lazy" width="640" height="889">
+    <div class="meal-intro">
+      <div class="kicker">🍕 17:00 · 477 g</div>
+      <h2>Obiad — The pizza bowl</h2>
+      <p>Miska smakująca jak pizza: kurczak, passata, ser, grzanki-crust i bazylia. ~400 kcal, 50 g białka.</p>
+      <div class="pills"><span class="pill kcal">403 kcal</span><span class="pill p">49.6 g P</span><span class="pill c">22 g C</span><span class="pill f">15 g F</span></div>
+    </div>
+  </div>
+  <h3>Składniki i gramatura</h3>
+  <table class="ing">
+    <thead><tr><th>Składnik</th><th class="num">Waga</th><th class="num">kcal</th><th class="num">Białko</th><th class="num hide-s">Węgle</th><th class="num hide-s">Tłuszcz</th></tr></thead>
+    <tbody><tr><td>Mielone piersi kurczaka</td><td class="num">135 g</td><td class="num">162</td><td class="num">30.4 g</td><td class="num hide-s">0.0</td><td class="num hide-s">4.7</td></tr>
+<tr><td>Twaróg granulowany (cottage cheese, light)</td><td class="num">60 g</td><td class="num">44</td><td class="num">6.6 g</td><td class="num hide-s">1.8</td><td class="num hide-s">2.1</td></tr>
+<tr><td>Twaróg z ananasem</td><td class="num">25 g</td><td class="num">21</td><td class="num">2.6 g</td><td class="num hide-s">1.8</td><td class="num hide-s">0.6</td></tr>
+<tr><td>Tarty ser (mozzarella)</td><td class="num">20 g</td><td class="num">60</td><td class="num">4.4 g</td><td class="num hide-s">0.5</td><td class="num hide-s">4.4</td></tr>
+<tr><td>Parmezan</td><td class="num">5 g</td><td class="num">20</td><td class="num">1.6 g</td><td class="num hide-s">0.0</td><td class="num hide-s">1.4</td></tr>
+<tr><td>Grzanki (domowe, w kształcie crust)</td><td class="num">12 g</td><td class="num">49</td><td class="num">1.4 g</td><td class="num hide-s">8.6</td><td class="num hide-s">1.0</td></tr>
+<tr><td>Passata</td><td class="num">30 g</td><td class="num">9</td><td class="num">0.4 g</td><td class="num hide-s">1.5</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Ogórek</td><td class="num">40 g</td><td class="num">6</td><td class="num">0.3 g</td><td class="num hide-s">1.4</td><td class="num hide-s">0.0</td></tr>
+<tr><td>Sałata</td><td class="num">50 g</td><td class="num">8</td><td class="num">0.7 g</td><td class="num hide-s">1.4</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Pomidor</td><td class="num">40 g</td><td class="num">7</td><td class="num">0.4 g</td><td class="num hide-s">1.6</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Buraczki marynowane</td><td class="num">25 g</td><td class="num">10</td><td class="num">0.4 g</td><td class="num hide-s">2.4</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Jalapeño</td><td class="num">15 g</td><td class="num">4</td><td class="num">0.1 g</td><td class="num hide-s">1.0</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Ogórki konserwowe</td><td class="num">15 g</td><td class="num">2</td><td class="num">0.1 g</td><td class="num hide-s">0.3</td><td class="num hide-s">0.0</td></tr>
+<tr><td>Bazylia</td><td class="num">5 g</td><td class="num">1</td><td class="num">0.2 g</td><td class="num hide-s">0.1</td><td class="num hide-s">0.0</td></tr></tbody>
+    <tfoot><tr><td>Razem</td><td class="num">477 g</td><td class="num">403</td><td class="num">49.6 g</td><td class="num hide-s">22</td><td class="num hide-s">15</td></tr></tfoot>
+  </table>
+  <h3>Jak zrobić</h3>
+  <ol class="steps"><li>Sałata na dno, potem ogórek, pomidor, buraczki, jalapeño i ogórki konserwowe w kostkę.</li>
+<li>Twaróg plain + ananasowy, tarty ser, mielony kurczak (135 g) z ziołami włoskimi z patelni.</li>
+<li>Grzanki pieczone w air fryerze ułóż po bokach jak pizza crust.</li>
+<li>Passata 30 g z ziołami na górę, parmezan, mozzarella, listek bazylii.</li></ol>
+</section>
+<section class="meal" id="dessert">
+  <div class="meal-head">
+    <img src="img/wieiad-liftwsarah-2026-12/dessert.jpg" alt="Miseczka sernikowego jogurtu z malinami, kruszonką i polewą" loading="lazy" width="640" height="889">
+    <div class="meal-intro">
+      <div class="kicker">🍰 20:00 · 541 g</div>
+      <h2>Deser — Cheesecake yoghurt bowl</h2>
+      <p>Zero kompromisu w objętości: gęsty sernikowy jogurt, owoce, masła orzechowe i czekolada. &gt;600 kcal, 56 g białka.</p>
+      <div class="pills"><span class="pill kcal">627 kcal</span><span class="pill p">55.8 g P</span><span class="pill c">64 g C</span><span class="pill f">21 g F</span></div>
+    </div>
+  </div>
+  <h3>Składniki i gramatura</h3>
+  <table class="ing">
+    <thead><tr><th>Składnik</th><th class="num">Waga</th><th class="num">kcal</th><th class="num">Białko</th><th class="num hide-s">Węgle</th><th class="num hide-s">Tłuszcz</th></tr></thead>
+    <tbody><tr><td>Jogurt grecki 0%</td><td class="num">230 g</td><td class="num">131</td><td class="num">23.0 g</td><td class="num hide-s">8.7</td><td class="num hide-s">0.5</td></tr>
+<tr><td>Twaróg granulowany (cottage cheese, light)</td><td class="num">145 g</td><td class="num">107</td><td class="num">15.9 g</td><td class="num hide-s">4.3</td><td class="num hide-s">5.1</td></tr>
+<tr><td>PBfit chocolate</td><td class="num">20 g</td><td class="num">80</td><td class="num">10.0 g</td><td class="num hide-s">6.0</td><td class="num hide-s">2.4</td></tr>
+<tr><td>Daktyle</td><td class="num">15 g</td><td class="num">42</td><td class="num">0.4 g</td><td class="num hide-s">11.2</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Gorzka czekolada 85%</td><td class="num">8 g</td><td class="num">47</td><td class="num">0.6 g</td><td class="num hide-s">1.8</td><td class="num hide-s">4.0</td></tr>
+<tr><td>Banan</td><td class="num">40 g</td><td class="num">36</td><td class="num">0.4 g</td><td class="num hide-s">9.1</td><td class="num hide-s">0.1</td></tr>
+<tr><td>Masło migdałowe</td><td class="num">8 g</td><td class="num">49</td><td class="num">1.7 g</td><td class="num hide-s">1.5</td><td class="num hide-s">4.4</td></tr>
+<tr><td>Maliny</td><td class="num">50 g</td><td class="num">26</td><td class="num">0.6 g</td><td class="num hide-s">6.0</td><td class="num hide-s">0.3</td></tr>
+<tr><td>Płatki owsiane</td><td class="num">15 g</td><td class="num">57</td><td class="num">2.0 g</td><td class="num hide-s">10.2</td><td class="num hide-s">1.0</td></tr>
+<tr><td>Masło pistacjowe</td><td class="num">6 g</td><td class="num">36</td><td class="num">1.2 g</td><td class="num hide-s">1.1</td><td class="num hide-s">3.0</td></tr>
+<tr><td>Brązowy cukier</td><td class="num">4 g</td><td class="num">15</td><td class="num">0.0 g</td><td class="num hide-s">3.9</td><td class="num hide-s">0.0</td></tr></tbody>
+    <tfoot><tr><td>Razem</td><td class="num">541 g</td><td class="num">627</td><td class="num">55.8 g</td><td class="num hide-s">64</td><td class="num hide-s">21</td></tr></tfoot>
+  </table>
+  <h3>Jak zrobić</h3>
+  <ol class="steps"><li>Wymieszaj jogurt grecki 0% z twarogiem, wanilią i słodzikiem.</li>
+<li>Dodaj daktyle, kawałki banana, maliny (też mrożone), płatki, PBfit chocolate i gorzką czekoladę.</li>
+<li>Dolej masło migdałowe, masło pistacjowe, brązowy cukier i szczyptę soli.</li>
+<li>Wstaw do zamrażarki na ~1 h — gęstnieje jak cheesecake.</li></ol>
+</section>
+<section class="summary" id="summary">
+  <div class="eyebrow">Podsumowanie dnia</div>
+  <h2 style="margin-top:6px">Cały dzień na jednym ekranie</h2>
+  <table class="sum">
+    <thead><tr><th>Posiłek</th><th>kcal</th><th>Białko</th><th>Węgle</th><th>Tłuszcz</th></tr></thead>
+    <tbody>
+    <tr><td>🥣 Śniadanie — Overnight egg white oats</td><td>384</td><td>33.3 g</td><td>42 g</td><td>9 g</td></tr><tr><td>🥗 Lunch — Halloumi harvest bowl</td><td>345</td><td>32.1 g</td><td>33 g</td><td>12 g</td></tr><tr><td>🍕 Obiad — The pizza bowl</td><td>403</td><td>49.6 g</td><td>22 g</td><td>15 g</td></tr><tr><td>🍰 Deser — Cheesecake yoghurt bowl</td><td>627</td><td>55.8 g</td><td>64 g</td><td>21 g</td></tr>
+    </tbody>
+    <tfoot><tr><td>Razem</td><td>1758</td><td>170.8 g</td><td>161 g</td><td>56 g</td></tr></tfoot>
+  </table>
+  <div class="tips">
+    <div class="tip"><b>Objętość z białka</b><span>200 g białka jajka + płyn + noc w lodówce = owsianka, która rośnie w pudełku.</span></div>
+    <div class="tip"><b>Wszystko na wadze</b><span>Gramatury z tabel są po to, żebyś mógł odtworzyć wynik kcal 1:1. Warzywa waż, jeśli liczyisz dokładnie.</span></div>
+    <div class="tip"><b>Deser bez limitów</b><span>Autorka mówi wprost: deser nie jest „volume" — ma być tłusty i słodki. Dlatego ponad 600 kcal i 56 g P.</span></div>
+  </div>
+</section>
+<footer>
+  Źródło: <a href="https://www.facebook.com/reel/1539332730385858" rel="noopener">reel Liftwsarah — „WHAT I EAT IN A DAY"</a> (Facebook). Zdjęcia: kadry z reela. Przeliczenia makro: własne, na bazie USDA / etykiet.
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L-Sit → Handstand na parallettach — progresja 9 etapów (guide)</title>
+<style>
+:root{--bg:#131020;--card:#1d1832;--card2:#251e40;--ink:#ece8f7;--dim:#a89ec8;--acc:#ff9a3d;--acc2:#9a6bff;--ok:#5dd39e;--warn:#ffd166;--bad:#ff6b7a;--line:#3a2f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.55;padding-top:52px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.65em;margin:14px 0 6px;line-height:1.25}
+h2{font-size:1.3em;margin:34px 0 12px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.1em;margin:0;color:var(--ink)}
+p{margin:8px 0}
+.dim{color:var(--dim)}
+.badge{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:.8em;margin:2px 4px 2px 0;color:var(--dim)}
+.badge.b{color:var(--acc);border-color:var(--acc)}
+nav.top{position:fixed;top:0;left:0;right:0;height:52px;background:rgba(19,16,32,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:0 12px;overflow-x:auto;z-index:99;white-space:nowrap}
+nav.top a{color:var(--dim);font-size:.85em;padding:6px 10px;border-radius:8px}
+nav.top a:hover{background:var(--card2);color:var(--acc);text-decoration:none}
+.navprog{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:.8em;color:var(--acc);font-weight:700}
+.navprog .nb{width:90px;height:8px;background:var(--card2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.navprog .nb i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.hero{background:linear-gradient(135deg,rgba(154,107,255,.16),rgba(255,154,61,.10));border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0 16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.hero .txt{flex:1 1 340px}
+.hero .cover{flex:0 0 110px}
+.hero .cover img{width:110px;border-radius:12px;display:block;border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.dash .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pct{font-size:2.2em;font-weight:800;color:var(--acc);line-height:1}
+.bigbar{flex:1 1 200px;height:16px;background:var(--card2);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.bigbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:.75em;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font-size:1.05em;font-weight:700;margin-top:2px}
+.stat .v small{font-weight:400;color:var(--dim);font-size:.78em}
+.startrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:.86em;color:var(--dim)}
+.startrow input{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 8px;font-size:.95em;color-scheme:dark}
+.btn{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:6px 12px;font-size:.85em;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--acc)}
+.nextbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(93,211,158,.12),rgba(154,107,255,.10));border:1px solid var(--ok);border-radius:14px;padding:14px 18px;margin:14px 0}
+.nextbox .lbl{font-size:.75em;text-transform:uppercase;letter-spacing:.06em;color:var(--ok);font-weight:700}
+.nextbox .nm{font-size:1.25em;font-weight:800}
+.nextbox a{margin-left:auto;background:var(--acc);color:#131020;font-weight:700;padding:9px 16px;border-radius:10px;white-space:nowrap}
+.nextbox a:hover{text-decoration:none;filter:brightness(1.08)}
+.stage{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 14px 14px 0;padding:14px 16px;margin:16px 0;transition:opacity .2s,border-color .2s}
+.stage.active{border-left-color:var(--acc);box-shadow:0 0 0 1px rgba(255,154,61,.35);background:linear-gradient(180deg,rgba(255,154,61,.07),var(--card) 160px)}
+.stage.done{border-left-color:var(--ok);opacity:.72}
+.stage.done:hover{opacity:1}
+.shead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--acc)}
+.stage.done .num{background:var(--ok);color:#0e2a1c;border-color:var(--ok)}
+.stage.done .num::after{content:'✓'}
+.stage.done .num{font-size:0}
+.est{margin-left:auto;font-size:.78em;color:var(--dim);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:2px 10px}
+.nowbadge{font-size:.7em;font-weight:800;color:#131020;background:var(--acc);border-radius:8px;padding:2px 8px;letter-spacing:.04em}
+.donebadge{font-size:.7em;font-weight:800;color:#0e2a1c;background:var(--ok);border-radius:8px;padding:2px 8px;display:none}
+.stage.done .donebadge{display:inline-block}
+.stage.done .nowbadge{display:none}
+.crit{margin:10px 0 4px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.9em}
+.crit b{color:var(--ok)}
+.crit .arrow{color:var(--dim);font-size:.9em}
+.frames{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(115px,1fr);gap:8px;overflow-x:auto;margin:12px 0 4px;padding-bottom:4px}
+.fr img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+.fr .cap{font-size:.68em;color:var(--dim);text-align:center;margin-top:3px;line-height:1.25;min-height:2.6em}
+.how{margin-top:10px;font-size:.9em}
+.how b{color:var(--acc2)}
+.how ul{margin:4px 0 0 18px}
+.how li{margin:3px 0}
+.err{margin-top:8px;font-size:.82em;color:var(--warn);background:rgba(255,209,102,.07);border-left:3px solid var(--warn);padding:6px 10px;border-radius:0 6px 6px 0}
+.track{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.donebox{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95em;cursor:pointer;user-select:none}
+.donebox input{width:20px;height:20px;accent-color:var(--ok);cursor:pointer}
+.sess{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:.82em;color:var(--dim)}
+.sess .pill{display:inline-flex;align-items:center;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:3px 10px;cursor:pointer;user-select:none;color:var(--ink)}
+.sess .pill input{width:15px;height:15px;accent-color:var(--acc2);cursor:pointer}
+.sess .pill.on{border-color:var(--acc2);color:var(--ink);background:rgba(154,107,255,.14)}
+.pbar{margin-top:10px;height:8px;background:var(--card2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.pbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .25s}
+.pctxt{font-size:.75em;color:var(--dim);margin:4px 0 2px;text-align:right}
+.finalcard{background:linear-gradient(135deg,rgba(93,211,158,.16),rgba(255,154,61,.12));border:1px solid var(--ok);border-radius:16px;padding:16px 18px;margin:18px 0}
+.finalcard h3{color:var(--ok);font-size:1.25em}
+.totop{position:fixed;bottom:18px;right:18px;background:var(--acc);color:#131020;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:1.3em;text-decoration:none;z-index:98;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.totop:hover{text-decoration:none}
+ul.plain{margin:8px 0 8px 20px}ul.plain li{margin:4px 0}
+.note{border-left:3px solid var(--warn);background:rgba(255,209,102,.07);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.9em}
+.src{font-size:.76em;color:var(--dim)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.88em}
+th{background:var(--card2);color:var(--acc);text-align:left;padding:8px 10px;border:1px solid var(--line)}
+td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+td.st{text-align:center;white-space:nowrap}
+.ok{color:var(--ok)}
+@media(max-width:640px){.wrap{padding:10px}h1{font-size:1.35em}.hero{padding:14px}.pct{font-size:1.8em}table{font-size:.8em}}
+</style>
+</head>
+<body>
+<nav class="top">
+<a href="#dash">Postęp</a><a href="#etapy">Etapy</a><a href="#jak">Jak trenować</a><a href="#plan">Tabela</a>
+<span class="navprog"><span id="navpct">0%</span><span class="nb"><i id="navbar"></i></span></span>
+</nav>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="txt">
+    <h1>🤸 L-Sit → Handstand na parallettach</h1>
+    <p class="dim">Progresja <b>9 etapów</b> z 32-sekundowego reela <b>Sho Davies</b> — od leg raises do pełnego press handstandu. Zaznaczaj co już umiesz, patrz co dalej i ile jeszcze zostało.</p>
+    <p>
+      <span class="badge b">🎯 Skille</span>
+      <span class="badge">9 etapów</span>
+      <span class="badge">~17 tyg. (est.)</span>
+      <span class="badge">2026-12-17</span>
+    </p>
+  </div>
+  <a class="cover" href="https://www.facebook.com/share/r/1ANx5pM2Xb/" title="Otwórz reel źródłowy"><img src="img/lsit-to-handstand-2026-12/intro-goal-1.jpg" alt="Kadr z reela: cel — handstand na parallettach" loading="lazy"></a>
+</div>
+
+<!-- DASHBOARD -->
+<section id="dash" class="card dash">
+  <div class="top">
+    <div class="pct" id="pct">0%</div>
+    <div class="bigbar"><i id="bar"></i></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">Aktualny etap</div><div class="v" id="stCur">—</div></div>
+    <div class="stat"><div class="k">Do następnego etapu</div><div class="v" id="stNext">—</div></div>
+    <div class="stat"><div class="k">Do końca (prognoza)</div><div class="v" id="stEnd">—</div></div>
+    <div class="stat"><div class="k">Etapy zaliczone</div><div class="v" id="stDone">0 / 9</div></div>
+  </div>
+  <div class="startrow">
+    <label>Data startu: <input type="date" id="startDate"></label>
+    <button class="btn" id="resetBtn">Reset postępu</button>
+    <span>Postęp zapisuje się w tej przeglądarce (localStorage).</span>
+  </div>
+</section>
+
+<div class="nextbox" id="nextbox">
+  <div>
+    <div class="lbl">Dalej rób to →</div>
+    <div class="nm" id="nextName">—</div>
+    <div class="dim" style="font-size:.86em" id="nextCrit">—</div>
+  </div>
+  <a id="nextLink" href="#s1">Idź do etapu →</a>
+</div>
+
+<h2 id="etapy">📋 Etapy — po kolei</h2>
+<p class="dim" style="font-size:.88em">Zdjęcia to klatki z reela (4 na etap = widać ruch). Zaznacz <b>✅ Zaliczone</b>, gdy spełnisz kryterium z filmu; „sesje" to tylko licznik praktyki (3 treningi/tydz.), który pomaga szacować czas. Kolejność jest ważna — nie przeskakuj.</p>
+
+<div id="stages"></div>
+
+<div class="finalcard" id="final">
+  <h3>🏆 SKILL UNLOCKED: L-Sit to Handstand</h3>
+  <p style="margin:6px 0 10px">Po etapie 9: <b>1 czysty press</b> z L-sit do handstandu na parallettach. To jest cel całej progresji.</p>
+  <div class="frames">
+    <div class="fr"><img src="img/lsit-to-handstand-2026-12/end-skill-1.jpg" alt="L-sit → handstand kadr 1" loading="lazy"><div class="cap">1 Start w L-sit</div></div>
+    <div class="fr"><img src="img/lsit-to-handstand-2026-12/end-skill-2.jpg" alt="L-sit → handstand kadr 2" loading="lazy"><div class="cap">2 Przeniesienie bioder</div></div>
+    <div class="fr"><img src="img/lsit-to-handstand-2026-12/end-skill-3.jpg" alt="L-sit → handstand kadr 3" loading="lazy"><div class="cap">3 Wypychanie</div></div>
+    <div class="fr"><img src="img/lsit-to-handstand-2026-12/end-skill-4.jpg" alt="L-sit → handstand kadr 4" loading="lazy"><div class="cap">4 Handstand</div></div>
+  </div>
+</div>
+
+<h2 id="jak">🧠 Jak trenować</h2>
+<div class="card">
+  <ul class="plain">
+    <li><b>3 sesje / tydzień</b> (np. pon / śr / pt), <b>15–20 min</b> — rozgrzewka nadgarstków 3 min, potem ćwiczenia z bieżącego etapu.</li>
+    <li><b>Zasada 3 sesji na górze zakresu</b> — zanim uznasz kryterium za zaliczone, zrób je 3 razy z rzędu w osobnych sesjach.</li>
+    <li><b>„Clean reps"</b> = pełny zakres, bez bujania i odbijania; wolniej = lepiej.</li>
+    <li>Nie porzucaj wcześniejszych etapów — rób je jako rozgrzewkę (2–3 serie), nowy etap wchodzi na końcu.</li>
+    <li>Wszystko na <b>parallettach</b> (w reelu: Gornation). Nadgarstki: rób wersje na pięściach/neutralnym chwycie, gdy bolą.</li>
+    <li>Estymaty dni są orientacyjne (dla średnio zaawansowanego, 3 sesje/tydz.); przy dobrym czuciu ciała idzie szybciej, przy zerowej bazie — dłużej.</li>
+  </ul>
+  <div class="note">⚠️ Ostry ból nadgarstka / barku = stop i zmiana wariantu. To guide z reela, nie plan medyczny.</div>
+</div>
+
+<h2 id="plan">📊 Tabela — skrót progresji</h2>
+<div class="card" style="overflow-x:auto">
+<table>
+<tr><th>#</th><th>Ćwiczenie</th><th>Kryterium przejścia (z filmu)</th><th>Est. dni</th><th>Status</th></tr>
+<tbody id="planRows"></tbody>
+</table>
+<p class="src" style="margin-top:8px">Źródło: <a href="https://www.facebook.com/share/r/1ANx5pM2Xb/">reel Sho Davies (~32 s, 14K views)</a> — kadry z filmu, kryteria wprost z napisów na ekranie. Estymaty czasu: moje (na podstawie typowych progresji).</p>
+</div>
+
+<p class="src" style="margin:20px 0 40px">Guide wygenerowany 2026-12-17 • format: raporty GJ (GitHub Pages). Postęp zapisuje się lokalnie w przeglądarce.</p>
+</div>
+
+<a class="totop" href="#" title="Na górę">↑</a>
+
+<script>
+const IMG = 'img/lsit-to-handstand-2026-12/';
+
+const STAGES = [
+ {id:'s1', name:'Leg Raises', crit:'12 powtórzeń', days:7, sessions:3, img:'s1-leg-raises',
+  caps:['Nogi w górze, tułów pionowo','Opuszczanie nóg','Unoszenie nóg','Nogi wyprostowane w poziomie'],
+  how:['Siad między poręczami, ręce wyprostowane, barki w dół (depresja).',
+       'Nogi złączone i proste — podnoś je do kąta 90° do tułowia (pozycja L).',
+       'Opuszczaj kontrolowanie (2–3 s), bez odkładania stóp na ziemię.',
+       'Powtórz 12 razy, tułów nie buja się w tył.'],
+  err:'Bujanie nogami i odchylanie się w tył — to kradnie siłę z core.' },
+ {id:'s2', name:'Bum Lifts', crit:'10 powtórzeń', days:7, sessions:3, img:'s2-bum-lifts',
+  caps:['Biodra w górze','Opuszczanie','Unoszenie','Pozycja wyjściowa'],
+  how:['Siad na podłodze, nogi wyprostowane przed siebie, dłonie na poręczach.',
+       'Ściśnij pośladki i wypchnij biodra w górę — całe ciało od głowy do stóp w jednej linii.',
+       'Zatrzymaj 1 s na górze, opuść powoli.',
+       '10 czystych powtórzeń.'],
+  err:'Uginanie kolan albo odrywanie ramion od poręczy, żeby „dociągnąć" biodra.' },
+ {id:'s3', name:'Hamstring Stretch', crit:'sięgnięcie kostki', days:7, sessions:3, img:'s3-hamstring',
+  caps:['Siad, prosta noga','Wychył z prostymi plecami','Pełny wychył','Ręce do kostki'],
+  how:['Siad na podłodze, jedna noga prosta, druga zgięta.',
+       'Plecy wyprostowane — prowadź klatkę do uda, nie zaokrąglaj kręgosłupa.',
+       'Sięgaj palcami do kostki/stopy, utrzymaj 20–30 s i oddychaj.',
+       'Zamieniaj strony; w każdej sesji o centymetr dalej.'],
+  err:'Szarpiesz się zaokrąglonym grzbietem — to rozciąga plecy, nie hamstring.' },
+ {id:'s4', name:'L-Sit', crit:'8 sekund podtrzymania', days:14, sessions:6, img:'s4-l-sit',
+  caps:['L-sit — nogi w poziomie','Przytrzymanie','Przytrzymanie','Przytrzymanie'],
+  how:['Ręce na poręczach, barki aktywnie w dół (nie zapadaj się).',
+       'Nogi proste, uniesione do poziomu — biodra odrywają się od podłogi.',
+       'Głowa neutralna, wzrok przed siebie, oddychaj.',
+       'Celuj w 3 × 8 s; wstaw wersję krzyżową (gina nogi) tylko jako krok pomocniczy.'],
+  err:'Zapadnięte barki i ugięte kolana — wtedy to już nie jest L-sit.' },
+ {id:'s5', name:'Pike Pushup', crit:'10 czystych powtórzeń', days:14, sessions:6, img:'s5-pike-pushup',
+  caps:['Pozycja pike — biodra wysoko','Opuszczanie','Dół — głowa przy dłoniach','Wyprost'],
+  how:['Dłonie na poręczach, stopy na podłodze, biodra wysoko — ciało w literę V.',
+       'Głowa schodzi do linii dłoni, łokcie blisko tułowia (nie na boki).',
+       'Wypychaj się przez barki do góry.',
+       '10 czystych powtórzeń — bez klatki wysuniętej w przód.'],
+  err:'Biodra za nisko = zwykłe pompki, nie pike. Łokcie na zewnątrz = przeciążenie barków.' },
+ {id:'s6', name:'Elevated Pike PU', crit:'8 czystych powtórzeń', days:14, sessions:6, img:'s6-elevated-pike',
+  caps:['Stopy na podwyższeniu','Opuszczanie','Dół','Wyprost'],
+  how:['Stopy na skrzyni/stepie (podwyższenie ok. 30–40 cm).',
+       'Biodra nad dłońmi, tułów bliżej pionu — to bazowy wariant dla pressu.',
+       'Głowa do linii dłoni, łokcie blisko ciała, pełny zakres.',
+       '8 czystych powtórzeń.'],
+  err:'Szerszy rozstaw stóp bez potrzeby i zapadanie w barki.' },
+ {id:'s7', name:'Floating Pike PU', crit:'6 czystych powtórzeń', days:14, sessions:6, img:'s7-floating-pike',
+  caps:['Pozycja wysoka','Opuszczanie','Dół','Wyprost'],
+  how:['W pike na poręczach — jedna noga unoszona, „pływa" w powietrzu (albo stopy wysoko).',
+       'Ciężar idzie bardziej na ręce; biodra utrzymuj wysoko.',
+       'Pełny zakres: głowa do dłoni → wyprost.',
+       '6 czystych powtórzeń.'],
+  err:'Brak pionu bioder — robi się zwykłe pompki z uniesioną nogą.' },
+ {id:'s8', name:'L-Sit Pull Through', crit:'5 powtórzeń', days:14, sessions:6, img:'s8-pull-through',
+  caps:['L-sit','Wychył w przód','Biodra nad dłońmi','Przejście'],
+  how:['Start w L-sit na poręczach.',
+       'Przechyl tułów w przód, przenieś biodra nad dłonie.',
+       'Nogi przechodzą „przez" ręce (uginać kolana, jeśli trzeba).',
+       'Kontrolowane 5 powtórzeń — bez machania.'],
+  err:'Machanie nogami zamiast przenoszenia ciężaru — to jest most do pressa.' },
+ {id:'s9', name:'Handstand Press', crit:'1 czysty press', days:28, sessions:12, img:'s9-handstand-press',
+  caps:['Zgięte ręce, nogi przy klatce','Wypychanie','Pośrednia','Handstand'],
+  how:['Start w tuck/L-sit na poręczach, ręce na poręczach.',
+       'Łokcie blisko ciała, barki nad dłoniami — wypychaj, prostując ręce.',
+       'Nogi rozwijaj do góry po osiągnięciu pionu.',
+       '1 czysty press — bez odbicia nóg i bez rozjeżdżania łokci.'],
+  err:'Odbicie nogami (kick) i łokcie na zewnątrz — to wersja siłowa poza progresją.' }
+];
+
+const KEY = 'lsitHsGuideV1';
+function defaultState(){
+  return { start: new Date().toISOString().slice(0,10), done:{}, sess:{} };
+}
+let state = (()=>{ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.done){ for(const st of STAGES) s.sess[st.id] = s.sess[st.id] || new Array(st.sessions).fill(false); return s; } }catch(e){} return defaultState(); })();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function frac(st){
+  if(state.done[st.id]) return 1;
+  const arr = state.sess[st.id] || [];
+  const n = arr.filter(Boolean).length;
+  return 0.85 * (n / st.sessions);
+}
+
+function fmtDate(d){ return d.toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function daysWord(n){ if(n===1) return '1 dzień'; return n + ' dni'; }
+
+function render(){
+  // total
+  let total = 0; STAGES.forEach(st=> total += frac(st));
+  const pct = Math.round(100 * total / STAGES.length);
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('navbar').style.width = pct + '%';
+  document.getElementById('navpct').textContent = pct + '%';
+
+  const doneCount = STAGES.filter(st=>state.done[st.id]).length;
+  document.getElementById('stDone').textContent = doneCount + ' / ' + STAGES.length;
+
+  // cards
+  const host = document.getElementById('stages');
+  host.innerHTML = '';
+  let activeId = null;
+  for(const st of STAGES){ if(!state.done[st.id]){ activeId = st.id; break; } }
+
+  STAGES.forEach((st, idx)=>{
+    const done = !!state.done[st.id];
+    const isActive = (st.id === activeId);
+    const f = frac(st);
+    const el = document.createElement('article');
+    el.className = 'stage' + (done?' done':'') + (isActive?' active':'');
+    el.id = st.id;
+    let sessHtml = '';
+    const arr = state.sess[st.id] || new Array(st.sessions).fill(false);
+    for(let i=0;i<st.sessions;i++){
+      sessHtml += `<label class="pill${arr[i]?' on':''}"><input type="checkbox" data-sess="${st.id}" data-i="${i}" ${arr[i]?'checked':''}>S${i+1}</label>`;
+    }
+    let frames = '';
+    st.caps.forEach((c,i)=>{
+      frames += `<div class="fr"><img src="${IMG}${st.img}-${i+1}.jpg" alt="${st.name} — kadr ${i+1} z reela" loading="lazy"><div class="cap">${i+1}. ${c}</div></div>`;
+    });
+    el.innerHTML = `
+      <div class="shead">
+        <div class="num">${idx+1}</div>
+        <h3>${idx+1}. ${st.name}</h3>
+        <span class="nowbadge">▶ TERAZ</span>
+        <span class="donebadge">✓ ZALICZONE</span>
+        <span class="est">~${st.days} dni</span>
+      </div>
+      <div class="crit"><b>Kryterium:</b> ${st.crit} <span class="arrow">→ następny etap</span></div>
+      <div class="frames">${frames}</div>
+      <div class="how"><b>Jak zrobić:</b><ul>${st.how.map(h=>'<li>'+h+'</li>').join('')}</ul></div>
+      <div class="err">⚠️ ${st.err}</div>
+      <div class="track">
+        <label class="donebox"><input type="checkbox" data-done="${st.id}" ${done?'checked':''}> ✅ Zaliczone — kryterium spełnione (${st.crit})</label>
+        <div class="sess">Sesje (3 treningi/tydz.): ${sessHtml}</div>
+        <div class="pbar"><i style="width:${Math.round(f*100)}%"></i></div>
+        <div class="pctxt">etap: ${Math.round(f*100)}%</div>
+      </div>`;
+    host.appendChild(el);
+  });
+
+  // active + remaining calc
+  let nextStage = null;
+  for(const st of STAGES){ if(!state.done[st.id]){ nextStage = st; break; } }
+  const cur = document.getElementById('stCur');
+  const stNext = document.getElementById('stNext');
+  const stEnd = document.getElementById('stEnd');
+  if(!nextStage){
+    cur.textContent = 'Wszystko ✓';
+    stNext.textContent = '—';
+    stEnd.innerHTML = '🏆 Ukończone!';
+    document.getElementById('nextName').textContent = '🏆 Cel osiągnięty — L-Sit to Handstand';
+    document.getElementById('nextCrit').textContent = 'Wszystkie etapy zaliczone. Gratulacje!';
+    document.getElementById('nextLink').textContent = 'Zabookmarkuj';
+    document.getElementById('nextLink').href = '#final';
+  } else {
+    const i = STAGES.indexOf(nextStage);
+    cur.innerHTML = `${i+1}/9 <small>${nextStage.name}</small>`;
+    const remCur = Math.ceil(nextStage.days * (1 - frac(nextStage)));
+    stNext.textContent = remCur > 0 ? '~' + daysWord(remCur) : 'jutro';
+    let remAll = 0;
+    for(const st of STAGES){ if(!state.done[st.id]) remAll += st.days * (1 - frac(st)); }
+    remAll = Math.ceil(remAll);
+    const endDate = new Date(); endDate.setDate(endDate.getDate() + remAll);
+    stEnd.innerHTML = `~${daysWord(remAll)} <small>(≈${(remAll/7).toFixed(1)} tyg., ~${fmtDate(endDate)})</small>`;
+    document.getElementById('nextName').textContent = `${i+1}. ${nextStage.name}`;
+    document.getElementById('nextCrit').textContent = `Kryterium: ${nextStage.crit}`;
+    document.getElementById('nextLink').href = '#' + nextStage.id;
+    document.getElementById('nextLink').textContent = 'Idź do etapu →';
+  }
+
+  // plan table
+  const rows = [];
+  STAGES.forEach((st,i)=>{
+    const d = !!state.done[st.id];
+    rows.push(`<tr><td>${i+1}</td><td><a href="#${st.id}">${st.name}</a></td><td>${st.crit}</td><td>${st.days}</td><td class="st">${d?'<span class="ok">✅</span>':'—'}</td></tr>`);
+  });
+  document.getElementById('planRows').innerHTML = rows.join('');
+
+  document.getElementById('startDate').value = state.start || new Date().toISOString().slice(0,10);
+}
+
+document.addEventListener('change', e=>{
+  const t = e.target;
+  if(t.matches('input[data-done]')){ state.done[t.dataset.done] = t.checked; save(); render(); }
+  else if(t.matches('input[data-sess]')){
+    const id = t.dataset.sess, i = +t.dataset.i;
+    state.sess[id][i] = t.checked;
+    save(); render();
+  }
+  else if(t.id === 'startDate'){ state.start = t.value; save(); render(); }
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(confirm('Wyczyścić cały postęp?')){ state = defaultState(); save(); render(); }
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L-Sit → Handstand — krótki poradnik (9 etapów)</title>
+<style>
+:root{--bg:#131020;--card:#1d1832;--card2:#251e40;--ink:#ece8f7;--dim:#b3a9d1;--acc:#ff9a3d;--ok:#5dd39e;--bad:#ff8593;--line:#3a2f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.45;overflow-x:hidden}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;line-height:1.25}
+.sub{color:var(--dim);font-size:.9em;margin-top:4px}
+.top{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pct{font-size:1.8em;font-weight:800;color:var(--acc)}
+.bar{height:10px;background:var(--card2);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.now{margin-top:10px;border-left:4px solid var(--acc);padding:6px 10px;background:var(--card2);border-radius:0 8px 8px 0}
+.now b{color:var(--acc);letter-spacing:.05em}
+.now.win{border-color:var(--ok)}.now.win b{color:var(--ok)}
+.est{color:var(--dim);font-size:.85em;margin-top:6px}
+.rule{font-size:.88em;color:var(--dim);margin:10px 0}
+ol{list-style:none}
+.st{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;margin:8px 0;padding:8px 10px}
+.st.active{border-left-color:var(--acc)}
+.st.done{border-left-color:var(--ok)}
+.st.done .nm{color:var(--dim)}
+.row{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85em}
+.st.done .num{background:var(--ok);color:#0e2a1c;border-color:var(--ok)}
+.mid{flex:1;min-width:0}
+.nm{font-weight:700}
+.cr{font-size:.88em;color:var(--dim)}
+.days{white-space:nowrap}
+.chk{flex:none;display:flex;align-items:center;gap:6px;font-size:.85em;font-weight:600;cursor:pointer;padding:6px 2px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--ok);cursor:pointer}
+details{margin-top:4px}
+summary{cursor:pointer;color:var(--acc);font-size:.85em;padding:6px 0;min-height:32px}
+ul.cue{margin:2px 0 6px 18px;font-size:.9em}
+.err{font-size:.88em;color:var(--bad);margin-bottom:8px}
+.fr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.fr img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;background:var(--card2)}
+.foot{margin:18px 0 8px;font-size:.85em;color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+button{background:none;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.85em;cursor:pointer}
+button:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>L-Sit → Handstand na parallettach</h1>
+<p class="sub">Krótka wersja · 9 etapów · <a href="lsit-to-handstand-2026-12.html">pełny poradnik</a></p>
+
+<section class="top" aria-label="Postęp">
+  <div class="pr"><span class="pct" id="pct">0%</span><span id="cnt">0 / 9 zaliczone</span></div>
+  <div class="bar" role="progressbar" aria-label="Postęp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barfill"></i></div>
+  <div class="now" id="now" aria-live="polite"></div>
+  <p class="est" id="est"></p>
+</section>
+
+<p class="rule">3 treningi/tydz.; kryterium powtórz w 3 osobnych sesjach, potem zalicz. Czyste powtórzenia, bez szarpania. Ostry ból = stop.</p>
+
+<ol id="list"></ol>
+
+<div class="foot">
+  <span>Źródło: <a href="https://www.facebook.com/share/r/1ANx5pM2Xb/" rel="noopener">reel Sho Davies</a></span>
+  <button type="button" id="reset">Resetuj postęp</button>
+</div>
+</main>
+<script>
+const IMG='img/lsit-to-handstand-2026-12/';
+const STAGES=[
+ {id:'s1',name:'Leg Raises',crit:'12 powt.',days:7,img:'s1-leg-raises',cue:['Barki w dół, ręce proste','Nogi proste do 90°, opuszczaj 2–3 s'],err:'Bujanie nogami i odchylanie się w tył.'},
+ {id:'s2',name:'Bum Lifts',crit:'10 powt.',days:7,img:'s2-bum-lifts',cue:['Ściśnij pośladki, biodra w górę','Pauza 1 s na górze, powoli w dół'],err:'Ugięte kolana lub ramiona odrywane od poręczy.'},
+ {id:'s3',name:'Hamstring Stretch',crit:'sięgnięcie kostki',days:7,img:'s3-hamstring',cue:['Plecy proste, klatka do uda','Trzymaj 20–30 s i oddychaj'],err:'Szarpanie zaokrąglonym grzbietem.'},
+ {id:'s4',name:'L-Sit',crit:'8 s',days:14,img:'s4-l-sit',cue:['Barki aktywnie w dół','Nogi proste, biodra nad podłogą'],err:'Zapadnięte barki i ugięte kolana.'},
+ {id:'s5',name:'Pike Pushup',crit:'10 clean',days:14,img:'s5-pike-pushup',cue:['Biodra wysoko, ciało w V','Głowa do linii dłoni, łokcie przy tułowiu'],err:'Biodra za nisko — wychodzi zwykła pompka.'},
+ {id:'s6',name:'Elevated Pike PU',crit:'8 clean',days:14,img:'s6-elevated-pike',cue:['Stopy na podwyższeniu 30–40 cm','Biodra nad dłońmi, pełny zakres'],err:'Zapadanie w barki, łokcie na boki.'},
+ {id:'s7',name:'Floating Pike PU',crit:'6 clean',days:14,img:'s7-floating-pike',cue:['Ciężar na ręce, biodra wysoko','Pełny zakres: głowa do dłoni → wyprost'],err:'Brak pionu bioder — zwykłe pompki.'},
+ {id:'s8',name:'L-Sit Pull Through',crit:'5 powt.',days:14,img:'s8-pull-through',cue:['Przechyl tułów, biodra nad dłonie','Kontrolowanie, bez machania'],err:'Machanie nogami zamiast przenoszenia ciężaru.'},
+ {id:'s9',name:'Handstand Press',crit:'1 clean press',days:28,img:'s9-handstand-press',cue:['Łokcie blisko ciała, barki nad dłońmi','Nogi rozwijaj dopiero w pionie'],err:'Odbicie nogami (kick) i łokcie na zewnątrz.'}
+];
+const KEY='lsitHsGuideShortV1',OLD='lsitHsGuideV1';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)return s;}catch(e){}
+  const st={done:{}};
+  try{const o=JSON.parse(localStorage.getItem(OLD));
+    if(o&&o.done)for(const x of STAGES)if(o.done[x.id])st.done[x.id]=true;
+    if(o&&o.done)save(st);}catch(e){}
+  return st;
+}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+const state=load();
+const list=document.getElementById('list');
+function fmt(d){if(d<=0)return '0 dni';const w=Math.round(d/7);return d+' dni (~'+w+' tyg.)';}
+function render(){
+  const act=STAGES.find(s=>!state.done[s.id]);
+  const n=STAGES.filter(s=>state.done[s.id]).length;
+  const pct=Math.round(n/STAGES.length*100);
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('cnt').textContent=n+' / '+STAGES.length+' zaliczone';
+  document.getElementById('barfill').style.width=pct+'%';
+  document.getElementById('bar').setAttribute('aria-valuenow',pct);
+  const now=document.getElementById('now'),est=document.getElementById('est');
+  if(!act){
+    now.className='now win';now.innerHTML='<b>CEL OSIĄGNIĘTY</b><br>Wszystkie 9 etapów zaliczone — L-sit press do handstandu!';
+    est.textContent='';
+  }else{
+    now.className='now';
+    now.innerHTML='<b>TERAZ</b> · etap '+(STAGES.indexOf(act)+1)+'/9: <strong>'+esc(act.name)+'</strong><br>Kryterium: '+esc(act.crit);
+    const rem=STAGES.filter(s=>!state.done[s.id]).reduce((a,s)=>a+s.days,0);
+    est.textContent='Orientacyjnie: do następnego ok. '+fmt(act.days)+', do końca ok. '+fmt(rem)+' (zależy od regularności).';
+  }
+  const open=new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.id));
+  const first=!list.children.length;
+  list.innerHTML=STAGES.map((s,i)=>{
+    const d=!!state.done[s.id],a=act&&act.id===s.id;
+    const isOpen=first?a:open.has(s.id);
+    const imgs=[1,2,3,4].map(k=>'<img src="'+IMG+s.img+'-'+k+'.jpg" alt="'+esc(s.name)+' — kadr '+k+'/4" loading="lazy">').join('');
+    return '<li class="st'+(d?' done':'')+(a?' active':'')+'"'+(a?' aria-current="step"':'')+'>'+
+     '<div class="row"><span class="num" aria-hidden="true">'+(d?'✓':i+1)+'</span>'+
+     '<div class="mid"><div class="nm">'+(i+1)+'. '+esc(s.name)+'</div><div class="cr">'+esc(s.crit)+' · <span class="days">~'+s.days+' dni</span></div></div>'+
+     '<label class="chk"><input type="checkbox" data-id="'+s.id+'"'+(d?' checked':'')+'> Zaliczone</label></div>'+
+     '<details data-id="'+s.id+'"'+(isOpen?' open':'')+'><summary>Wskazówki i kadry</summary>'+
+     '<ul class="cue">'+s.cue.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>'+
+     '<p class="err">Błąd: '+esc(s.err)+'</p><div class="fr">'+imgs+'</div></details></li>';
+  }).join('');
+}
+list.addEventListener('change',e=>{
+  const t=e.target;if(!t.matches('input[data-id]'))return;
+  const id=t.dataset.id;
+  if(t.checked)state.done[id]=true;else delete state.done[id];
+  save(state);render();
+  const c=list.querySelector('input[data-id="'+id+'"]');if(c)c.focus();
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  if(confirm('Zresetować cały postęp w tej wersji?')){state.done={};save(state);list.innerHTML='';render();}
+});
+render();
+</script>
+</body>
+</html>

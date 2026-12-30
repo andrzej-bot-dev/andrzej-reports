@@ -14,9 +14,17 @@ header{position:sticky;top:0;z-index:60;background:rgba(18,15,32,.95);backdrop-f
 .hbar{display:flex;align-items:center;gap:10px;padding:8px 12px;max-width:1240px;margin:0 auto}
 .brand{font-weight:800;font-size:14px;white-space:nowrap}
 .brand small{color:var(--muted);font-weight:400}
+.brand .bsub{color:var(--muted);font-weight:400}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{background:transparent;border:1px solid transparent;color:var(--muted);padding:7px 11px;border-radius:999px;font-size:13px;white-space:nowrap;cursor:pointer}
+@media(max-width:700px){
+  .hbar{flex-direction:column;align-items:stretch;gap:4px;padding:6px 10px 4px}
+  .brand{font-size:13px}
+  .brand .bsub{display:none}
+  .tabs{width:100%;gap:3px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .tabs button{padding:6px 9px;font-size:12.5px;flex:0 0 auto}
+}
 .tabs button.active{background:#2b2347;color:#fff;border-color:#4a3d78}
 main{max-width:1240px;margin:0 auto;padding:10px 12px 90px}
 .view{padding-top:4px}
@@ -102,7 +110,7 @@ td.l,th.l{text-align:left}
 <body>
 <header>
   <div class="hbar">
-    <div class="brand">🛴 Alibaba e-scooters <small>· 80 ofert MOQ 1 · 30.12.2026</small></div>
+    <div class="brand">🛴 Alibaba e-scooters <span class="bsub">· 80 ofert MOQ 1 · 30.12.2026</span></div>
     <nav class="tabs" id="tabs">
       <button data-tab="rank" class="active">🏆 Rankingi</button>
       <button data-tab="list">📋 Oferty</button>

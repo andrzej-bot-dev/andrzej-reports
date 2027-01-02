@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Deep research: turystyka protetyczna dla protezy uda bez elektroniki — Polska vs Turcja, Tajlandia, Chiny, Indie, Ukraina, UE. Ceny, prawo, koszty ukryte, doświadczenia pacjentów.">
+<title>Turystyka protetyczna — proteza uda bez elektroniki (Polska vs zagranica)</title>
+<style>
+:root{--bg:#131020;--card:#1d1832;--card2:#25203d;--ink:#ece8f7;--muted:#aaa2c2;--line:#38304f;--orange:#ff9d68;--purple:#b69cff;--green:#79ddb0;--yellow:#ffd479;--red:#ff7e7e;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:radial-gradient(1000px 500px at 90% -10%,#392557 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--purple);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{width:min(1160px,94%);margin:auto}
+.topnav{position:sticky;top:0;z-index:10;background:#131020eb;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topnav .wrap{height:58px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:850;white-space:nowrap;color:var(--ink)}
+.navlinks{display:flex;gap:7px;overflow:auto;scrollbar-width:none}
+.navlinks a{white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:12.5px;background:#ffffff05}
+.hero{padding:52px 0 22px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--orange);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.03;letter-spacing:-.045em;max-width:960px;margin:15px 0}
+.hero .lead{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:820px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.button{display:inline-block;background:var(--orange);color:#24150d;font-weight:800;padding:11px 16px;border-radius:12px}
+.button.secondary{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 8px}
+.metric{background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;min-height:92px}
+.metric span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.metric strong{font-size:clamp(19px,2.6vw,27px);line-height:1.2}
+.metric.hot{border-color:#ff9d6860}.metric.hot strong{color:var(--orange)}
+.metric.ok strong{color:var(--green)}
+.metric.bad strong{color:var(--red)}
+.notice{border-left:4px solid var(--yellow);background:#ffd4790c;padding:15px 18px;border-radius:0 12px 12px 0;color:#e9dfbd;margin:16px 0}
+.notice strong{color:var(--yellow)}
+.notice.green{border-color:var(--green);background:#79ddb00c;color:#c9efdd}.notice.green strong{color:var(--green)}
+.notice.red{border-color:var(--red);background:#ff7e7e0c;color:#f3cccc}.notice.red strong{color:var(--red)}
+section{margin:30px 0}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:40px 0 14px}
+.section-title h2{margin:0;font-size:clamp(24px,3.4vw,32px);letter-spacing:-.025em}
+.section-title p{margin:0;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:13.5px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+td img{width:56px;height:56px;object-fit:cover;border-radius:9px;display:block}
+.tblwrap{overflow-x:auto}
+.ok{color:var(--green);font-weight:800}.warn{color:var(--yellow);font-weight:800}.bad{color:var(--red);font-weight:800}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;border:1px solid var(--line)}
+.tag.g{color:var(--green);border-color:#79ddb055}.tag.y{color:var(--yellow);border-color:#ffd47950}.tag.r{color:var(--red);border-color:#ff7e7e55}
+.country{background:linear-gradient(160deg,#211b38,var(--card));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin:18px 0}
+.country-head{display:grid;grid-template-columns:1fr 190px;gap:18px;align-items:start}
+.country-head h3{margin:0 0 4px;font-size:26px;letter-spacing:-.03em}
+.country-head p{margin:0;color:var(--muted);font-size:14.5px}
+.thumb{width:100%;height:130px;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.fact{background:#100d1d66;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fact span{display:block;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em}
+.fact strong{font-size:15px}
+.country ul{margin:8px 0 0;padding-left:20px}
+.country li{margin:6px 0;color:#d9d3e9}
+.country li strong{color:var(--ink)}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.card h3{margin:0 0 10px;font-size:18px}
+.card p{margin:6px 0;color:#d5cfe5;font-size:14.5px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:#d5cfe5}
+.card li{margin:5px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:750}
+details ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:#d5cfe5}
+.methodology{color:var(--muted);font-size:14px}
+.methodology a{color:var(--purple)}
+.footer{border-top:1px solid var(--line);margin-top:36px;padding:24px 0 70px;color:var(--muted);font-size:13px}
+.to-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#24150d;font-size:22px;font-weight:900;box-shadow:var(--shadow);z-index:20}
+.src{font-size:12px;color:#9189aa}
+blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--purple);background:#b69cff0d;border-radius:0 10px 10px 0;font-size:14px;color:#d8d2ea}
+@media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.country-head{grid-template-columns:1fr}.thumb{height:150px}.two{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}section .section-title{display:block}.section-title p{margin-top:4px}}
+@media(max-width:560px){body{font-size:15px}.wrap{width:94%}.topnav .wrap{gap:9px}.brand{font-size:13px}.navlinks a{font-size:11.5px;padding:5px 8px}.hero{padding-top:30px}.hero h1{font-size:36px}.kpis{grid-template-columns:1fr 1fr;gap:7px}.metric{min-height:76px;padding:10px}.metric strong{font-size:20px}.country{padding:16px;border-radius:18px}.facts{grid-template-columns:1fr}table{font-size:12px}th,td{padding:8px 7px}}
+@media print{body{background:#fff;color:#111}.topnav,.to-top,.hero-actions{display:none}.country,.card,.metric,details{box-shadow:none;background:#fff;border-color:#bbb;color:#111}td img{display:none}}
+</style>
+</head>
+<body id="top">
+<nav class="topnav"><div class="wrap"><a class="brand" href="#top">🦿 Turystyka protetyczna</a><div class="navlinks">
+<a href="#werdykt">Werdykt</a><a href="#tabela">Tabela</a><a href="#polska">Polska</a><a href="#turcja">Turcja</a><a href="#tajlandia">Tajlandia</a><a href="#chiny">Chiny</a><a href="#indie">Indie</a><a href="#ukraina">Ukraina</a><a href="#ue">UE</a><a href="#prawo">Prawo</a><a href="#doswiadczenia">Doświadczenia</a><a href="#logistyka">Logistyka</a><a href="#zrodla">Źródła</a>
+</div></div></nav>
+
+<main class="wrap">
+<header class="hero">
+<span class="eyebrow">📚 Deep research · 2 stycznia 2027 · 10 subagentów · 270 sekcji źródłowych</span>
+<h1>Proteza uda <span style="color:var(--orange)">bez elektroniki</span><br>— jechać za granicę czy nie?</h1>
+<p class="lead">Polska vs Turcja, Tajlandia, Chiny, Indie, Ukraina i UE. Realne ceny, co jest w cenie, ile trwa dopasowanie, co mówi prawo i co mówią pacjenci. Fokus: proteza <strong>transfemoralna, mechaniczna lub hydrauliczna</strong>.</p>
+<div class="hero-actions"><a class="button" href="#werdykt">Werdykt ↓</a><a class="button secondary" href="#tabela">Tabela kierunków ↓</a><a class="button secondary" href="https://andrzej-bot-dev.github.io/andrzej-reports/" target="_blank" rel="noopener">Inne raporty ↗</a></div>
+<div class="kpis">
+<div class="metric hot"><span>Rekomendacja</span><strong>Zostań w PL</strong></div>
+<div class="metric"><span>Rynki sprawdzone</span><strong>8 + prawo</strong></div>
+<div class="metric bad"><span>Zwrot z NFZ za granicę</span><strong>0 zł</strong></div>
+<div class="metric"><span>Pobyt za granicą</span><strong>2–4 tyg.</strong></div>
+</div>
+</header>
+
+<section id="coverage">
+<div class="section-title"><h2>Coverage — co sprawdziliśmy</h2><p>każde źródło z briefu = wiersz checklisty</p></div>
+<div class="tblwrap"><table>
+<thead><tr><th>Źródło / obszar</th><th>Status</th><th>Sekcje</th><th>Uwagi</th></tr></thead>
+<tbody>
+<tr><td>Polska — cenniki, NFZ, PFRON, fora</td><td class="ok">✅ COVERED</td><td>28</td><td>Orto Partner, Ortopes, Inovamed, Proteo, Mark Protetik, PSOZ, PFRON, IPON</td></tr>
+<tr><td>Turcja — Stambuł, Ankara, Bursa</td><td class="ok">✅ COVERED</td><td>23</td><td>Luxmed, Asyamed, Ortoport, Provital, Bookimed, SGK/SUT — brak cen above-knee</td></tr>
+<tr><td>Tajlandia — Bangkok, Chiang Mai, Phuket</td><td class="ok">✅ COVERED</td><td>32</td><td>CEPO, SOL, Ottobock, Fundacja Protez, SSPO, Bookimed</td></tr>
+<tr><td>Chiny — Pekin, Szanghaj, producenci</td><td class="ok">✅ COVERED</td><td>22</td><td>katalog urzędowy, Sohu, Bookimed, Alibaba, 优邦 (PL/EN/CN)</td></tr>
+<tr><td>Indie — Jaipur Foot, kliniki prywatne</td><td class="ok">✅ COVERED</td><td>27</td><td>BMVSS, ADIP, OrthoPro, Credence, KARE, Mobility Atlas</td></tr>
+<tr><td>Ukraina — Kijów, Lwów, Użhorod</td><td class="ok">✅ COVERED</td><td>39</td><td>АЄ.Брік, ORTOTOP, Unbroken, Superhumans, Bookimed</td></tr>
+<tr><td>UE — Hiszpania, Niemcy, Austria, Szwecja, Czechy</td><td class="ok">✅ COVERED</td><td>35</td><td>ADAMPI, AOK, resterconnecte, SÚKL, 1177, Bookimed</td></tr>
+<tr><td>Prawo / NFZ / PFRON / MDR / ubezpieczenia</td><td class="ok">✅ COVERED</td><td>25</td><td>nfz.gov.pl, pacjent.gov.pl, PFRON, EUR-Lex, Your Europe</td></tr>
+<tr><td>Doświadczenia pacjentów, fora, opinie</td><td class="ok">✅ COVERED</td><td>27</td><td>IPON, Gazeta.pl, Reddit (przez DDG), YouTube, Google, Bookimed, BookClinics</td></tr>
+<tr><td>Logistyka — loty, wizy, bagaż, koszty życia</td><td class="ok">✅ COVERED</td><td>16</td><td>Skyscanner/Kayak/Kiwi („od”), ambasady, LOT, Ryanair, Ottobock</td></tr>
+<tr><td>Reddit search, Trustpilot, ASEAN NOW, grupa FB</td><td class="bad">❌ FAILED</td><td>—</td><td>js_challenge / Cloudflare 403 / login wall — 3 szczeble eskalacji; luki opisane w raporcie</td></tr>
+</tbody></table></div>
+<p class="src">Destylaty: <code>memory/research/prosthetics-tourism-2027-01/raw/</code> (10 plików, ~250 KB). Kursy: NBP tabela A, 2026-12-31 (USD 4,1874 · EUR 4,4405 · CNY 0,6282 · THB 0,1227 · UAH 0,0923 · INR 0,0448).</p>
+</section>
+
+<section id="werdykt">
+<div class="section-title"><h2>Werdykt</h2><p>TL;DR — 60 sekund</p></div>
+<div class="notice red"><strong>Nie jechać.</strong> Dla pacjenta z polisą, która pokryła protezę w 100%, turystyka protetyczna to strata pieniędzy i zdrowia: cena urządzenia za granicą jest niższa o 20–60%, ale dochodzi 2–4 tygodnie pobytu, powroty na poprawki i zero serwisu w Polsce. Prawo nie daje żadnego zwrotu, a opinie pacjentów mówią jedno: <strong>liczą się lej i lokalny serwis, nie kraj produkcji</strong>.</div>
+
+<div class="two">
+<div class="card">
+<h3>Co mówią liczby</h3>
+<ul>
+<li><strong>Polska:</strong> proteza uda mechaniczna 20–50 tys. zł, z kolanem hydraulicznym <strong>50–80 tys. zł</strong>, mikroprocesor 130–220 tys. zł. NFZ daje <strong>20 tys. zł</strong> (C.03.03), PFRON <strong>27,5 tys. zł</strong> (do 82,5 tys. z opinią eksperta). Limit łączny → <strong>ponad 100 tys. zł</strong>.</li>
+<li><strong>Zagranica</strong> (kompletna proteza mechaniczna uda): Chiny 10–30 tys. CNY (6–19 tys. zł), Ukraina $1,5–5 tys. (6–21 tys. zł), Indie 0 zł (Jaipur) / ₹40 tys.–2 lakh prywatnie, Tajlandia ~$4,5–8,5 tys., Turcja ~$6–15 tys.</li>
+<li><strong>Pełny wyjazd 3 tyg.</strong> (lot + nocleg + jedzenie): Kijów 2,2–2,8 tys. zł, Delhi 2,8–3,7 tys. zł, Stambuł 3,4–3,8 tys. zł, Bangkok 4,8–6,8 tys. zł, Pekin 6,5–7,8 tys. zł. Plus <strong>drugi przylot na poprawki</strong>.</li>
+<li><strong>Komponenty</strong> są tanie: zestaw „udo + kolano hydrauliczne” z Alibaba to $1 200–1 500 (5–6 tys. zł). Reszta ceny to lej na miarę, dopasowanie, rehabilitacja i serwis — czyli to, czego z zagranicy nie kupisz.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Kiedy wyjazd miałby sens</h3>
+<ul>
+<li><strong>Brak ubezpieczenia</strong> i budżet &lt; 30 tys. zł → Ukraina (Lwów/Użhorod, mechaniczna udo $1,5–5 tys.) lub Indie (Jaipur Foot — darmowo, 1–3 dni). Kosztem jakości dopasowania i braku serwisu.</li>
+<li><strong>Chęć na konkretny komponent</strong> (np. C-Leg) przy zakupie prywatnym — wtedy Turcja/Chiny 30–50% taniej niż PL, ale z ryzykiem serwisu i gwarancji.</li>
+<li><strong>Nigdy</strong> przy protezie mechanicznej/hydraulicznej w PL z refundacją — Polska jest w tym segmencie cenowo normalna, a serwis lokalny to przewaga, której nie da się przeliczyć na złotówki.</li>
+</ul>
+<p class="src">Korekta wcześniejszej rozmowy: NFZ <strong>nie</strong> zwraca za protezę kupioną za granicą — nawet w UE. Cennik transgraniczny 2026 nie zawiera protez kończyn.</p>
+</div>
+</div>
+</section>
+
+<section id="tabela">
+<div class="section-title"><h2>Tabela kierunków</h2><p>proteza uda, mechaniczna/hydrauliczna · ceny za urządzenie; „cały wyjazd” = 3 tyg. z lotem i noclegiem</p></div>
+<div class="tblwrap"><table>
+<thead><tr><th>Kierunek</th><th>Cena protezy uda</th><th>Cały wyjazd (3 tyg.)</th><th>Pobyt / wizy</th><th>Serwis w PL</th><th>Werdykt</th></tr></thead>
+<tbody>
+<tr><td><img src="img/prosthetics-2027/pl-ortopartner.jpg" alt="Proteza uda — Polska" loading="lazy"><br><strong>🇵🇱 Polska</strong></td><td>20–80 tys. zł<br><span class="src">NFZ 20 tys. + PFRON 27,5 tys. (max 82,5 tys.)</span></td><td>0 (lokalnie)</td><td>wizyty co tydzień</td><td class="ok">✅ NFZ, 2 przeglądy/rok</td><td class="ok">✅ Zostań</td></tr>
+<tr><td><img src="img/prosthetics-2027/tr-luxmed.jpg" alt="Proteza uda — Turcja, Stambuł" loading="lazy"><br><strong>🇹🇷 Turcja</strong></td><td>est. $6–15 tys. (25–63 tys. zł)<br><span class="src">brak publicznych cen; kotwice SGK/SUT</span></td><td>29–67 tys. zł</td><td>2–4 tyg.; bez wizy 90 dni</td><td class="bad">❌ tylko WhatsApp</td><td class="warn">⚠️ wycena pisemna</td></tr>
+<tr><td><img src="img/prosthetics-2027/th-cepo.jpg" alt="Proteza — Tajlandia, Bangkok" loading="lazy"><br><strong>🇹🇭 Tajlandia</strong></td><td>~$4,5–8,5 tys. (19–36 tys. zł)<br><span class="src">kotwice CEPO/SOL/Ottobock; Fundacja darmowa</span></td><td>25–42 tys. zł</td><td>1–3 tyg.+; bezwizowo 30 dni</td><td class="bad">❌</td><td class="warn">⚠️</td></tr>
+<tr><td><img src="img/prosthetics-2027/cn-chinamed.jpg" alt="Proteza — Chiny" loading="lazy"><br><strong>🇨🇳 Chiny</strong></td><td>10–30 tys. CNY (6–19 tys. zł)<br><span class="src">kliniki premium dla obcokrajowca: $14–82 tys.</span></td><td>13–26 tys. zł</td><td>kilka wizyt; S2 $140–200</td><td class="bad">❌</td><td class="warn">⚠️</td></tr>
+<tr><td><img src="img/prosthetics-2027/in-jaipur.jpg" alt="Jaipur Foot — Indie" loading="lazy"><br><strong>🇮🇳 Indie</strong></td><td>0 zł (Jaipur) / 1,8–9 tys. zł (prywatnie)<br><span class="src">hydrauliczne: 6,7–15,7 tys. zł</span></td><td>3–12 tys. zł</td><td>1–3 dni (Jaipur); e-Medical $80</td><td class="bad">❌</td><td class="warn">⚠️ ryzyko jakości</td></tr>
+<tr><td><img src="img/prosthetics-2027/ua-ortotop.jpg" alt="Proteza — Ukraina" loading="lazy"><br><strong>🇺🇦 Ukraina</strong></td><td>$1,5–5 tys. (6–21 tys. zł)<br><span class="src">hydrauliczne: $4–7 tys. (17–29 tys. zł)</span></td><td>9–24 tys. zł</td><td>2–4 tyg.; bez wizy</td><td class="warn">⚠️ Lwów = 1 dzień drogi</td><td class="warn">⚠️ najbliżej</td></tr>
+<tr><td><img src="img/prosthetics-2027/dev-3r80.jpg" alt="Kolano hydrauliczne Ottobock 3R80" loading="lazy"><br><strong>🇪🇸 Hiszpania</strong></td><td>3–8 tys. € (13–34 tys. zł)<br><span class="src">ADAMPI: mechaniczna</span></td><td>20–45 tys. zł</td><td>2–4 tyg.</td><td class="bad">❌</td><td class="bad">❌ drożej, brak serwisu</td></tr>
+<tr><td><img src="img/prosthetics-2027/pl-markprotetik.jpg" alt="Proteza uda — Niemcy" loading="lazy"><br><strong>🇩🇪 Niemcy</strong></td><td>15–60 tys. € (67–266 tys. zł)<br><span class="src">resterconnecte: mechaniczna od 15 tys. €</span></td><td>70–270 tys. zł</td><td>2–4 tyg.</td><td class="bad">❌</td><td class="bad">❌ tylko jakość, nie cena</td></tr>
+</tbody></table></div>
+<p class="src">Kursy NBP 2026-12-31. Ceny zagraniczne to <strong>kotwice i szacunki</strong> z agregatorów/cenników państwowych — żadna klinika nie publikuje ceny above-knee dla obcokrajowca (wszędzie „wycena indywidualna”).</p>
+</section>
+
+<section id="polska">
+<div class="section-title"><h2>🇵🇱 Polska — baza i limit</h2><p>28 źródeł: cenniki pracowni, NFZ, PFRON, fora pacjentów</p></div>
+<div class="country">
+<div class="country-head">
+<div>
+<h3>Ile to kosztuje i ile daje NFZ</h3>
+<p>Limity NFZ dla protezy ostatecznej uda (dorosły): kod <strong>C.03.01 = 9 000 zł</strong> (mobilność 1–2), <strong>C.03.02 = 14 000 zł</strong> (2–3), <strong>C.03.03 = 20 000 zł</strong> (3–4). Dziecko do 18 r.ż.: 30 000 zł. Refundacja raz na 3 lata, udział własny 0%. Wymiana leja 3 500 zł, liner 2 500 zł.</p>
+</div>
+<img class="thumb" src="img/prosthetics-2027/pl-ortopartner.jpg" alt="Proteza uda z lejem podciśnieniowym — Orto Partner" loading="lazy">
+</div>
+<div class="facts">
+<div class="fact"><span>NFZ — max udo</span><strong>20 000 zł</strong></div>
+<div class="fact"><span>PFRON Aktywny Samorząd 2026</span><strong>27 500 zł</strong></div>
+<div class="fact"><span>Z opinią eksperta (×3)</span><strong>82 500 zł</strong></div>
+<div class="fact"><span>Rynek: mech. z hydraulikiem</span><strong>50–80 tys. zł</strong></div>
+<div class="fact"><span>Rynek: mikroprocesor</span><strong>130–220 tys. zł</strong></div>
+<div class="fact"><span>Kolejka do ortopedy (mediana NFZ)</span><strong>52 dni</strong></div>
+</div>
+<ul>
+<li><strong>PFRON „Aktywny Samorząd” 2026:</strong> Obszar C Zad. 3 — udo (także przez staw kolanowy) <strong>27 500 zł</strong>; udo/wyłuszczenie w biodrze 33 000 zł; ekspert PFRON może zarekomendować podniesienie do poziomu IV → <strong>do 3× kwoty</strong> (82 500 zł). Zadanie 4 (serwis): do 30% (8 250 zł). Wymagane: dwie niezależne oferty od dwóch dostawców + opinia eksperta spoza protezowni. Nabór w 2026: 1.03–31.08.</li>
+<li><strong>Suma NFZ + PFRON:</strong> 20 000 + 27 500 = 47 500 zł; z rekomendacją eksperta (×3) ≈ <strong>ponad 100 tys. zł</strong>. To jedyna droga do protezy klasy C-Leg na koszt publiczny — i wyjaśnia, dlaczego „100% z ubezpieczenia” wujka to najpewniej <strong>prywatna polisa/OC</strong>, a nie NFZ.</li>
+<li><strong>Serwis:</strong> liner 900–2 500 zł, lej 3 000–5 500 zł, przegląd MPK 5 000–12 000 zł/24 mies., naprawa stopy węglowej 8 000–12 000 zł. Żywotność protezy 3–5 lat; kikut goi się 1–3 mies. przed protezowaniem.</li>
+<li><strong>Komponenty:</strong> kolano hydrauliczne 3R80/3R60 to „czysta technika” ok. 20–40% ceny gotowej protezy — resztę stanowi lej na miarę, dopasowanie i serwis.</li>
+<li><strong>Czas:</strong> formalności NFZ tygodnie–miesiące; najdłuższa kolejka to wizyta u ortopedy (52 dni) — warto planować z wyprzedzeniem.</li>
+</ul>
+</div>
+</section>
+
+<section id="turcja">
+<div class="section-title"><h2>🇹🇷 Turcja — najgłośniejszy kierunek</h2><p>23 źródła: 12 klinik, Bookimed, SGK/SUT 2026</p></div>
+<div class="country">
+<div class="country-head">
+<div>
+<h3>Stambuł, Ankara, Bursa</h3>
+<p>Tureckie kliniki <strong>nie publikują cen protezy uda dla obcokrajowca</strong> — wszystkie (Luxmed, Asyamed, Ortoport, Provital, Egeli) dają „wycenę indywidualną po ocenie kikuta”. Bookimed: above-knee = „price on request”.</p>
+</div>
+<img class="thumb" src="img/prosthetics-2027/tr-luxmed.jpg" alt="Mechaniczna proteza uda — Luxmed Protez, Stambuł" loading="lazy">
+</div>
+<div class="facts">
+<div class="fact"><span>SGK/SUT — hydrauliczne udo</span><strong>62,8–100 tys. TL</strong></div>
+<div class="fact"><span>SGK/SUT — mikroprocesor</span><strong>121–151 tys. TL</strong></div>
+<div class="fact"><span>Bookimed — sports udo</span><strong>≈ $6 500</strong></div>
+<div class="fact"><span>Szacunek dla pacjenta (mechaniczne)</span><strong>$6–15 tys.</strong></div>
+<div class="fact"><span>Pobyt</span><strong>2–4 tyg.</strong></div>
+<div class="fact"><span>Oceny Luxmed (Google)</span><strong>4,7/5 · 190 opinii</strong></div>
+</div>
+<ul>
+<li><strong>Kotwice:</strong> SGK/SUT 2026 (państwowe, dla Turków): mechaniczne udo 17,3–24,3 tys. TL; pneumatyczne 44,5–80 tys. TL; hydrauliczne <strong>62,8–100 tys. TL</strong>; mikroprocesor 121–151 tys. TL. Bookimed (rynek): udo „on request”, sports udo ≈ $6 500, podudzie $2 500–7 200, cała kategoria $6 500–44 800.</li>
+<li><strong>Orientacyjnie dla pacjenta z Polski</strong> (mechaniczne/hydrauliczne udo, bez elektroniki): <strong>$6–15 tys.</strong> (25–63 tys. zł) — to wyliczenie z kotwic, nie oferta. Wymaga 2–3 pisemnych wycen.</li>
+<li><strong>Co w cenie:</strong> ocena, pomiar/skan, test leja, produkcja leja (często 3D), montaż i alignacja, szkolenie chodu, kontrole; Asyamed daje 5 lat wsparcia WhatsApp; raty do 12 miesięcy.</li>
+<li><strong>Serwis po powrocie:</strong> żadna klinika nie deklaruje wysyłki części ani dojazdu do Polski. Model: zdalne wsparcie + lokalny „technical service” na własną rękę. Bookimed wprost pisze: ustal, kto zajmie się follow-up po wylocie.</li>
+<li><strong>Opinie:</strong> Luxmed (Google 4,7/5, 190 opinii; BookClinics 5/5, 32 opinie; Bookimed 4,6/5) — wysoki odsetek zadowolonych, anglojęzyczni tłumacze, pomoc z noclegiem. Brak publicznych relacji o powikłaniach — możliwy survivorship bias.</li>
+<li><strong>Pobyt:</strong> 2–4 tygodnie (oficjalny harmonogram Luxmed) — na przymiarki, poprawki i naukę chodu.</li>
+</ul>
+</div>
+</section>
+
+<section id="tajlandia">
+<div class="section-title"><h2>🇹🇭 Tajlandia — akademicka jakość, ceny na zapytanie</h2><p>32 źródła: CEPO, SOL, Ottobock, Fundacja Protez, Bookimed</p></div>
+<div class="country">
+<div class="country-head">
+<div>
+<h3>Bangkok, Chiang Mai, Phuket</h3>
+<p>Brak publicznych cenników protez kończyn — potwierdzają to Bookimed, Vaidam i The Thaiger. Wszystko „on request”. Kotwice: mechaniczna proteza uda/podudzia <strong>THB 150–280 tys.</strong> (~$4,5–8,5 tys.) w CEPO/SOL/Ottobock; lokalne standardowe „10–100 tys. THB”.</p>
+</div>
+<img class="thumb" src="img/prosthetics-2027/th-cepo.jpg" alt="CEPO — Center of Excellence for Prosthetics & Orthotics, Bangkok" loading="lazy">
+</div>
+<div class="facts">
+<div class="fact"><span>Mechaniczna proteza uda (kotwica)</span><strong>$4,5–8,5 tys.</strong></div>
+<div class="fact"><span>Bookimed — podudzie</span><strong>$3,8–6,8 tys.</strong></div>
+<div class="fact"><span>Fundacja Protez (Chiang Mai)</span><strong>0 zł</strong></div>
+<div class="fact"><span>Realizacja</span><strong>1–3 tyg.</strong></div>
+<div class="fact"><span>Fundacja — realizacja</span><strong>2–3 dni</strong></div>
+<div class="fact"><span>Żywotność protezy</span><strong>3–5 lat</strong></div>
+</div>
+<ul>
+<li><strong>CEPO / SOL</strong> (Bangkok, powiązane z Siriraj i szwedzkim Söderbergiem) i <strong>SOL Bangkok Hospital Phuket</strong> — najlepsi kandydaci do wyceny uda mechanicznej; mają własną wytwórnię i akademickie zaplecze. Ottobock Patient Care Center Bangkok — komponenty z serwisem.</li>
+<li><strong>Fundacja Protez w Chiang Mai</strong> (dr Therdchai Jivacate): <strong>darmowe</strong> protezy above-knee w 2–3 dni, bez wcześniejszego terminu, przyjmuje obcokrajowców. Ale to proste protezy dla ubogich — sam Therdchai odrzuca karbonowe „sportowe”.</li>
+<li><strong>Jakość:</strong> CEPO uchodzi za ośrodek akademicki z własną produkcją; Bookimed ma dla protez kończyn tylko 2 kliniki w Tajlandii (kdms 5/5 z 3 opinii; Bumrungrad 4,6/5 ze 131 opinii).</li>
+<li><strong>Logistyka:</strong> od 15.09.2026 bezwizowo 30 dni (przedłużenie +30 dni za 1 900 THB); przy pobycie &gt;30 dni lub celu medycznego — e-Visa.</li>
+</ul>
+<img class="thumb" style="height:190px;margin-top:12px" src="img/prosthetics-2027/th-foundation.jpg" alt="Fundacja Protez w Chiang Mai — protezy w 1–2 dni" loading="lazy">
+</div>
+</section>
+
+<section id="chiny">
+<div class="section-title"><h2>🇨🇳 Chiny — mit „1/10 ceny”</h2><p>22 źródła (EN + CN): katalog urzędowy, Sohu, Bookimed, Alibaba</p></div>
+<div class="country">
+<div class="country-head">
+<div>
+<h3>Chiński rynek krajowy vs kliniki dla obcokrajowca</h3>
+<p>Chiński katalog urzędowy (指导价格目录) dla protezy uda: mechaniczna <strong>15–25 tys. CNY</strong>, wieloosiowa/karbon 25–40 tys. CNY, pneumatyczna 28–38 tys. CNY, <strong>hydrauliczna 40–55 tys. CNY</strong> (25–35 tys. zł). „Inteligentna” z elektroniką: <strong>120–300 tys. CNY</strong> (75–190 tys. zł) — to potwierdza Twoją liczbę, Dawid.</p>
+</div>
+<img class="thumb" src="img/prosthetics-2027/cn-chinamed.jpg" alt="Proteza kończyny dolnej — Chiny (China Medical Services)" loading="lazy">
+</div>
+<div class="facts">
+<div class="fact"><span>Udo mechaniczne (katalog)</span><strong>15–25 tys. CNY</strong></div>
+<div class="fact"><span>Udo hydrauliczne (katalog)</span><strong>40–55 tys. CNY</strong></div>
+<div class="fact"><span>„Inteligentna” (elektronika)</span><strong>120–300 tys. CNY</strong></div>
+<div class="fact"><span>Kliniki premium — obcokrajowiec</span><strong>$14–82 tys.</strong></div>
+<div class="fact"><span>Zestaw komponentów Alibaba (udo+hydraulik)</span><strong>$1,2–1,5 tys.</strong></div>
+<div class="fact"><span>Wiza medyczna S2</span><strong>$140–200</strong></div>
+</div>
+<ul>
+<li><strong>„1/10 ceny” — prawda tylko dla komponentów.</strong> Zestaw udo + kolano hydrauliczne z Alibaba: $1 200–1 500; kolano hydrauliczne osobno $1 100–2 800; stopa węglowa $74–950. Ale to nie jest proteza dopasowana — brak leja na miarę, alignacji, rehabilitacji i serwisu.</li>
+<li><strong>Pełna proteza mechaniczna</strong> na rynku chińskim: 10–30 tys. CNY (6–19 tys. zł) za komplet — czyli realnie 1/5–1/8 polskiej wyceny, ale to cena krajowa.</li>
+<li><strong>Dla obcokrajowca</strong> kliniki premium liczą $14 400–82 520 (Bookimed, Yanda International JCI) — 3–8× cena krajowa. Nawet taniej niż w PL, ale nie „1/10”.</li>
+<li><strong>Bariery:</strong> wiza S2 (nie M) + list zaproszenia; język i chińskie apki (WeChat/Alipay); kilka wizyt na dopasowanie; serwis po powrocie — tylko gwarancja producenta 1–2 lata na komponenty; CE/MDR tylko dla części fabryk eksportowych — żądaj deklaracji zgodności UE i wpisu w EUDAMED.</li>
+<li><strong>Wniosek:</strong> Chiny są świetne jako źródło komponentów, ale „turystyka protetyczna” tam nie istnieje w formie pakietów dla Europejczyków — to raczej labour + tanie części dla lokalnych pacjentów.</li>
+</ul>
+</div>
+</section>
+
+<section id="indie">
+<div class="section-title"><h2>🇮🇳 Indie — za darmo, ale z ryzykiem</h2><p>27 źródeł: BMVSS/Jaipur Foot, ADIP, 5 prywatnych klinik, ISPO</p></div>
+<div class="country">
+<div class="country-head">
+<div>
+<h3>Jaipur Foot i rynek prywatny</h3>
+<p><strong>BMVSS / Jaipur Foot:</strong> protezy <strong>całkowicie za darmo</strong> („any amputee”), bez wcześniejszego terminu, gotowe „w 1–3 dni”, oddział w Jaipur + 37 oddziałów i 125 obozów w 48 krajach. Ale to proteza prosta, mechaniczna; brak CE.</p>
+</div>
+<img class="thumb" src="img/prosthetics-2027/in-jaipur.jpg" alt="Jaipur Foot — BMVSS, Indie" loading="lazy">
+</div>
+<div class="facts">
+<div class="fact"><span>Jaipur Foot</span><strong>0 zł</strong></div>
+<div class="fact"><span>ADIP — udo z kolanem 4-bar</span><strong>₹36 000</strong></div>
+<div class="fact"><span>ADIP — podudzie</span><strong>₹15 000</strong></div>
+<div class="fact"><span>Prywatnie — mechaniczna udo</span><strong>₹40 tys.–2 lakh</strong></div>
+<div class="fact"><span>Prywatnie — hydrauliczna udo</span><strong>₹1,5–3,5 lakh</strong></div>
+<div class="fact"><span>Wiza e-Medical</span><strong>$80</strong></div>
+</div>
+<ul>
+<li><strong>Jakość:</strong> raport komisji ISPO: <strong>56% wad rzemiosła</strong> w seryjnym systemie HDPE-Jaipur (złe dopasowanie, misalignacja, zła grubość ścianki leja, różnica długości kończyn). Sama stopa Jaipur jest akceptowalna — problem to lej.</li>
+<li><strong>ADIP</strong> (rządowy): ceny maksymalne dla agencji — udo z kolanem 4-bar ₹36 000; subsydium „high-end” ₹30 000; <strong>tylko dla obywateli Indii</strong> (Aadhaar, UDID, dochód). Obcokrajowiec = pełna cena prywatna.</li>
+<li><strong>Prywatnie</strong> (Delhi, Gurugram, Chennai): mechaniczne udo ₹40 tys.–2 lakh; hydrauliczne ₹1,5–3,5 lakh; mikroprocesor ₹4–25 lakh. Pojedyncze kolano 3R80 ~₹3,99 lakh.</li>
+<li><strong>Dla Polaka:</strong> proteza na miarę z Indii jest legalnie „custom-made device” (MDR Annex XIII, bez CE), ale: brak CE, trudny do uzyskania statement, a serwis w UE problematyczny — chyba że komponenty są markowe (Ottobock/Össur).</li>
+<li><strong>Koszty:</strong> wiza e-Medical $80 (60 dni, 3 wjazdy), lot WAW–DEL ~1 100–2 000 zł RT; 3 tyg. pobytu ~2 800–3 700 zł.</li>
+</ul>
+<img class="thumb" style="height:190px;margin-top:12px" src="img/prosthetics-2027/in-credence.jpg" alt="Prywatna klinika protetyczna w Indiach" loading="lazy">
+</div>
+</section>
+
+<section id="ukraina">
+<div class="section-title"><h2>🇺🇦 Ukraina — najbliżej i najtaniej w Europie</h2><p>39 źródeł: АЄ.Брік, ORTOTOP, Unbroken, Superhumans, ceny normatywne</p></div>
+<div class="country">
+<div class="country-head">
+<div>
+<h3>Kijów, Lwów, Użhorod</h3>
+<p>Rynek komercyjny: mechaniczna proteza uda <strong>$1,5–5 tys.</strong>; z kolanem hydraulicznym <strong>$4–7 tys.</strong>; bioniczna $18–32 tys. Państwowe <strong>граничні ціни</strong> (dla Ukraińców): 55 522–323 793 UAH (~$1 300–7 700). Kliniki: АЄ.Брік (Kijów, Ottobock od 1997), ORTOTOP i Unbroken (Lwów), Expert Clinic (Użhorod — najbliżej PL).</p>
+</div>
+<img class="thumb" src="img/prosthetics-2027/ua-ortotop.jpg" alt="ORTOTOP — proteza kończyny dolnej, Lwów" loading="lazy">
+</div>
+<div class="facts">
+<div class="fact"><span>Mechaniczna proteza uda</span><strong>$1,5–5 tys.</strong></div>
+<div class="fact"><span>Z kolanem hydraulicznym</span><strong>$4–7 tys.</strong></div>
+<div class="fact"><span>Ceny normatywne (UA)</span><strong>55,5–323,8 tys. UAH</strong></div>
+<div class="fact"><span>Bioniczna noga</span><strong>$18–32 tys.</strong></div>
+<div class="fact"><span>Produkcja</span><strong>15–20 dni</strong></div>
+<div class="fact"><span>Pobyt</span><strong>2–4 tyg.</strong></div>
+</div>
+<ul>
+<li><strong>Kliniki:</strong> Lwów — ORTOTOP (sieć, hotel obok), Unbroken (gait lab, 3D), Superhumans (duże centrum, głównie weterani); Kijów — АЄ.Брік (prothes.com.ua), ПКПОП; Użhorod — Expert Clinic (przy granicy ze Słowacją/Węgrami — najwygodniejszy dojazd z PL).</li>
+<li><strong>Poziomy jakości:</strong> komponenty Ottobock / Nabtesco / Proteor / Össur / Streifeneder, montaż i lej lokalnie. Realia: 15–20 dni produkcji + przymiarki.</li>
+<li><strong>Serwis:</strong> wymaga częstych wizyt (kikut zmienia objętość → modyfikacja leja). Dla pacjenta z Polski Lwów/Użhorod = 1 dzień drogi, więc to jedyny kierunek, gdzie „poprawki” nie oznaczają lotu.</li>
+<li><strong>Refundacja:</strong> zero — Ukraina poza UE; programy państwowe tylko dla obywateli UA; NFZ/PFRON nie zwracają.</li>
+<li><strong>Pobyt 3 tyg.:</strong> ~2 200–2 800 zł (Kijów) — najtaniej z wszystkich kierunków.</li>
+</ul>
+<img class="thumb" style="height:190px;margin-top:12px" src="img/prosthetics-2027/ua-unbroken.jpg" alt="Unbroken — centrum protetyczne, Lwów" loading="lazy">
+</div>
+</section>
+
+<section id="ue">
+<div class="section-title"><h2>🇪🇺 UE — jakość, ale drożej</h2><p>35 źródeł: Hiszpania, Niemcy, Austria, Szwecja, Czechy</p></div>
+<div class="country">
+<ul>
+<li><strong>Hiszpania:</strong> jedyny rynek UE z jawną ceną mechanicznej protezy uda — <strong>3 000–8 000 €</strong> (13–34 tys. zł według ADAMPI, 2025); elektronika 15–40 tys. €; Bookimed „od $32 200”. Prywatnie, bez systemu dla obcokrajowca.</li>
+<li><strong>Niemcy:</strong> mechaniczna udo <strong>od 15 000 € do 60 000 €</strong> (resterconnecte); C-Leg 4 ~35 tys. €, Genium X3 ~45 tys. €. Ceny kontraktowe kas są znacznie niższe (lej 3,2 tys. €, dopłata za kolano µP +3 tys. €) — ale to dla ubezpieczonych w GKV.</li>
+<li><strong>Austria, Szwecja:</strong> brak publicznych cenników — systemy kasowe (proteza = hjälpmedel / Hilfsmittel). Dla samopłacącego Polaka: pełna cena rynkowa, bez ścieżki.</li>
+<li><strong>Czechy:</strong> refundacja 99%, dopłata maks. 2 922 Kč (~115 €) — tylko dla ubezpieczonych; brak cennika dla obcokrajowca.</li>
+<li><strong>Wniosek:</strong> UE to „kontrola jakości” (dokumentacja, CE, gwarancja 2 lata), nie oszczędność. Nawet Hiszpania (13–34 tys. zł za mechaniczna) przegrywa z polskim NFZ+PFRON, gdy doliczysz dojazd i pobyt.</li>
+</ul>
+</div>
+</section>
+
+<section id="prawo">
+<div class="section-title"><h2>⚖️ Prawo i ubezpieczenia</h2><p>25 źródeł: NFZ, PFRON, EUR-Lex, MDR, Your Europe</p></div>
+<div class="tblwrap"><table>
+<thead><tr><th>Ścieżka</th><th>Co mówi prawo</th><th>Skutek dla pacjenta</th></tr></thead>
+<tbody>
+<tr><td><strong>NFZ w Polsce</strong></td><td>Zaopatrzenie w wyrób medyczny (proteza) realizowane tylko w punkcie z umową NFZ; limit udo 20 tys. zł, raz na 3 lata.</td><td>Refundacja tylko przy zakupie w PL.</td></tr>
+<tr><td><strong>Dyrektywa transgraniczna 2011/24/UE</strong></td><td>Zwrot obejmuje wyłącznie <strong>świadczenia gwarantowane</strong>. Cennik transgraniczny NFZ 2026 (4 strony) nie zawiera żadnej pozycji „proteza kończyny” — tylko „proteza oka dla dzieci”.</td><td class="bad">Brak zwrotu za protezę kupioną za granicą — także w UE.</td></tr>
+<tr><td><strong>PFRON „Aktywny Samorząd”</strong></td><td>27 500 zł (udo) / 33 000 zł; ekspert ×3 → 82 500 zł; wymaga 2 niezależnych ofert i opinii eksperta. Brak wprost zakazu zakupu za granicą, ale wymóg zgodności z poziomem jakości programu.</td><td class="warn">Możliwe, ale interpretacja realizatora; w praktyce oferty z PL.</td></tr>
+<tr><td><strong>Polisy prywatne</strong></td><td>Protezy są wprost wykluczone (np. Signal Iduna OWU). Ubezpieczenie turystyczne (KL) pokrywa tylko nagłe zdarzenia — nie planowe leczenie.</td><td class="bad">Brak pokrycia.</td></tr>
+<tr><td><strong>Zakup poza UE (TR, TH, CN, IN, UA)</strong></td><td>Brak podstawy do refundacji. Wyrób medyczny musi mieć CE/MDR, upoważnionego przedstawiciela w UE i wpis w EUDAMED, żeby był legalnie wprowadzony do obrotu.</td><td class="bad">Brak ochrony konsumenckiej; import „na własne ryzyko”.</td></tr>
+<tr><td><strong>Zakup w UE</strong></td><td>2-letni ustawowy obowiązek zgodności z umową (ciężar dowodu po stronie sprzedawcy w I roku); ECC-Net pomaga przy sporach transgranicznych.</td><td class="ok">Ochrona jest — ale nie ma zwrotu kosztów.</td></tr>
+<tr><td><strong>Serwis protetyczny</strong></td><td>Polski protetyk nie ma obowiązku serwisować protezy kupionej za granicą; odpowiedzialność za dopasowanie leży po stronie warsztatu, który ją wykonał.</td><td class="bad">Po powrocie: „sam sobie radzisz”.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="doswiadczenia">
+<div class="section-title"><h2>🗣️ Co mówią pacjenci</h2><p>27 źródeł: IPON, Gazeta.pl, Reddit, YouTube, Google/Bookimed/BookClinics</p></div>
+<div class="two">
+<div class="card">
+<h3>Powtarzalne wnioski</h3>
+<ul>
+<li><strong>Lej &gt; marka i elektronika.</strong> Źle dopasowany lej = odleżyny, ból, chodzenie z kompensacją. Pomiar na leżąco bywa błędem.</li>
+<li><strong>To nie jedna wizyta.</strong> Proteza udowa wymaga 2–4 tygodni pobytu (Luxmed: „planuj 2–4 tygodnie”) + powrotów na poprawki.</li>
+<li><strong>Własna wytwórnia = mniejsze ryzyko.</strong> Ośrodki z własną produkcją (CEPO Bangkok, Luxmed, Unbroken) wypadają lepiej niż pośrednicy.</li>
+<li><strong>Kolano z blokadą lub hydrauliczne = bezpieczeństwo.</strong> Tanie mechaniczne bez locka → więcej upadków (relacja Alex1Leg).</li>
+<li><strong>Polska scena turystyki protetycznej praktycznie nie istnieje</strong> — brak wątków na IPON i Gazeta.pl; temat trzeba budować od zera.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Głosy i liczby</h3>
+<blockquote>„Luxmed arranged accommodation and transportation so we solely focused on learn to walk again” — pacjent, Google (I 2024)</blockquote>
+<blockquote>„the care was second to none throughout the two week process” — Craig B., XI 2025</blockquote>
+<p><strong>Oceny:</strong> Luxmed Stambuł 4,7/5 (190 opinii Google), 5/5 (32 BookClinics), 4,6/5 (Bookimed, 5 opinii). CEPO i Tajlandia — relacje wideo („Her Freedom Abroad”).</p>
+<p><strong>Historie ostrzegawcze:</strong> pacjentka po protezie z zagranicy — problemy z linerami/śrubami; inny przypadek: brak własnej wytwórni → rok opóźnienia.</p>
+<p class="src">Reddit search i Trustpilot zablokowane z Pi (js_challenge/403) — luka opisana w coverage; wnioski z forów pochodzą z dostępnych wątków przez DDG.</p>
+</div>
+</div>
+</section>
+
+<section id="logistyka">
+<div class="section-title"><h2>✈️ Logistyka — gdyby jednak jechać</h2><p>16 źródeł: Skyscanner/Kayak/Kiwi „od”, ambasady, LOT, Ryanair, Ottobock</p></div>
+<div class="tblwrap"><table>
+<thead><tr><th>Kierunek</th><th>Lot z WAW (RT, „od”)</th><th>Wiza (PL)</th><th>Budżet 3 tyg. (1 os.)</th><th>Bagaż z protezą</th></tr></thead>
+<tbody>
+<tr><td>Turcja (IST)</td><td>~500–900 zł</td><td>bezwizowo 90 dni</td><td>3 400–3 800 zł</td><td>LOT: bezpłatnie 2 urządzenia</td></tr>
+<tr><td>Tajlandia (BKK)</td><td>~1 800–2 500 zł</td><td>30 dni bezwizowo (od 15.09.2026); +30 dni 1 900 THB</td><td>4 800–6 800 zł</td><td>jak wyżej</td></tr>
+<tr><td>Chiny (PEK/SHA)</td><td>~1 400–2 800 zł</td><td>≤30 dni bezwizowo do 31.12.2028; leczenie &gt;30 dni → S2 ($140–200)</td><td>6 500–7 800 zł</td><td>jak wyżej</td></tr>
+<tr><td>Indie (DEL)</td><td>~1 100–2 000 zł</td><td>e-Medical $80 (60 dni, 3 wjazdy)</td><td>2 800–3 700 zł</td><td>jak wyżej</td></tr>
+<tr><td>Ukraina (KBP/LWO)</td><td>~300–600 zł</td><td>bezwizowo</td><td>2 200–2 800 zł</td><td>jak wyżej</td></tr>
+</tbody></table></div>
+<div class="two">
+<div class="card">
+<h3>Bagaż i formalności</h3>
+<ul>
+<li><strong>LOT:</strong> bezpłatny przewóz maks. 2 urządzeń ułatwiających przemieszczanie się; zgłoś z wyprzedzeniem.</li>
+<li><strong>Ryanair:</strong> proteza w bagażu podręcznym bez zgłoszenia; ponad limit → formularz bagażu medycznego.</li>
+<li><strong>Ottobock:</strong> weź „paszport protezy”, akcesoria i ładowarki w bagażu podręcznym, przyjdź wcześniej na kontrolę.</li>
+<li><strong>Proteza mechaniczna/hydrauliczna</strong> (bez elektroniki) — bez ograniczeń bateryjnych; zaświadczenie lekarskie zalecane.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Ubezpieczenie</h3>
+<ul>
+<li>Polisa turystyczna (KL) pokrywa nagłe zachorowanie/wypadek — <strong>nie planowe leczenie</strong> protezy.</li>
+<li>Zaostrzenie choroby przewlekłej — zależy od OWU (sprawdź).</li>
+<li>Awaria/uszkodzenie protezy to „mienie” — potrzebne ubezpieczenie bagażu, nie KL.</li>
+<li>Koszty życia (miesięcznie): Turcja 4,1–6,4 tys. zł; Bangkok 4,3–10,4 tys. zł; Chiang Mai 3–4,6 tys. zł; Pekin ~6 tys. zł; Delhi ~1,9 tys. zł.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="koszty">
+<div class="section-title"><h2>💸 Koszty ukryte — czego nie ma w wycenie</h2><p>pełna kalkulacja „whole trip”</p></div>
+<div class="tblwrap"><table>
+<thead><tr><th>Kierunek</th><th>Urządzenie (mech./hydr. udo)</th><th>+ Podróż i pobyt</th><th>+ Poprawki (2. przylot)</th><th>= Całość</th></tr></thead>
+<tbody>
+<tr><td><strong>🇵🇱 Polska</strong></td><td>20–80 tys. zł (NFZ+PFRON pokrywa do 47,5–102,5 tys.)</td><td>0</td><td>w ramach serwisu</td><td class="ok"><strong>0–30 tys. zł z własnej kieszeni</strong></td></tr>
+<tr><td><strong>🇺🇦 Ukraina</strong></td><td>6–21 tys. zł (mech.) / 17–29 tys. (hydr.)</td><td>2,2–2,8 tys. zł</td><td>~1–1,5 tys. zł</td><td><strong>9–24 tys. zł</strong> (mech.)</td></tr>
+<tr><td><strong>🇮🇳 Indie (Jaipur)</strong></td><td>0 zł</td><td>2,8–3,7 tys. zł</td><td>~1,5–2 tys. zł</td><td><strong>~3–6 tys. zł</strong> (jakość!)</td></tr>
+<tr><td><strong>🇨🇳 Chiny</strong></td><td>6–19 tys. zł (krajowo)</td><td>6,5–7,8 tys. zł</td><td>~3–5 tys. zł</td><td><strong>13–26 tys. zł</strong></td></tr>
+<tr><td><strong>🇹🇭 Tajlandia</strong></td><td>19–36 tys. zł</td><td>4,8–6,8 tys. zł</td><td>~3–5 tys. zł</td><td><strong>25–42 tys. zł</strong></td></tr>
+<tr><td><strong>🇹🇷 Turcja</strong></td><td>25–63 tys. zł</td><td>3,4–3,8 tys. zł</td><td>~2–4 tys. zł</td><td><strong>29–67 tys. zł</strong></td></tr>
+</tbody></table></div>
+<p class="src">Dolicz: utracony czas (2–4 tyg.), opiekun (jeśli jedzie), wymianę leja po 6–12 mies. (u nowych amputowanych), tłumacza, a przy powikłaniach — leczenie w PL.</p>
+</section>
+
+<section id="zrodla">
+<div class="section-title"><h2>Źródła</h2><p>kluczowe linki — wszystkie liczby klikalne w destylatach</p></div>
+<details open><summary>Polska</summary><ul>
+<li><a href="https://psoz.pl/wyroby-medyczne/proteza-uda" target="_blank" rel="noopener">PSOZ — limity NFZ proteza uda (C.03.01–03)</a></li>
+<li><a href="https://ortopartner.pl/ceny/" target="_blank" rel="noopener">Orto Partner — cennik</a></li>
+<li><a href="https://www.pfron.org.pl/fileadmin/Programy_PFRON/Aktywny_samorzad/2026_rok/2026-02-03_Kierunki_warunki/U-007z_2026.pdf" target="_blank" rel="noopener">PFRON — warunki brzegowe 2026 (PDF)</a></li>
+<li><a href="https://swiatbioniki.pl/artykul-refundacja-nfz-proteza/" target="_blank" rel="noopener">Świat Bioniki — refundacja NFZ (ceny MPK 160–200 tys. zł)</a></li>
+</ul></details>
+<details><summary>Turcja · Tajlandia · Chiny</summary><ul>
+<li><a href="https://luxmedprotez.com/blog/2026-sgk-protez-bacak-kol-odemeleri-hangi-proteze-ne-kadar-odeme-yapiliyor/" target="_blank" rel="noopener">Luxmed — SGK/SUT 2026</a> · <a href="https://asyamedortopedi.com/protez-bacak/" target="_blank" rel="noopener">Asyamed — protez bacak</a> · <a href="https://us-uk.bookimed.com/clinics/country=turkey/direction=prosthetics-and-orthotics/" target="_blank" rel="noopener">Bookimed Turcja</a></li>
+<li><a href="https://www.cepo.life/prosthetic" target="_blank" rel="noopener">CEPO Bangkok</a> · <a href="https://www.prosthesesfoundation.or.th/th/?lang=en" target="_blank" rel="noopener">Prostheses Foundation (Chiang Mai)</a> · <a href="https://us-uk.bookimed.com/clinics/country=thailand/direction=prosthetics-and-orthotics/" target="_blank" rel="noopener">Bookimed Tajlandia</a></li>
+<li><a href="https://chinamedservices.com/prosthetic-limb-cost-china-guide/" target="_blank" rel="noopener">China Medical Services — katalog pekiński</a> · <a href="https://www.sohu.com/a/1040841941_122909554" target="_blank" rel="noopener">Sohu — mechaniczna vs inteligentna (2026)</a> · <a href="https://us-uk.bookimed.com/clinics/country=china/direction=prosthetics-and-orthotics/" target="_blank" rel="noopener">Bookimed Chiny</a></li>
+</ul></details>
+<details><summary>Indie · Ukraina · UE</summary><ul>
+<li><a href="https://bmvssjaipurfoot.org/" target="_blank" rel="noopener">BMVSS / Jaipur Foot — darmowe protezy</a> · <a href="https://www.mobilitatlas.com/blog/prosthetic-leg-price-india.html" target="_blank" rel="noopener">Mobility Atlas — ADIP i ceny (2026)</a></li>
+<li><a href="https://prothes.com.ua/" target="_blank" rel="noopener">АЄ.Брік (prothes.com.ua)</a> · <a href="https://ortotop.com.ua/" target="_blank" rel="noopener">ORTOTOP Lwów</a> · <a href="https://us-uk.bookimed.com/clinics/country=ukraine/direction=prosthetics-and-orthotics/" target="_blank" rel="noopener">Bookimed Ukraina</a></li>
+<li><a href="https://adampi.org/guias/precio-protesis-pierna-espana/" target="_blank" rel="noopener">ADAMPI — precios prótesis pierna (ES)</a> · <a href="https://resterconnecte.com/de/de/gesundheit/wie-viel-kostet-eine-beinprothese" target="_blank" rel="noopener">resterconnecte — Beinprothese Kosten (DE)</a></li>
+</ul></details>
+<details><summary>Prawo · logistyka</summary><ul>
+<li><a href="https://www.nfz.gov.pl/dla-pacjenta/zalatw-sprawe-krok-po-kroku/jak-uzyskac-zwrot-kosztow-leczenia-w-ramach-dyrektywy-transgranicznej/" target="_blank" rel="noopener">NFZ — dyrektywa transgraniczna</a> · <a href="https://www.nfz.gov.pl/dla-pacjenta/nasze-zdrowie-w-ue/krajowy-punkt-kontaktowy/cennik-transgraniczny/" target="_blank" rel="noopener">Cennik transgraniczny 2026</a></li>
+<li><a href="https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_pl.htm" target="_blank" rel="noopener">Your Europe — gwarancje</a></li>
+<li><a href="https://www.lot.com/pl/pl/podrozuj/specjalne-wymagania/podroz-bez-barier/przewoz-sprzetu" target="_blank" rel="noopener">LOT — przewóz sprzętu</a> · <a href="https://www.ottobock.com/pl-pl/podrozowanie-z-proteza" target="_blank" rel="noopener">Ottobock — podróż z protezą</a></li>
+</ul></details>
+</section>
+
+<section id="metoda">
+<div class="section-title"><h2>Metodologia i samoaudyt</h2><p>research-protocol v2 · Deep</p></div>
+<div class="methodology">
+<p><strong>Zakres:</strong> proteza uda (transfemoralna) mechaniczna lub hydrauliczna, bez elektroniki; pacjent z Polski; porównanie PL vs TR, TH, CN, IN, UA, UE (ES, DE, AT, SE, CZ). <strong>Wykluczenia:</strong> protezy z mikroprocesorem traktowane tylko jako kontekst cenowy.</p>
+<p><strong>Wykonanie:</strong> 10 subagentów (DeepSeek V4.1 Flash), 270 destylowanych sekcji (~250 KB) z ~200 stron; języki: PL, EN, TR, CN, UK, DE, ES. R1: 8 scraperów (PL, TR, TH, CN, IN, UA, prawo, doświadczenia); R2: 2 scrapery (UE ceny, logistyka) + weryfikacja; synteza w main.</p>
+<p><strong>Ograniczenia:</strong> (1) żadna klinika na świecie nie publikuje ceny above-knee dla obcokrajowca — wszystkie kwoty zagraniczne to kotwice lub szacunki, nie oferty; (2) Reddit search, Trustpilot, ASEAN NOW i grupa FB — zablokowane (js_challenge/403/login wall); (3) kursy walut: NBP 2026-12-31; (4) ceny „od” lotów to najtańsze terminy, nie konkretna data.</p>
+<p><strong>Samoaudyt:</strong> ✅ wszystkie liczby z URL-em w destylatach · ✅ dark mode · ✅ miniatury lokalne (12 zdjęć, ≤640 px) · ✅ tabela coverage na górze · ✅ TL;DR na początku · ✅ braki wypisane wprost · ✅ linki sprawdzone (kluczowe) · 8/8 źródeł z briefu pokrytych.</p>
+</div>
+</section>
+
+</main>
+<div class="footer"><div class="wrap">Raport wygenerowany 2027-01-02 · Andrzej (OpenClaw) · destylaty: <code>memory/research/prosthetics-tourism-2027-01/raw/</code> · raport: <code>reports/prosthetics-tourism-2027-01-02.html</code></div></div>
+<a class="to-top" href="#top" aria-label="Do góry">↑</a>
+</body>
+</html>
